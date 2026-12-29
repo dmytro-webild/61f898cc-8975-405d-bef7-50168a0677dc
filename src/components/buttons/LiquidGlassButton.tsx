@@ -46,8 +46,8 @@ const LiquidGlassButton = ({
   const smoothGlareX = useSpring(glareX, GLOW_SPRING);
   const smoothGlareY = useSpring(glareY, GLOW_SPRING);
 
-  const pointerPool = useMotionTemplate`radial-gradient(125% 160% at ${smoothGlareX}% ${smoothGlareY}%, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.16) 28%, rgba(255, 255, 255, 0) 62%)`;
-  const rimHighlight = useMotionTemplate`radial-gradient(95% 180% at ${smoothGlareX}% ${smoothGlareY}%, rgba(255, 255, 255, 0.98) 0%, rgba(220, 242, 255, 0.62) 28%, rgba(255, 224, 228, 0.34) 52%, rgba(255, 255, 255, 0.22) 100%)`;
+  const pointerPool = useMotionTemplate`radial-gradient(125% 160% at ${smoothGlareX}% ${smoothGlareY}%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.1) 30%, rgba(255, 255, 255, 0) 62%)`;
+  const rimHighlight = useMotionTemplate`radial-gradient(95% 180% at ${smoothGlareX}% ${smoothGlareY}%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.48) 32%, rgba(255, 255, 255, 0.16) 62%, rgba(255, 255, 255, 0.26) 100%)`;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (!ref.current || window.innerWidth < 768) return;
@@ -91,52 +91,52 @@ const LiquidGlassButton = ({
       style={{
         x: prefersReducedMotion ? 0 : springX,
         y: prefersReducedMotion ? 0 : springY,
+        backdropFilter: "blur(6px)",
+        WebkitBackdropFilter: "blur(6px)",
         boxShadow: hovered
-          ? "0 14px 34px -6px rgba(0, 0, 0, 0.4), 0 4px 12px -2px rgba(0, 0, 0, 0.24), 0 0 24px rgba(255, 255, 255, 0.14)"
-          : "0 10px 28px -6px rgba(0, 0, 0, 0.34), 0 2px 8px -2px rgba(0, 0, 0, 0.22)",
+          ? "0 10px 26px -6px rgba(0, 0, 0, 0.24), 0 2px 8px rgba(0, 0, 0, 0.12), 0 0 20px rgba(255, 255, 255, 0.12)"
+          : "0 6px 20px -6px rgba(0, 0, 0, 0.18), 0 1px 4px rgba(0, 0, 0, 0.1)",
       }}
       className={cls(
-        "group relative isolate inline-flex items-center justify-center h-10 px-6 text-sm font-medium tracking-[-0.01em] text-white rounded-full whitespace-nowrap cursor-pointer select-none outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background-accent transition-[box-shadow] duration-300",
+        "group relative inline-flex items-center justify-center h-10 px-6 text-sm font-medium tracking-[-0.01em] text-white rounded-full whitespace-nowrap cursor-pointer select-none outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background-accent transition-[box-shadow] duration-300",
         className,
       )}
     >
-      {/* Frosted optical backdrop & liquid glass body */}
+      {/* Clear transparent liquid glass body */}
       <span
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
         style={{
-          backdropFilter: "blur(10px) saturate(195%) brightness(1.1)",
-          WebkitBackdropFilter: "blur(10px) saturate(195%) brightness(1.1)",
           background:
-            "linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.09) 46%, rgba(255, 255, 255, 0.17) 100%)",
+            "linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(255, 255, 255, 0.06) 100%)",
         }}
       >
-        {/* Subtle inner depth & refractive bounce shadows */}
+        {/* Subtle inner glass edge refraction */}
         <span
           className="absolute inset-0 rounded-[inherit]"
           style={{
             boxShadow:
-              "inset 2px 2px 2.5px -1px rgba(255, 255, 255, 0.88), inset -2px -2px 2.5px -1px rgba(255, 255, 255, 0.56), inset 0 1px 5px rgba(255, 255, 255, 0.38), inset 0 -4px 10px rgba(255, 255, 255, 0.2), inset 0 0 14px rgba(0, 0, 0, 0.09)",
+              "inset 0 1px 1px rgba(255, 255, 255, 0.62), inset 0 -1px 1px rgba(255, 255, 255, 0.28), inset 1.5px 0 2px -1px rgba(255, 255, 255, 0.42), inset -1.5px 0 2px -1px rgba(255, 255, 255, 0.32)",
           }}
         />
 
-        {/* Upper curved liquid dome sheen */}
+        {/* Delicate upper curved glass sheen */}
         <span
-          className="absolute inset-x-[2px] top-[1.5px] h-[48%] rounded-full"
+          className="absolute inset-x-[2px] top-[1.5px] h-[46%] rounded-full"
           style={{
             background:
-              "linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.16) 56%, rgba(255, 255, 255, 0) 100%)",
-            opacity: hovered ? 0.92 : 0.78,
+              "linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.06) 58%, rgba(255, 255, 255, 0) 100%)",
+            opacity: hovered ? 0.78 : 0.6,
             transition: "opacity 260ms ease",
           }}
         />
 
-        {/* Bottom caustic light bounce */}
+        {/* Subtle bottom caustic light bounce */}
         <span
-          className="absolute inset-x-3 bottom-[1px] h-[38%] rounded-full"
+          className="absolute inset-x-3 bottom-[1px] h-[36%] rounded-full"
           style={{
             background:
-              "radial-gradient(85% 100% at 50% 100%, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0) 74%)",
+              "radial-gradient(85% 100% at 50% 100%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 74%)",
           }}
         />
 
@@ -145,13 +145,13 @@ const LiquidGlassButton = ({
           className="absolute inset-0 rounded-[inherit] mix-blend-screen"
           style={{
             background: pointerPool,
-            opacity: hovered ? 0.95 : 0.5,
+            opacity: hovered ? 0.85 : 0.35,
             transition: "opacity 280ms ease",
           }}
         />
       </span>
 
-      {/* Crisp chromatic glass rim (1px specular ring) */}
+      {/* Crisp neutral glass rim (1px specular ring) */}
       <motion.span
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 rounded-[inherit] p-[1px]"
@@ -162,7 +162,7 @@ const LiquidGlassButton = ({
             "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
           WebkitMaskComposite: "xor",
           maskComposite: "exclude",
-          opacity: hovered ? 1 : 0.88,
+          opacity: hovered ? 1 : 0.82,
           transition: "opacity 260ms ease",
         }}
       />
@@ -172,13 +172,13 @@ const LiquidGlassButton = ({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 rounded-[inherit]"
         style={{
-          boxShadow: "inset 0 0 0 0.5px rgba(255, 255, 255, 0.36)",
+          boxShadow: "inset 0 0 0 0.5px rgba(255, 255, 255, 0.32)",
         }}
       />
 
       <span
         className="relative z-10"
-        style={{ textShadow: "0 1px 2px rgba(0, 0, 0, 0.28)" }}
+        style={{ textShadow: "0 1px 2px rgba(0, 0, 0, 0.22)" }}
       >
         {text}
       </span>
