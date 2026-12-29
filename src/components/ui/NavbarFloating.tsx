@@ -1,11 +1,10 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
-import { cls } from "@/lib/utils";
 import Button from "@/components/ui/Button";
 
 interface NavbarFloatingProps {
-  logo: string;
+  logo?: string;
   logoClassName?: string;
   navItems: { name: string; href: string }[];
   ctaButton: { text: string; href: string };
@@ -27,7 +26,7 @@ const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string, on
   onClose?.();
 };
 
-const NavbarFloating = ({ logo, logoClassName, navItems, ctaButton }: NavbarFloatingProps) => {
+const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const navRef = useRef<HTMLElement | null>(null);
@@ -79,48 +78,21 @@ const NavbarFloating = ({ logo, logoClassName, navItems, ctaButton }: NavbarFloa
         )}
       </AnimatePresence>
 
-      <nav ref={navRef} data-section="navbar" className="fixed z-1000 top-5 left-1/2 -translate-x-1/2 w-content-width">
-        <div className="mx-auto w-full md:w-1/2 overflow-hidden rounded backdrop-blur-sm card">
-          <div
-            className="relative z-10 flex items-center justify-between gap-3 xl:gap-4 2xl:gap-5 p-3 xl:p-4 2xl:p-5"
-            onClick={(e) => {
-              if (menuOpen && e.target === e.currentTarget) {
-                setMenuOpen(false);
-              }
-            }}
-          >
-            <a
-              href="/"
-              onClick={() => setMenuOpen(false)}
-              className={cls("font-medium text-foreground", logoClassName ?? "text-xl")}
+      <nav
+        ref={navRef}
+        data-section="navbar"
+        className="fixed z-1000 top-5 left-1/2 -translate-x-1/2 w-content-width pointer-events-none"
+      >
+        <div className="flex flex-col items-center">
+          <div className="relative flex items-center justify-center pointer-events-auto">
+            <div
+              className="relative z-10 flex items-center justify-center p-3 xl:p-3.5 rounded backdrop-blur-sm card"
+              onClick={(e) => {
+                if (menuOpen && e.target === e.currentTarget) {
+                  setMenuOpen(false);
+                }
+              }}
             >
-              {logo}
-            </a>
-
-            <div className="flex items-center gap-2.5 shrink-0">
-              <AnimatePresence>
-                {menuOpen && (
-                  <motion.div
-                    key="rec-timer"
-                    initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, x: 8, scale: 0.92 }}
-                    animate={{ opacity: 1, x: 0, scale: 1 }}
-                    exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: 6, scale: 0.94 }}
-                    transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                    className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#242424]/90 border border-white/20 text-white shadow-sm pointer-events-none select-none"
-                    aria-hidden="true"
-                  >
-                    <motion.span
-                      animate={shouldReduceMotion ? { opacity: 1 } : { opacity: [1, 0.25, 1] }}
-                      transition={{ duration: 1.1, repeat: Infinity, ease: "easeInOut" }}
-                      className="size-1.5 rounded-full bg-[#E80415] shrink-0"
-                    />
-                    <span className="font-mono text-xs leading-none tracking-wider tabular-nums">
-                      {formatTimecode(elapsedSeconds)}
-                    </span>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
               <div className="relative flex items-center justify-center shrink-0">
                 <AnimatePresence>
                   {menuOpen && !shouldReduceMotion && (
@@ -179,18 +151,43 @@ const NavbarFloating = ({ logo, logoClassName, navItems, ctaButton }: NavbarFloa
                 </motion.button>
               </div>
             </div>
+
+            <AnimatePresence>
+              {menuOpen && (
+                <motion.div
+                  key="rec-timer"
+                  initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, x: -8, scale: 0.92 }}
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: -6, scale: 0.94 }}
+                  transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute left-full ml-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#242424]/90 border border-white/20 text-white shadow-sm pointer-events-none select-none whitespace-nowrap"
+                  aria-hidden="true"
+                >
+                  <motion.span
+                    animate={shouldReduceMotion ? { opacity: 1 } : { opacity: [1, 0.25, 1] }}
+                    transition={{ duration: 1.1, repeat: Infinity, ease: "easeInOut" }}
+                    className="size-1.5 rounded-full bg-[#E80415] shrink-0"
+                  />
+                  <span className="font-mono text-xs leading-none tracking-wider tabular-nums">
+                    {formatTimecode(elapsedSeconds)}
+                  </span>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
 
           <AnimatePresence>
             {menuOpen && (
               <motion.div
-                initial={{ height: 0 }}
-                animate={{ height: "auto" }}
-                exit={{ height: 0 }}
-                transition={{ duration: 0.5, ease: [0.625, 0.05, 0, 1] }}
-                className="overflow-hidden"
+                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, height: 0, y: -6 }}
+                animate={{ opacity: 1, height: "auto", y: 0 }}
+                exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, height: 0, y: -6 }}
+                transition={
+                  shouldReduceMotion ? { duration: 0 } : { duration: 0.45, ease: [0.625, 0.05, 0, 1] }
+                }
+                className="w-full md:w-1/2 mt-3 overflow-hidden rounded backdrop-blur-sm card pointer-events-auto"
               >
-                <div className="flex flex-col gap-3 xl:gap-4 2xl:gap-5 p-3 xl:p-4 2xl:p-5 pt-0 xl:pt-0 2xl:pt-0">
+                <div className="flex flex-col gap-3 xl:gap-4 2xl:gap-5 p-3 xl:p-4 2xl:p-5">
                   <div className="px-3 xl:px-4 2xl:px-5 py-0 md:py-1 2xl:py-2 rounded card">
                     {navItems.map((item, index) => (
                       <div key={item.name}>
