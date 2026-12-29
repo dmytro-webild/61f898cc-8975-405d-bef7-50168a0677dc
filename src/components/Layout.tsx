@@ -13,6 +13,7 @@ export default function Layout() {
                 navItems={[
                   { name: "Film", href: "#services" },
                   { name: "Foto", href: "#foto" },
+                  { name: "Referenzen", href: "#referenzen" },
                 ]}
                 ctaButton={{ text: "Kontaktiere uns ", href: "#contact" }}
               />
@@ -36,6 +37,7 @@ export default function Layout() {
                     items: [
                       { label: "Diagnostics", href: "#services" },
                       { label: "Foto", href: "#foto" },
+                      { label: "Referenzen", href: "#referenzen" },
                     ],
                   },
                   {
