@@ -48,6 +48,10 @@ const SPANS_7 = [
   "md:col-span-3",
 ];
 
+const LOGO_FIT_SCALE: Partial<Record<ClientLogoShape, number>> = {
+  lab37: 0.72,
+};
+
 // Exact palm tree silhouette traced from the uploaded Mühle Hunziken emblem (bounds: 159 x 245)
 const MUEHLE_HUNZIKEN_PALM_PATH =
   "M87,0.4L95.9,9L96.4,21L92.1,42.9L116,35.1L136,36.4L148,40.4L158.6,49L116.4,64L130.9,75L142.9,100.6L134,97.6L115,84.3L94,79.1L90.4,81L88.1,92L103.7,125L104.9,144L89.1,199L97.1,213L116.9,234L117.9,239.9L111,242.9L78,245L63,243.6L50,238.6L42.1,232.1L57,222.9L61.7,217L66.3,185L75.6,163L83.9,134L84.9,127L81.9,120L73.9,108.1L62,100.1L41,109.3L12.1,135.6L11.4,130L37.6,89L34,87.1L25.1,90.6L27.6,84L26,81.7L14,84.4L3.9,93.6L0.4,91L9.8,63L19,50.3L37,44L62.9,48.9L64.1,31L69.8,13L76,6.1Z";
@@ -499,6 +503,7 @@ type ShapeRuntime = {
   seenAt: number;
   worldW: number;
   worldH: number;
+  fitScale: number;
 };
 
 const ParticleBento = ({
@@ -619,6 +624,7 @@ const ParticleBento = ({
         seenAt: -1,
         worldW,
         worldH,
+        fitScale: LOGO_FIT_SCALE[item.shape] ?? 1,
       };
     };
 
@@ -743,7 +749,7 @@ const ParticleBento = ({
         const halfFov = THREE.MathUtils.degToRad(shape.camera.fov / 2);
         const neededZForH = (shape.worldH * 1.24) / (2 * Math.tan(halfFov));
         const neededZForW = (shape.worldW * 1.12) / (2 * Math.tan(halfFov) * aspect);
-        shape.camera.position.z = Math.max(neededZForH, neededZForW);
+        shape.camera.position.z = Math.max(neededZForH, neededZForW) / shape.fitScale;
         shape.camera.updateProjectionMatrix();
         shape.camera.updateMatrixWorld();
 
