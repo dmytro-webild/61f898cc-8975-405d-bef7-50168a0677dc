@@ -50,7 +50,7 @@ const HeroOverlayStatistics = ({
   return (
     <section
       aria-label="Hero section"
-      className="relative w-full h-svh overflow-hidden flex flex-col justify-start mb-20"
+      className="relative w-full h-svh overflow-hidden flex flex-col items-center justify-center mb-20"
     >
       <HeroBackgroundSlot />
       <ImageOrVideo
@@ -60,12 +60,12 @@ const HeroOverlayStatistics = ({
       />
 
       <div
-        className="absolute z-10 w-[150vw] h-[150vw] left-0 top-0 -translate-x-1/2 -translate-y-1/2 backdrop-blur mask-[radial-gradient(circle,black_20%,transparent_70%)]"
+        className="absolute z-10 w-[120vw] h-[120vw] md:w-[85vw] md:h-[85vw] max-w-[1100px] max-h-[1100px] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 backdrop-blur mask-[radial-gradient(circle,black_20%,transparent_70%)] pointer-events-none"
         aria-hidden="true"
       />
 
-      <div className="relative z-10 w-content-width mx-auto pt-35">
-        <div className="flex flex-col gap-3 w-full md:w-6/10 lg:w-1/2 xl:w-45/100 2xl:w-4/10">
+      <div className="relative z-10 w-content-width mx-auto flex justify-center pb-12 md:pb-0">
+        <div className="flex flex-col items-center text-center gap-3 w-full md:w-8/10 lg:w-7/10 xl:w-6/10 2xl:w-1/2 max-w-[46rem]">
           {avatarsSrc && avatarsSrc.length > 0 && (
             <div className="w-fit mb-1 p-2 pr-4 backdrop-blur-xl bg-background/8 border border-background/15 rounded-full">
               <AvatarGroup avatarsSrc={avatarsSrc} size="sm" label={avatarsLabel} labelClassName="text-background" />
@@ -78,7 +78,7 @@ const HeroOverlayStatistics = ({
               initial={logoVariant.initial}
               animate={logoVariant.animate}
               transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
-              className="w-full max-w-[38rem] py-1"
+              className="w-full max-w-[38rem] py-1 mx-auto"
             >
               <span className="block drop-shadow-[0_4px_24px_rgba(0,0,0,0.4)]">
                 <span className="relative block w-full overflow-hidden aspect-[814/173]">
@@ -96,7 +96,7 @@ const HeroOverlayStatistics = ({
               variant={textAnimation}
               gradientText={true}
               tag="h1"
-              className="text-7xl 2xl:text-8xl leading-[1.15] font-semibold text-white text-balance"
+              className="text-7xl 2xl:text-8xl leading-[1.15] font-semibold text-white text-center text-balance"
             />
           )}
 
@@ -105,10 +105,10 @@ const HeroOverlayStatistics = ({
             variant={textAnimation}
             gradientText={false}
             tag="p"
-            className="text-lg md:text-xl text-white leading-snug text-balance"
+            className="max-w-[40rem] text-lg md:text-xl text-white leading-snug text-center text-balance"
           />
 
-          <div className="flex flex-wrap gap-3 mt-2 md:mt-3">
+          <div className="flex flex-wrap justify-center gap-3 mt-2 md:mt-3">
             <Button text={primaryButton.text} href={primaryButton.href} variant="primary"/>
             <Button text={secondaryButton.text} href={secondaryButton.href} variant="secondary"animationDelay={0.1} />
           </div>

@@ -23,12 +23,6 @@ export default function HomePage() {
             primaryButton={{ text: "Was wir machen ", href: "#contact" }}
             secondaryButton={{ text: "Kontakt ", href: "#services" }}
             imageSrc="https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798522439873-ij7j4wok.jpg"
-            avatarsSrc={[
-              "https://randomuser.me/api/portraits/women/44.jpg",
-              "https://randomuser.me/api/portraits/men/32.jpg",
-              "https://randomuser.me/api/portraits/women/68.jpg",
-            ]}
-            avatarsLabel="Trusted by 2,400+ clients"
             statistics={[
               { title: "80+ Biomarkers", subtitle: "Full diagnostic panel" },
               { title: "Data-Driven", subtitle: "Personalized protocols" },
