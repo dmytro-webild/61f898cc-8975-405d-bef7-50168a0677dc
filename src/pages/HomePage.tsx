@@ -61,6 +61,36 @@ export default function HomePage() {
                 externalLabel: "YouTube",
                 embedAspect: "video",
               },
+              {
+                title: "Projekt 4",
+                description: "",
+                imageSrc: "photo://film camera crew shooting a music video on set",
+                imageAlt: "Filmteam bei einem Videodreh am Set",
+              },
+              {
+                title: "Projekt 5",
+                description: "",
+                imageSrc: "photo://concert stage lighting live music performance crowd",
+                imageAlt: "Live-Konzert mit Bühnenlicht vor Publikum",
+              },
+              {
+                title: "Projekt 6",
+                description: "",
+                imageSrc: "photo://cinematographer holding camera gimbal golden hour",
+                imageAlt: "Kameramann mit Gimbal im warmen Abendlicht",
+              },
+              {
+                title: "Projekt 7",
+                description: "",
+                imageSrc: "photo://video editing suite color grading monitor dark studio",
+                imageAlt: "Schnittplatz und Color Grading im Studio",
+              },
+              {
+                title: "Projekt 8",
+                description: "",
+                imageSrc: "photo://aerial drone filming coastal mountain landscape sunset",
+                imageAlt: "Drohnenaufnahme einer Küstenlandschaft bei Sonnenuntergang",
+              },
             ]}
           />
         </div>
