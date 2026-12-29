@@ -89,10 +89,12 @@ export default function HomePage() {
                 imageAlt: "African american it expert using ai technology to generate realistic images from text prompts young",
               },
               {
-                title: "Projekt 8",
+                title: "Garage Burri AG - Leapmotor B05",
                 description: "",
-                imageSrc: "https://img.b2bpic.net/free-photo/high-angle-shot-ocean-rock-formation-covered-greenery_181624-10911.jpg",
-                imageAlt: "High angle shot of the ocean at a rock formation covered in greenery",
+                imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798547552603-4e1wjitl.jpg",
+                imageAlt: "Eine Hand hält eine schwarze NFC-Schlüsselkarte an den glänzend schwarzen Außenspiegel eines gelben Leapmotor B05 mit leuchtendem Blinker",
+                embedUrl: "https://www.instagram.com/reel/DbSUhMGuGut/embed/",
+                externalUrl: "https://www.instagram.com/reel/DbSUhMGuGut/?fqnt=M3FiemdmMXlrZDE1",
               },
             ]}
           />
