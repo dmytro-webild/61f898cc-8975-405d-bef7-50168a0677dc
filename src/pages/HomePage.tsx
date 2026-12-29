@@ -52,10 +52,14 @@ export default function HomePage() {
                 embedAspect: "video",
               },
               {
-                title: "Personalized Protocols",
-                description: "Your data becomes your playbook — from nutrition timing to targeted supplementation.",
-                imageSrc: "https://storage.googleapis.com/webild/default/templates/health-optimization/features/feature-3.webp?_wi=1",
-                imageAlt: "Personalized nutrition and supplementation optimization protocol",
+                title: "Lena-Lisa & Nick Mellow - FARBE",
+                description: "",
+                imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798540193164-jv87utun.png",
+                imageAlt: "Eine Person läuft mit bunten Ballons über eine grüne Wiese unter weitem blauem Himmel mit feinen Wolken",
+                embedUrl: "https://www.youtube.com/embed/WmZsxvUpywg?autoplay=1&rel=0",
+                externalUrl: "https://youtu.be/WmZsxvUpywg",
+                externalLabel: "YouTube",
+                embedAspect: "video",
               },
             ]}
           />
