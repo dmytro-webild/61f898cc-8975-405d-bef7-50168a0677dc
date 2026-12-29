@@ -26,7 +26,7 @@ type HeroOverlayStatisticsProps = {
   titleLogoSrc?: string;
   description: string;
   primaryButton: { text: string; href: string; variant?: "default" | "liquid" };
-  secondaryButton: { text: string; href: string; variant?: "default" | "liquid" };
+  secondaryButton?: { text: string; href: string; variant?: "default" | "liquid" };
   avatarsSrc?: string[];
   avatarsLabel?: string;
   statistics?: { title: string; subtitle: string }[];
@@ -115,7 +115,7 @@ const HeroOverlayStatistics = ({
             ) : (
               <Button text={primaryButton.text} href={primaryButton.href} variant="primary"/>
             )}
-            {secondaryButton.variant === "liquid" ? (
+            {secondaryButton && (secondaryButton.variant === "liquid" ? (
               <LiquidGlassButton
                 text={secondaryButton.text}
                 href={secondaryButton.href}
@@ -123,7 +123,7 @@ const HeroOverlayStatistics = ({
               />
             ) : (
               <Button text={secondaryButton.text} href={secondaryButton.href} variant="secondary"animationDelay={0.1} />
-            )}
+            ))}
           </div>
         </div>
       </div>
