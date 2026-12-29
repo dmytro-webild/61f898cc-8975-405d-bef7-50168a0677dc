@@ -1,7 +1,7 @@
 import { StyleProvider } from "@/components/ui/StyleProvider";
 import SiteBackgroundSlot from "@/components/ui/SiteBackgroundSlot";
 import HeroOverlayStatistics from "@/components/sections/hero/HeroOverlayStatistics";
-import FeaturesMediaSimple from "@/components/sections/features/FeaturesMediaSimple";
+import FeaturesSpatialCarousel from "@/components/sections/features/FeaturesSpatialCarousel";
 import FeaturesAlternatingSplit from "@/components/sections/features/FeaturesAlternatingSplit";
 import PricingHighlightedCards from "@/components/sections/pricing/PricingHighlightedCards";
 import BlogMediaCards from "@/components/sections/blog/BlogMediaCards";
@@ -27,7 +27,7 @@ export default function HomePage() {
         </div>
 
         <div id="services" data-section="services">
-          <FeaturesMediaSimple
+          <FeaturesSpatialCarousel
             textAnimation="slide-up"
             tag="Our Protocols"
             title="Built Around Your Biology"
@@ -37,16 +37,19 @@ export default function HomePage() {
                 title: "Seamless Diagnostics",
                 description: "Book lab appointments in seconds and get comprehensive bloodwork done at top-tier facilities.",
                 imageSrc: "https://storage.googleapis.com/webild/default/templates/health-optimization/features/feature-1.webp?_wi=1",
+                imageAlt: "Comprehensive bloodwork and diagnostic testing at a clinical lab",
               },
               {
                 title: "Real-Time Insights",
                 description: "Track every biomarker that matters from your phone. Watch your vitals trend upward in real time.",
                 imageSrc: "https://storage.googleapis.com/webild/default/templates/health-optimization/features/feature-2.webp?_wi=1",
+                imageAlt: "Real-time biomarker and vitals tracking insights on a phone",
               },
               {
                 title: "Personalized Protocols",
                 description: "Your data becomes your playbook — from nutrition timing to targeted supplementation.",
                 imageSrc: "https://storage.googleapis.com/webild/default/templates/health-optimization/features/feature-3.webp?_wi=1",
+                imageAlt: "Personalized nutrition and supplementation optimization protocol",
               },
             ]}
           />
