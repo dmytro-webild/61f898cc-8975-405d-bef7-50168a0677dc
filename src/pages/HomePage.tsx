@@ -9,7 +9,7 @@ import FaqSimple from "@/components/sections/faq/FaqSimple";
 
 export default function HomePage() {
   return (
-<StyleProvider siteBackground="none" heroBackground="grainGradient" buttonVariant="magnetic">
+<StyleProvider siteBackground="none" heroBackground="none" buttonVariant="magnetic">
         <SiteBackgroundSlot />
 
         
@@ -20,7 +20,6 @@ export default function HomePage() {
             title="FILMEUNDSO MULTIMEDIA"
             titleLogoSrc="https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798522610631-wyx3pkbb.png"
             description=""
-            imageSrc="https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798522439873-ij7j4wok.jpg"
             primaryButton={{ text: "Was wir machen ", href: "#contact" }}
             secondaryButton={{ text: "Kontakt ", href: "#services" }}
           />
