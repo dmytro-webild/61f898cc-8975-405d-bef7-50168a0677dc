@@ -11,10 +11,10 @@ export default function Layout() {
       <SiteBackgroundSlot />
       <NavbarFloating
                 navItems={[
-                  { name: "Film", href: "#services" },
-                  { name: "Foto", href: "#foto" },
-                  { name: "Das sind wir", href: "#das-sind-wir" },
-                  { name: "Referenzen", href: "#referenzen" },
+                  { name: "Film", href: "/film" },
+                  { name: "Foto", href: "/foto" },
+                  { name: "Das sind wir", href: "/das-sind-wir" },
+                  { name: "Referenzen", href: "/referenzen" },
                 ]}
                 ctaButton={{ text: "Kontaktiere uns ", href: "#contact" }}
               />
