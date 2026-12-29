@@ -17,6 +17,8 @@ export type SpatialCardItem = {
   imageAlt?: string;
   embedUrl?: string;
   externalUrl?: string;
+  externalLabel?: string;
+  embedAspect?: "vertical" | "video";
 };
 
 export type SpatialCardSliderProps = {
@@ -365,7 +367,10 @@ const SpatialCardSlider = ({
           >
             <div
               onClick={(event) => event.stopPropagation()}
-              className="flex w-full max-w-[420px] flex-col overflow-hidden rounded-[var(--radius)] border border-foreground/10 bg-background shadow-2xl"
+              className={cls(
+                "flex w-full flex-col overflow-hidden rounded-[var(--radius)] border border-foreground/10 bg-background shadow-2xl",
+                activeEmbed.embedAspect === "video" ? "max-w-4xl" : "max-w-[420px]"
+              )}
             >
               <div className="flex items-center justify-between gap-3 border-b border-foreground/10 px-4 py-3">
                 <h3 className="truncate text-base font-semibold text-foreground">
@@ -379,7 +384,7 @@ const SpatialCardSlider = ({
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-medium text-foreground/70 transition-colors hover:bg-secondary-cta/60 hover:text-foreground"
                     >
-                      <span>Instagram</span>
+                      <span>{activeEmbed.externalLabel ?? "Instagram"}</span>
                       <ExternalLink className="size-3.5" strokeWidth={2} />
                     </a>
                   )}
@@ -393,16 +398,30 @@ const SpatialCardSlider = ({
                   </button>
                 </div>
               </div>
-              <div className="max-h-[78vh] w-full overflow-y-auto bg-background">
-                <iframe
-                  src={activeEmbed.embedUrl}
-                  title={activeEmbed.title}
-                  allow="autoplay; encrypted-media; picture-in-picture"
-                  allowFullScreen
-                  loading="lazy"
-                  className="block h-[680px] w-full border-0"
-                />
-              </div>
+              {activeEmbed.embedAspect === "video" ? (
+                <div className="aspect-video w-full bg-foreground">
+                  <iframe
+                    src={activeEmbed.embedUrl}
+                    title={activeEmbed.title}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                    loading="lazy"
+                    className="block h-full w-full border-0"
+                  />
+                </div>
+              ) : (
+                <div className="max-h-[78vh] w-full overflow-y-auto bg-background">
+                  <iframe
+                    src={activeEmbed.embedUrl}
+                    title={activeEmbed.title}
+                    allow="autoplay; encrypted-media; picture-in-picture"
+                    allowFullScreen
+                    loading="lazy"
+                    className="block h-[680px] w-full border-0"
+                  />
+                </div>
+              )}
             </div>
           </div>,
           document.body
