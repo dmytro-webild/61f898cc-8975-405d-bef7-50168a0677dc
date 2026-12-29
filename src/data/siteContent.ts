@@ -199,6 +199,26 @@ export const PHOTO_CHAPTERS: PhotoChapter[] = [
         imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798554908466-cwze9ler.jpg",
         imageAlt: "Junger Mann mit Mütze und dunklem Strickpullover am Strand bei Sonnenuntergang vor Dünen",
       },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798580683534-ro9hidb0.jpg",
+        imageAlt: "Junger Mann in dunkelblau-weiss gestreiftem Strickpullover sitzt im warmen Gegenlicht des Sonnenuntergangs auf einer Mauer mit Blick über Häuser und Bäume",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798580683535-9c86mmsc.jpg",
+        imageAlt: "Frau in silberner Steppweste und gelbgrünem Langarmshirt steht vor einem rosafarbenen Papierhintergrund auf einer Wiese vor einem dunklen Waldrand",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798580683536-gcc66hbq.jpg",
+        imageAlt: "Gruppe junger Männer in Tarnanzügen, Schutzwesten und Paintball-Masken draussen auf einem Feld vor einem Zaun unter bewölktem Himmel",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798580683537-2665ic2u.jpg",
+        imageAlt: "Junger Mann mit Mütze und dunklem Strickpullover mit PARIS-Aufschrift steht mit ausgebreiteten Armen und geschlossenen Augen am Kieselstrand im warmen Abendlicht",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798580683537-q0sghgn8.jpg",
+        imageAlt: "Portraitfotografie aus dem Portfolio von FILMEUNDSO MULTIMEDIA",
+      },
     ],
   },
   {
