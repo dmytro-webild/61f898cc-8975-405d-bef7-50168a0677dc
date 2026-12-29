@@ -101,32 +101,41 @@ const LIGHT_BEAD_FRAGMENT = `
   }
 `;
 
-function drawArcText(
+// Exact stylized soccer ball traced from the uploaded FC Hünibach crest (centered at 100,100; radius 100)
+const FC_HUENIBACH_BALL_PATH =
+  "M81.6,1.2L94.2,-0.0L97.7,1.1L82.8,9.5L73.6,16.6L64.2,26.0L63.3,28.8L64.2,29.8L70.9,30.5L72.9,29.8L85.2,18.9L101.3,9.8L113.2,5.7L124.4,3.8L133.6,5.1L140.3,7.7L157.8,17.6L160.1,19.8L159.1,20.6L141.1,26.4L129.3,32.7L125.2,35.8L117.6,42.0L111.9,48.0L105.0,57.3L97.1,72.9L94.2,74.6L82.6,75.2L70.9,74.0L61.6,71.6L50.3,66.9L37.6,59.1L29.0,51.2L22.4,43.6L21.1,40.7L22.0,36.8L33.2,24.8L49.5,13.0L66.4,5.2ZM167.6,29.1L171.0,29.9L174.0,31.8L183.2,43.4L189.9,55.1L197.0,73.4L199.5,84.9L200.2,101.2L199.2,117.2L194.8,133.5L190.1,145.0L183.3,156.7L175.3,167.0L168.6,173.5L176.3,147.7L178.0,133.3L178.2,122.2L177.5,120.7L175.6,120.6L173.8,121.7L170.4,124.8L169.5,126.7L166.6,149.8L161.9,165.9L157.6,175.3L151.2,184.9L145.0,190.1L128.6,196.7L112.8,199.8L108.4,199.7L107.6,198.9L108.2,197.8L118.4,182.3L125.2,166.1L127.9,154.7L129.5,136.0L127.9,119.8L125.1,108.3L118.3,92.1L107.3,75.4L107.7,71.3L110.7,65.6L117.5,55.9L127.9,45.4L131.3,44.3L133.9,46.2L145.1,58.7L154.4,72.8L163.0,91.6L164.1,92.5L165.5,92.0L170.1,87.2L169.5,82.7L167.3,78.0L162.7,68.8L155.4,57.3L140.0,38.4L142.0,36.1L148.1,33.5L157.0,30.7ZM12.5,50.4L14.8,49.3L16.1,50.1L24.9,59.7L39.3,71.2L41.0,73.5L37.8,94.2L37.5,103.5L39.1,119.8L41.1,124.8L47.7,127.2L48.8,126.4L48.9,122.1L46.9,110.5L46.7,94.2L47.6,85.4L49.2,78.2L50.3,77.3L70.9,83.4L91.6,84.4L92.6,85.2L90.8,108.1L91.1,115.1L93.3,129.1L94.6,131.8L96.5,132.7L105.8,132.3L117.4,130.0L119.4,130.6L120.1,131.7L120.2,143.0L117.6,158.8L114.7,161.9L103.4,164.3L96.5,164.9L75.6,164.6L61.7,162.2L52.6,159.7L40.9,155.3L27.0,148.4L10.7,136.9L6.0,132.3L3.0,126.5L0.2,112.8L-0.3,98.8L0.5,84.9L3.0,73.4L7.8,59.7ZM14.7,152.5L15.2,151.9L16.2,152.4L29.3,160.1L38.8,164.3L52.5,169.3L61.7,171.6L75.6,173.9L84.9,174.5L98.8,174.2L110.4,172.5L111.8,173.5L111.4,175.5L103.6,188.6L96.3,197.4L91.9,199.8L84.9,199.6L73.4,197.1L59.7,192.2L43.4,183.2L31.7,174.0L23.9,165.9L17.6,157.8Z";
+
+const FC_HUENIBACH_TOP_ARC: ReadonlyArray<{ ch: string; deg: number }> = [
+  { ch: "F", deg: -155.9 },
+  { ch: "C", deg: -142.5 },
+  { ch: "H", deg: -121.0 },
+  { ch: "Ü", deg: -105.7 },
+  { ch: "N", deg: -90.1 },
+  { ch: "I", deg: -78.1 },
+  { ch: "B", deg: -66.6 },
+  { ch: "A", deg: -51.6 },
+  { ch: "C", deg: -38.9 },
+  { ch: "H", deg: -24.1 },
+];
+
+function drawPositionedArcText(
   ctx: CanvasRenderingContext2D,
-  text: string,
+  glyphs: ReadonlyArray<{ ch: string; deg: number }>,
   cx: number,
   cy: number,
   radius: number,
-  startAngle: number,
-  endAngle: number,
-  bottom = false,
 ) {
-  const chars = text.split("");
-  if (!chars.length) return;
-  const totalSpan = endAngle - startAngle;
-  const step = chars.length > 1 ? totalSpan / (chars.length - 1) : 0;
-
   ctx.save();
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  chars.forEach((ch, idx) => {
-    const angle = startAngle + step * idx;
+  for (const { ch, deg } of glyphs) {
+    const angle = (deg * Math.PI) / 180;
     ctx.save();
     ctx.translate(cx + Math.cos(angle) * radius, cy + Math.sin(angle) * radius);
-    ctx.rotate(bottom ? angle - Math.PI / 2 : angle + Math.PI / 2);
+    ctx.rotate(angle + Math.PI / 2);
     ctx.fillText(ch, 0, 0);
     ctx.restore();
-  });
+  }
   ctx.restore();
 }
 
@@ -216,38 +225,32 @@ const DRAW_LOGOS: Record<ClientLogoShape, (ctx: CanvasRenderingContext2D, w: num
 
   "fc-huenibach": (ctx, w, h) => {
     const cx = w / 2;
-    const cy = h / 2;
-    const outerR = 222;
-    const innerR = 132;
+    const cy = h / 2 + 4;
+    const outerR = 228;
+    const ballR = outerR * 0.647;
+    const ballScale = ballR / 100;
 
-    // Outer thick crest ring
-    ctx.lineWidth = 17;
-    ctx.beginPath();
-    ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
-    ctx.stroke();
+    // Exact stylized FC Hünibach soccer ball traced from the uploaded crest
+    ctx.save();
+    ctx.translate(cx - ballR, cy - ballR);
+    ctx.scale(ballScale, ballScale);
+    ctx.fill(new Path2D(FC_HUENIBACH_BALL_PATH), "evenodd");
+    ctx.restore();
 
-    // Inner ring separating text band from center emblem
-    ctx.lineWidth = 11;
-    ctx.beginPath();
-    ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
-    ctx.stroke();
+    // Top arched club name positioned at the exact letter angles of the crest
+    ctx.font = '800 58px "DM Sans", sans-serif';
+    drawPositionedArcText(ctx, FC_HUENIBACH_TOP_ARC, cx, cy, outerR * 0.822);
 
-    // Curved club name & founding year with wide readable letter spacing
-    ctx.font = '800 50px "DM Sans", sans-serif';
-    drawArcText(ctx, "FC HÜNIBACH", cx, cy, (outerR + innerR) / 2, -Math.PI * 0.94, -Math.PI * 0.06, false);
-    ctx.font = '800 54px "DM Sans", sans-serif';
-    drawArcText(ctx, "1974", cx, cy, (outerR + innerR) / 2, Math.PI * 0.67, Math.PI * 0.33, true);
-
-    // Classic stylized center badge
-    ctx.lineWidth = 12;
-    ctx.beginPath();
-    ctx.arc(cx, cy, 88, 0, Math.PI * 2);
-    ctx.stroke();
-
-    ctx.font = '900 84px "Manrope", "DM Sans", sans-serif';
+    // Bottom founding year centered straight under the ball
+    ctx.font = '800 52px "DM Sans", sans-serif';
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText("FH", cx, cy + 3);
+    const yearY = cy + outerR * 0.812;
+    const yearDigits = ["1", "9", "7", "4"];
+    const yearSpacing = 33;
+    yearDigits.forEach((digit, idx) => {
+      ctx.fillText(digit, cx + (idx - 1.5) * yearSpacing, yearY);
+    });
   },
 
   lab37: (ctx, w, h) => {
@@ -841,6 +844,49 @@ const ParticleBento = ({
                               fill="currentColor"
                             >
                               <path d={SPITAL_THUN_LOGO_PATH} fillRule="evenodd" clipRule="evenodd" />
+                            </svg>
+                          ) : item.shape === "fc-huenibach" ? (
+                            <svg
+                              viewBox="0 0 260 260"
+                              aria-label={item.title}
+                              className="h-32 w-auto text-foreground transition-colors duration-300 group-hover:text-accent"
+                              fill="currentColor"
+                            >
+                              <g transform="translate(52 54) scale(0.78)">
+                                <path d={FC_HUENIBACH_BALL_PATH} fillRule="evenodd" clipRule="evenodd" />
+                              </g>
+                              {FC_HUENIBACH_TOP_ARC.map(({ ch, deg }) => {
+                                const rad = (deg * Math.PI) / 180;
+                                const x = 130 + Math.cos(rad) * 98;
+                                const y = 132 + Math.sin(rad) * 98;
+                                return (
+                                  <text
+                                    key={`${ch}-${deg}`}
+                                    x={x}
+                                    y={y}
+                                    textAnchor="middle"
+                                    dominantBaseline="central"
+                                    transform={`rotate(${deg + 90} ${x} ${y})`}
+                                    fontSize="30"
+                                    fontWeight="800"
+                                    fontFamily="DM Sans, sans-serif"
+                                  >
+                                    {ch}
+                                  </text>
+                                );
+                              })}
+                              <text
+                                x="130"
+                                y="229"
+                                textAnchor="middle"
+                                dominantBaseline="central"
+                                fontSize="27"
+                                fontWeight="800"
+                                letterSpacing="2"
+                                fontFamily="DM Sans, sans-serif"
+                              >
+                                1974
+                              </text>
                             </svg>
                           ) : (
                             <span className="text-2xl font-semibold tracking-tight text-foreground">
