@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { motion, useInView, useReducedMotion } from "motion/react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { cls } from "@/lib/utils";
 
 const EASE = [0.65, 0, 0.35, 1] as const;
@@ -15,6 +16,8 @@ const INTRO_EASE = [0.16, 1, 0.3, 1] as const;
 export type ExpandingPanelItem = {
   title?: string;
   description?: string;
+  href?: string;
+  linkLabel?: string;
   imagePosition?: string;
 } & (
   | { imageSrc: string; imageAlt: string; videoSrc?: never }
@@ -56,6 +59,7 @@ const ExpandingPanelSlider = ({
   nextLabel = "Weiter",
   onActiveChange,
 }: ExpandingPanelSliderProps) => {
+  const navigate = useNavigate();
   const viewportRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
   const [isVertical, setIsVertical] = useState(
@@ -150,7 +154,7 @@ const ExpandingPanelSlider = ({
           size.height > 0 &&
           items.map((item, index) => {
             const isActive = index === activeIndex;
-            const hasCopy = Boolean(item.title || item.description);
+            const hasCopy = Boolean(item.title || item.description || item.href);
             const itemKey = item.imageSrc ?? item.videoSrc ?? `panel-${index}`;
             const label = item.title
               ? `${item.title} (${index + 1} von ${count})`
@@ -163,7 +167,13 @@ const ExpandingPanelSlider = ({
                 aria-roledescription="slide"
                 aria-label={label}
                 aria-current={isActive ? "true" : undefined}
-                onClick={() => setActiveIndex(index)}
+                onClick={() => {
+                  if (isActive && item.href) {
+                    navigate(item.href);
+                  } else {
+                    setActiveIndex(index);
+                  }
+                }}
                 initial={false}
                 animate={
                   isVertical
@@ -238,11 +248,11 @@ const ExpandingPanelSlider = ({
                           "pointer-events-none absolute -inset-x-px -bottom-px h-2/5",
                           shade === "blur"
                             ? "backdrop-blur-xl mask-[linear-gradient(to_bottom,transparent,black_60%)]"
-                            : "bg-gradient-to-t from-foreground/70 to-transparent",
+                            : "bg-gradient-to-t from-foreground/75 via-foreground/25 to-transparent",
                         )}
                         aria-hidden="true"
                       />
-                      <div className="absolute inset-x-0 bottom-0 z-10 p-6 xl:p-7 2xl:p-8">
+                      <div className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-6 xl:p-7 2xl:p-8">
                         <motion.div
                           initial={false}
                           animate={{
@@ -254,17 +264,38 @@ const ExpandingPanelSlider = ({
                             ease: [0.645, 0.045, 0.355, 1],
                             delay: isActive ? 0.35 : 0,
                           }}
-                          className="flex flex-col gap-1 text-primary-cta-text"
+                          className="flex flex-wrap items-end justify-between gap-3 text-primary-cta-text"
                         >
-                          {item.title && (
-                            <h3 className="text-xl md:text-2xl 2xl:text-3xl font-semibold leading-tight">
-                              {item.title}
-                            </h3>
-                          )}
-                          {item.description && (
-                            <p className="max-w-md text-sm md:text-base 2xl:text-lg leading-snug text-balance">
-                              {item.description}
-                            </p>
+                          <div className="flex flex-col gap-1">
+                            {item.title && (
+                              <h3 className="text-2xl md:text-3xl 2xl:text-4xl font-semibold leading-tight">
+                                {item.title}
+                              </h3>
+                            )}
+                            {item.description && (
+                              <p className="max-w-md text-sm md:text-base 2xl:text-lg leading-snug text-balance">
+                                {item.description}
+                              </p>
+                            )}
+                          </div>
+                          {item.href && (
+                            <Link
+                              to={item.href}
+                              tabIndex={isActive ? 0 : -1}
+                              onClick={(event) => event.stopPropagation()}
+                              aria-label={`${item.title ?? "Kapitel"} – ${item.linkLabel ?? "Galerie ansehen"}`}
+                              className={cls(
+                                "group/link inline-flex items-center gap-1.5 rounded-full bg-background/18 border border-background/30 backdrop-blur-md px-4 py-2 text-sm font-medium text-primary-cta-text transition-colors hover:bg-background/30 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
+                                !isActive && "pointer-events-none",
+                              )}
+                            >
+                              <span>{item.linkLabel ?? "Galerie ansehen"}</span>
+                              <ArrowUpRight
+                                className="size-4 transition-transform duration-300 group-hover/link:rotate-45"
+                                strokeWidth={2}
+                                aria-hidden="true"
+                              />
+                            </Link>
                           )}
                         </motion.div>
                       </div>
