@@ -147,8 +147,8 @@ export const TEAM_MEMBERS: TeamFlipMember[] = [
     role: "Kamera - schnitt - design",
     frontImageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798558618721-db692lg0.jpg",
     frontImageAlt: "Noah in schwarzer Lederjacke mit kleinem Mikrofon vor dem Spielfeld und den blau-weiss-roten Tribünen eines Fussballstadions",
-    backImageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798558958538-o4isa25k.jpg",
-    backImageAlt: "Noah im blau-weiss gestreiften Hemd blickt am Kieselstrand bei Sonnenuntergang am Meer konzentriert auf das Display seiner Kamera",
+    backImageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798573169959-1gwry3fp.png",
+    backImageAlt: "Noah mit Sonnenbrille, dunkelgrauem Hemd, weisser Hose und zwei Kameras bei einer Hochzeit im gepflasterten Innenhof",
     bio: [
       "Ich bin Noah Urfer, 25 Jahre alt und beschäftige mich seit 2017 mit Kameras. In dieser Zeit habe ich mir viel wissen angeeignet, welches ich gerne teile.",
       "Lieblingslied - Wanted, Pt. 2 Nevelle Viracocha",
