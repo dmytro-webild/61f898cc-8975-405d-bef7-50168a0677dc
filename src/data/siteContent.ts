@@ -137,8 +137,8 @@ export const TEAM_MEMBERS: TeamFlipMember[] = [
     backImageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798572991873-teukjj97.jpg",
     backImageAlt: "Blerton im weissen Hemd mit Kamera und Blitz am Abendevent beim Essen eines Stücks Wassermelone vor Lichterketten",
     bio: [
-      "Ich bin Blerton Tafili 25 Jahre alt und seit 2024 dabei. Ich bin offen für jedes Gespräch und mit meinen albanischen Wurtseln habe ich oft einen anderen Blickwinkel auf das Bild.",
-      "Lieblingslied - Obsession Tayna",
+      "Ich bin Blerton Tafili, 25 Jahre alt und habe seit 2023 eine Kamera in der Hand. Mich begeistert die Verbindung von Kreativität und Technik. Sowohl hinter der Kamera als auch im Schnitt probiere ich gerne Neues aus.",
+      "Lieblinglied – Sdi Sa Here, Erno und Lluni",
     ],
   },
   {
