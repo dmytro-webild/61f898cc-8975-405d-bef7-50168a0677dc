@@ -80,52 +80,111 @@ export const FILM_ITEMS: SpatialCardItem[] = [
   },
 ];
 
-export const PHOTO_ITEMS: ExpandingPanelItem[] = [
+export type PhotoGalleryImage = {
+  imageSrc: string;
+  imageAlt: string;
+  imagePosition?: string;
+  caption?: string;
+};
+
+export type PhotoChapter = {
+  slug: string;
+  title: string;
+  coverImageSrc: string;
+  coverImageAlt: string;
+  coverImagePosition?: string;
+  images: PhotoGalleryImage[];
+};
+
+export const PHOTO_CHAPTERS: PhotoChapter[] = [
   {
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798554908463-nhc0cxop.jpg",
-    imageAlt: "Frau mit Kamera auf einer Dachterrasse mit Blick über die Dächer von Paris und die Opéra Garnier",
-    imagePosition: "35% 50%",
+    slug: "travel",
+    title: "Travel",
+    coverImageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798554908463-nhc0cxop.jpg",
+    coverImageAlt: "Frau mit Kamera auf einer Dachterrasse mit Blick über die Dächer von Paris und die Opéra Garnier",
+    coverImagePosition: "35% 50%",
+    images: [
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798554908463-nhc0cxop.jpg",
+        imageAlt: "Frau mit Kamera auf einer Dachterrasse mit Blick über die Dächer von Paris und die Opéra Garnier",
+        imagePosition: "35% 50%",
+      },
+    ],
   },
   {
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798554908464-rrz7ouag.jpg",
-    imageAlt: "Drei Fussballspieler beim Vorbereiten vor dem Gebäude des C.F. L'Alfàs del Pi, einer bindet orangefarbene Fussballschuhe",
+    slug: "sport",
+    title: "Sport",
+    coverImageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798554908464-rrz7ouag.jpg",
+    coverImageAlt: "Drei Fussballspieler beim Vorbereiten vor dem Gebäude des C.F. L'Alfàs del Pi, einer bindet orangefarbene Fussballschuhe",
+    images: [
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798554908464-rrz7ouag.jpg",
+        imageAlt: "Drei Fussballspieler beim Vorbereiten vor dem Gebäude des C.F. L'Alfàs del Pi, einer bindet orangefarbene Fussballschuhe",
+      },
+    ],
   },
   {
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798554908465-fz29lmfp.jpg",
-    imageAlt: "Schwarz-Weiss-Aufnahme des Eiffelturms und der Seine durch ein Zugfenster in Paris",
-    imagePosition: "50% 35%",
+    slug: "bw",
+    title: "B&W",
+    coverImageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798554908465-fz29lmfp.jpg",
+    coverImageAlt: "Schwarz-Weiss-Aufnahme des Eiffelturms und der Seine durch ein Zugfenster in Paris",
+    coverImagePosition: "50% 35%",
+    images: [
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798554908465-fz29lmfp.jpg",
+        imageAlt: "Schwarz-Weiss-Aufnahme des Eiffelturms und der Seine durch ein Zugfenster in Paris",
+        imagePosition: "50% 35%",
+      },
+    ],
   },
   {
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798554908466-cwze9ler.jpg",
-    imageAlt: "Junger Mann mit Mütze und dunklem Strickpullover am Strand bei Sonnenuntergang vor Dünen",
+    slug: "portraits",
+    title: "Portraits",
+    coverImageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798554908466-cwze9ler.jpg",
+    coverImageAlt: "Junger Mann mit Mütze und dunklem Strickpullover am Strand bei Sonnenuntergang vor Dünen",
+    images: [
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798554908466-cwze9ler.jpg",
+        imageAlt: "Junger Mann mit Mütze und dunklem Strickpullover am Strand bei Sonnenuntergang vor Dünen",
+      },
+    ],
   },
   {
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798554908467-06r8wrvb.jpg",
-    imageAlt: "Fotografie aus dem Portfolio von FILMEUNDSO MULTIMEDIA",
+    slug: "technik",
+    title: "Technik",
+    coverImageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798555278394-ajtsjvbj.jpg",
+    coverImageAlt: "Ein SWISS-Passagierflugzeug beim Start von der Rollbahn in den nebligen Himmel",
+    coverImagePosition: "50% 55%",
+    images: [
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798555278394-ajtsjvbj.jpg",
+        imageAlt: "Ein SWISS-Passagierflugzeug beim Start von der Rollbahn in den nebligen Himmel",
+        imagePosition: "50% 55%",
+      },
+    ],
   },
   {
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798555278391-9yembniu.jpg",
-    imageAlt: "Schwarz-Weiss-Porträt eines lächelnden jungen Mannes mit Kopfhörer, der sich aus einem Zugfenster lehnt, mit Spiegelung in der Scheibe",
-    imagePosition: "50% 45%",
-  },
-  {
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798555278392-2d622gdm.jpg",
-    imageAlt: "Sonnige Küstenstrasse mit Palmen, Meer, steilen Felsen im Hintergrund und violetten Bougainvillea-Blüten an einer weissen Mauer",
-  },
-  {
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798555278393-wl2cub48.jpg",
-    imageAlt: "Ein Paar in dunklen Jacken küsst sich in einer gepflasterten Gasse der Berner Altstadt mit Blick auf den Zytglogge-Turm",
-  },
-  {
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798555278394-ajtsjvbj.jpg",
-    imageAlt: "Ein SWISS-Passagierflugzeug beim Start von der Rollbahn in den nebligen Himmel",
-    imagePosition: "50% 55%",
-  },
-  {
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798555278396-6i73mv1z.jpg",
-    imageAlt: "Fotografie aus dem Portfolio von FILMEUNDSO MULTIMEDIA",
+    slug: "hochzeiten",
+    title: "Hochzeiten",
+    coverImageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798555278396-6i73mv1z.jpg",
+    coverImageAlt: "Hochzeitsfotografie aus dem Portfolio von FILMEUNDSO MULTIMEDIA",
+    images: [
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798555278396-6i73mv1z.jpg",
+        imageAlt: "Hochzeitsfotografie aus dem Portfolio von FILMEUNDSO MULTIMEDIA",
+      },
+    ],
   },
 ];
+
+export const PHOTO_ITEMS: ExpandingPanelItem[] = PHOTO_CHAPTERS.map((chapter) => ({
+  title: chapter.title,
+  href: `/fotos/${chapter.slug}`,
+  linkLabel: "Galerie ansehen",
+  imageSrc: chapter.coverImageSrc,
+  imageAlt: chapter.coverImageAlt,
+  imagePosition: chapter.coverImagePosition,
+}));
 
 export const TEAM_MEMBERS: TeamFlipMember[] = [
   {
