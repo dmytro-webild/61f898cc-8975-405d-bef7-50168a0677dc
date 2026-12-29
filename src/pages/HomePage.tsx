@@ -30,8 +30,8 @@ export default function HomePage() {
           <FeaturesSpatialCarousel
             textAnimation="slide-up"
             tag="Projekte"
-            title="Filmprojekte und Fotos "
-            description="Every protocol starts with data — your bloodwork, your genetics, your goals. No guesswork. No generic plans. Just precision medicine that moves the needle."
+            title="Filme "
+            description=""
             items={[
               {
                 title: "Baschi - Mühle Hunziken",
