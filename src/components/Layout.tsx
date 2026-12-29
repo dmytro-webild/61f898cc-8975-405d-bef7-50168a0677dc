@@ -12,10 +12,7 @@ export default function Layout() {
       <NavbarFloating
                 navItems={[
                   { name: "Film", href: "#services" },
-                  { name: "Foto", href: "#how-it-works" },
-                  { name: "Das sind Wir", href: "#pricing" },
-                  { name: "Weitere Reverenzen", href: "#blog" },
-                  { name: "FAQ", href: "#faq" },
+                  { name: "Foto", href: "#foto" },
                 ]}
                 ctaButton={{ text: "Kontaktiere uns ", href: "#contact" }}
               />
@@ -38,15 +35,12 @@ export default function Layout() {
                     title: "Services",
                     items: [
                       { label: "Diagnostics", href: "#services" },
-                      { label: "Protocols", href: "#how-it-works" },
-                      { label: "Pricing", href: "#pricing" },
+                      { label: "Foto", href: "#foto" },
                     ],
                   },
                   {
                     title: "Resources",
                     items: [
-                      { label: "Journal", href: "#blog" },
-                      { label: "FAQ", href: "#faq" },
                       { label: "Contact", href: "#contact" },
                     ],
                   },
