@@ -62,10 +62,14 @@ export default function HomePage() {
                 embedAspect: "video",
               },
               {
-                title: "Projekt 4",
+                title: "Symphony of Life",
                 description: "",
-                imageSrc: "https://img.b2bpic.net/free-photo/people-working-together-new-film_23-2149066349.jpg",
-                imageAlt: "People working together for a new film",
+                imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798543442722-lh5k5436.png",
+                imageAlt: "Ein lächelnder Mann mit runder Brille im Studio vor einem Kondensatormikrofon im warmen orangefarbenen und blauen Licht",
+                embedUrl: "https://www.youtube.com/embed/UceGI6JWMfc?autoplay=1&rel=0",
+                externalUrl: "https://youtu.be/UceGI6JWMfc",
+                externalLabel: "YouTube",
+                embedAspect: "video",
               },
               {
                 title: "Projekt 5",
