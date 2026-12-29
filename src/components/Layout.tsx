@@ -12,10 +12,10 @@ export default function Layout() {
       <NavbarFloating
                 logo="FILMEUNDSO"
                 navItems={[
-                  { name: "Services", href: "#services" },
-                  { name: "How It Works", href: "#how-it-works" },
-                  { name: "Pricing", href: "#pricing" },
-                  { name: "Journal", href: "#blog" },
+                  { name: "Projekte", href: "#services" },
+                  { name: "Das sind Wir", href: "#how-it-works" },
+                  { name: "Unsere Kunden", href: "#pricing" },
+                  { name: "Galerie", href: "#blog" },
                   { name: "FAQ", href: "#faq" },
                 ]}
                 ctaButton={{ text: "Apply Now", href: "#contact" }}
