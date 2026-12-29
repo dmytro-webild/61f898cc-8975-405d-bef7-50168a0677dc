@@ -150,7 +150,7 @@ export const TEAM_MEMBERS: TeamFlipMember[] = [
     backImageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798558958538-o4isa25k.jpg",
     backImageAlt: "Noah im blau-weiss gestreiften Hemd blickt am Kieselstrand bei Sonnenuntergang am Meer konzentriert auf das Display seiner Kamera",
     bio: [
-      "Ich bin 25 Jahre alt und beschäftige mich seit 2017 mit allem was mit Kameras zu tun hat. ",
+      "Ich bin Noah Urfer, 25 Jahre alt und beschäftige mich seit 2017 mit Kameras. In dieser Zeit habe ich mir viel wissen angeeignet, welches ich gerne teile.",
       "Lieblingslied - Wanted, Pt. 2 Nevelle Viracocha",
     ],
   },
