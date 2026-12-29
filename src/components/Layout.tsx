@@ -11,6 +11,7 @@ export default function Layout() {
       <SiteBackgroundSlot />
       <NavbarFloating
                 logo="FILMEUNDSO"
+                logoClassName="text-[length:calc(var(--text-xl)/2)]"
                 navItems={[
                   { name: "Services", href: "#services" },
                   { name: "How It Works", href: "#how-it-works" },

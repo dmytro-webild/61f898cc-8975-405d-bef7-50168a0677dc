@@ -78,7 +78,7 @@ const HeroOverlayStatistics = ({
               initial={logoVariant.initial}
               animate={logoVariant.animate}
               transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
-              className="w-full max-w-[38rem] py-1 mx-auto"
+              className="w-1/2 max-w-[19rem] py-1 mx-auto"
             >
               <span className="block drop-shadow-[0_4px_24px_rgba(0,0,0,0.4)]">
                 <span className="relative block w-full overflow-hidden aspect-[814/173]">

@@ -6,6 +6,7 @@ import Button from "@/components/ui/Button";
 
 interface NavbarFloatingProps {
   logo: string;
+  logoClassName?: string;
   navItems: { name: string; href: string }[];
   ctaButton: { text: string; href: string };
 }
@@ -19,7 +20,7 @@ const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string, on
   onClose?.();
 };
 
-const NavbarFloating = ({ logo, navItems, ctaButton }: NavbarFloatingProps) => {
+const NavbarFloating = ({ logo, logoClassName, navItems, ctaButton }: NavbarFloatingProps) => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -48,7 +49,7 @@ const NavbarFloating = ({ logo, navItems, ctaButton }: NavbarFloatingProps) => {
       <nav data-section="navbar" className="fixed z-1000 top-5 left-1/2 -translate-x-1/2 w-content-width">
         <div className="mx-auto w-full md:w-1/2 overflow-hidden rounded backdrop-blur-sm card">
           <div className="relative z-10 flex items-center justify-between gap-3 xl:gap-4 2xl:gap-5 p-3 xl:p-4 2xl:p-5">
-            <a href="/" className="text-xl font-medium text-foreground">{logo}</a>
+            <a href="/" className={cls("font-medium text-foreground", logoClassName ?? "text-xl")}>{logo}</a>
 
             <div
               className="flex items-center justify-center shrink-0 size-9 rounded cursor-pointer primary-button"
