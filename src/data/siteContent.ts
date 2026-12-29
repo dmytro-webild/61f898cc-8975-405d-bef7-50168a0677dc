@@ -175,6 +175,18 @@ export const PHOTO_CHAPTERS: PhotoChapter[] = [
         imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798579706799-cxrqeink.jpg",
         imageAlt: "Schwarz-Weiss-Fotografie aus dem Portfolio von FILMEUNDSO MULTIMEDIA",
       },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798579993853-mbk09jr7.jpg",
+        imageAlt: "Schwarz-Weiss-Aufnahme vom Eiffelturm hinunter auf den Platz mit langen Schatten der Besucher, eingerahmt von der Eisenkonstruktion",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798579993855-g675oa6o.jpg",
+        imageAlt: "Schwarz-Weiss-Aufnahme des Eiffelturms mit bewegungsunscharfen Passanten im Vordergrund auf der Terrasse am Trocadéro",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798579993856-v01hsdty.jpg",
+        imageAlt: "Schwarz-Weiss-Aufnahme eines Mannes in weissem T-Shirt und Sonnenbrille mit verschränkten Armen auf einem Stein in einem dunklen Waldbach",
+      },
     ],
   },
   {
