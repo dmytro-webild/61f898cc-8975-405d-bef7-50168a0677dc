@@ -7,6 +7,7 @@ type FooterLink = {
   sublabel?: string;
   href?: string;
   onClick?: () => void;
+  newTab?: boolean;
 };
 
 type FooterColumn = {
@@ -71,14 +72,27 @@ const FooterMenuLinkItem = ({ label, sublabel, href, onClick }: FooterLink) => {
   );
 };
 
-const FooterBottomLink = ({ label, href, onClick }: FooterLink) => {
+const FooterBottomLink = ({ label, href, onClick, newTab }: FooterLink) => {
   const handleClick = useButtonClick(href, onClick);
+  const className =
+    "text-sm opacity-50 hover:opacity-75 transition-opacity cursor-pointer";
+
+  if (href && newTab) {
+    return (
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={onClick}
+        className={className}
+      >
+        {label}
+      </a>
+    );
+  }
 
   return (
-    <button
-      onClick={handleClick}
-      className="text-sm opacity-50 hover:opacity-75 transition-opacity cursor-pointer"
-    >
+    <button onClick={handleClick} className={className}>
       {label}
     </button>
   );
@@ -164,7 +178,13 @@ const FooterSimpleMedia = ({
             <span className="text-sm opacity-50">{copyright}</span>
             <div className="flex items-center gap-3">
               {links.map((link) => (
-                <FooterBottomLink key={link.label} label={link.label} href={link.href} onClick={link.onClick} />
+                <FooterBottomLink
+                  key={link.label}
+                  label={link.label}
+                  href={link.href}
+                  onClick={link.onClick}
+                  newTab={link.newTab}
+                />
               ))}
             </div>
           </div>
