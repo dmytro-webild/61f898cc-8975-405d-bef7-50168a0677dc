@@ -173,6 +173,26 @@ export const PHOTO_CHAPTERS: PhotoChapter[] = [
         imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798555278396-6i73mv1z.jpg",
         imageAlt: "Hochzeitsfotografie aus dem Portfolio von FILMEUNDSO MULTIMEDIA",
       },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798579065589-rhtpckv4.jpg",
+        imageAlt: "Detailaufnahme einer Braut im weissen Spitzenkleid mit weissem Brautstrauss und Schleierkraut, eingehakt beim Bräutigam im dunklen Anzug",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798579065592-lxxzb8pg.jpg",
+        imageAlt: "Nahaufnahme einer Braut im weissen Spitzenkleid, die ihren weissen Brautstrauss mit Schleifenband in den Händen hält",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798579065594-42jpgqzc.jpg",
+        imageAlt: "Brautpaar blickt sich auf einem Balkon im warmen Gegenlicht der untergehenden Sonne vor Bäumen und Hügeln lächelnd an",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798579065595-8o4psr4n.jpg",
+        imageAlt: "Schwarz-Weiss-Aufnahme eines jubelnden Brautpaars mit erhobenen Händen, das zwischen applaudierenden Gästen und Seifenblasen hindurchgeht",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798579065596-9fz5twdn.jpg",
+        imageAlt: "Hochzeitsfotografie aus dem Portfolio von FILMEUNDSO MULTIMEDIA",
+      },
     ],
   },
 ];
