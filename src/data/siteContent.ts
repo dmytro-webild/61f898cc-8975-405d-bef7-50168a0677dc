@@ -155,6 +155,26 @@ export const PHOTO_CHAPTERS: PhotoChapter[] = [
         imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798579506554-gs8iczk8.jpg",
         imageAlt: "Schwarz-Weiss-Fotografie aus dem Portfolio von FILMEUNDSO MULTIMEDIA",
       },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798579706794-gjj3yk45.jpg",
+        imageAlt: "Schwarz-Weiss-Aufnahme einer Frau auf einem Balkon mit Blick über eine belebte, regennasse Stadtstrasse mit Autos und Häusern",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798579706796-p1lir52q.jpg",
+        imageAlt: "Schwarz-Weiss-Aufnahme eines Fussballspielers mit der Rückennummer 26 am Ball auf dem Rasen vor einer überdachten Stadiontribüne",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798579706797-vciveyt0.jpg",
+        imageAlt: "Schwarz-Weiss-Aufnahme von Musikern beim Spielen von Schwyzerörgeli in einem rustikalen Holzraum",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798579706798-d2smt8ze.jpg",
+        imageAlt: "Schwarz-Weiss-Aufnahme eines lächelnden Fussballspielers inmitten einer feiernden Menschenmenge vor einem historischen Rathaus mit Uhr",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798579706799-cxrqeink.jpg",
+        imageAlt: "Schwarz-Weiss-Fotografie aus dem Portfolio von FILMEUNDSO MULTIMEDIA",
+      },
     ],
   },
   {
