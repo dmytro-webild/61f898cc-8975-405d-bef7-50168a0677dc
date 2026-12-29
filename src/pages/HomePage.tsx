@@ -36,8 +36,10 @@ export default function HomePage() {
               {
                 title: "Baschi - Mühle Hunziken",
                 description: "",
-                imageSrc: "https://storage.googleapis.com/webild/default/templates/health-optimization/features/feature-1.webp?_wi=1",
-                imageAlt: "Comprehensive bloodwork and diagnostic testing at a clinical lab",
+                imageSrc: "/baschi-muehle-hunziken.jpg",
+                imageAlt: "Baschi live auf der Bühne in der Mühle Hunziken",
+                embedUrl: "https://www.instagram.com/reel/DhK_mFpR7-9/embed/",
+                externalUrl: "https://www.instagram.com/reel/DhK_mFpR7-9/?knvt=MXVtenNsYmw2cWNjZg==",
               },
               {
                 title: "Real-Time Insights",
