@@ -23,31 +23,14 @@ export default function Layout() {
       </main>
       <FooterSimpleMedia
                 imageSrc="https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798553721749-hmrsr0k7.jpg"
-                brand="FILMEUNDSO"
-                columns={[
-                  {
-                    title: "Company",
-                    items: [
-                      { label: "About", href: "#" },
-                      { label: "Careers", href: "#" },
-                      { label: "Press", href: "#" },
-                    ],
-                  },
-                  {
-                    title: "Services",
-                    items: [
-                      { label: "Diagnostics", href: "#services" },
-                      { label: "Foto", href: "#foto" },
-                      { label: "Das sind wir", href: "#das-sind-wir" },
-                      { label: "Referenzen", href: "#referenzen" },
-                    ],
-                  },
-                  {
-                    title: "Resources",
-                    items: [
-                      { label: "Contact", href: "#contact" },
-                    ],
-                  },
+                brand="FILMEUNDSO MULTIMEDIA"
+                brandLogoSrc="https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798553857571-bbb8l077.png"
+                menuItems={[
+                  { label: "Film", href: "#services" },
+                  { label: "Foto", href: "#foto" },
+                  { label: "Das sind wir", href: "#das-sind-wir" },
+                  { label: "Referenzen", href: "#referenzen" },
+                  { label: "Kontakt", href: "#contact" },
                 ]}
                 copyright="© 2026 FILMEUNDSO. All rights reserved."
                 links={[
