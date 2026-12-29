@@ -20,8 +20,8 @@ export default function HomePage() {
             title="FILMEUNDSO MULTIMEDIA"
             titleLogoSrc="https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798522610631-wyx3pkbb.png"
             description="Bloodwork. Biomarkers. Breakthroughs. We turn raw data into your unfair advantage — so aging becomes optional and peak performance becomes the baseline."
-            primaryButton={{ text: "Apply Now", href: "#contact" }}
-            secondaryButton={{ text: "See Our Protocols", href: "#services" }}
+            primaryButton={{ text: "Was wir machen ", href: "#contact" }}
+            secondaryButton={{ text: "Kontakt ", href: "#services" }}
             imageSrc="https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798522439873-ij7j4wok.jpg"
             avatarsSrc={[
               "https://randomuser.me/api/portraits/women/44.jpg",
