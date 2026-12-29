@@ -50,10 +50,13 @@ const FooterMenuLinkItem = ({ label, sublabel, href, onClick }: FooterLink) => {
 
   if (href) {
     const isDirectProtocol = /^(mailto:|tel:)/.test(href);
+    const isExternalLink = /^(https?:\/\/|www\.)/.test(href);
     return (
       <a
         href={href}
-        onClick={isDirectProtocol ? onClick : handleClick}
+        target={isExternalLink ? "_blank" : undefined}
+        rel={isExternalLink ? "noopener noreferrer" : undefined}
+        onClick={isDirectProtocol || isExternalLink ? onClick : handleClick}
         className={className}
       >
         {content}
