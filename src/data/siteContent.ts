@@ -213,6 +213,18 @@ export const PHOTO_CHAPTERS: PhotoChapter[] = [
         imageAlt: "Ein SWISS-Passagierflugzeug beim Start von der Rollbahn in den nebligen Himmel",
         imagePosition: "50% 55%",
       },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798580098197-2m9p8xrh.jpg",
+        imageAlt: "Rot-weisses Kleinflugzeug mit Schweizer Kreuz am Leitwerk und geöffnetem Cockpit auf dem Flugplatz vor Bergen, fotografiert aus einem Hangar",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798580098199-dc8uregx.jpg",
+        imageAlt: "Detailaufnahme der braunen Ledersitze im offenen Cockpit eines Kleinflugzeugs mit Blick auf die Rollbahn und grüne Berge",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798580098200-xrq9tavn.jpg",
+        imageAlt: "Aufnahme aus dem Cockpit während des Fluges über den Wolken und Alpen mit zwei Personen mit Headsets vor dem Instrumentenbrett",
+      },
     ],
   },
   {
