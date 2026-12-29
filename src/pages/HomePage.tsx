@@ -89,12 +89,12 @@ export default function HomePage() {
                 imageAlt: "African american it expert using ai technology to generate realistic images from text prompts young",
               },
               {
-                title: "Garage Burri AG - Leapmotor B05",
+                title: "Garage Burri - Leapmotor B05",
                 description: "",
-                imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798547552603-4e1wjitl.jpg",
-                imageAlt: "Eine Hand hält eine schwarze NFC-Schlüsselkarte an den glänzend schwarzen Außenspiegel eines gelben Leapmotor B05 mit leuchtendem Blinker",
+                imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798547825085-un4c6phb.jpg",
+                imageAlt: "Eine Hand hält eine schwarze Schlüsselkarte an den glänzend schwarzen Außenspiegel eines gelben Leapmotor B05 mit leuchtendem Blinker",
                 embedUrl: "https://www.instagram.com/reel/DbSUhMGuGut/embed/",
-                externalUrl: "https://www.instagram.com/reel/DbSUhMGuGut/?fqnt=M3FiemdmMXlrZDE1",
+                externalUrl: "https://www.instagram.com/reel/DbSUhMGuGut/?evlk=M3FiemdmMXlrZDE1",
               },
             ]}
           />
