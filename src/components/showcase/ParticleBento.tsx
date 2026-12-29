@@ -139,6 +139,53 @@ function drawPositionedArcText(
   ctx.restore();
 }
 
+// Exact layout measured from the uploaded trachsel.zeltner.architekten logo (bounds: 387 x 128)
+const TZ_ARCHITEKTEN_WIDTH = 387;
+const TZ_ARCHITEKTEN_HEIGHT = 128;
+
+const TZ_ARCHITEKTEN_SQUARES: ReadonlyArray<{ x: number; y: number; w: number; h: number }> = [
+  { x: 367, y: 0, w: 20, h: 20 },
+  { x: 251, y: 58, w: 20, h: 20 },
+  { x: 309, y: 58, w: 20, h: 20 },
+];
+
+const TZ_ARCHITEKTEN_DOTS: ReadonlyArray<{ x: number; y: number; w: number; h: number }> = [
+  { x: 118, y: 123, w: 4, h: 4 },
+  { x: 231, y: 123, w: 4, h: 4 },
+  { x: 297.5, y: 107.5, w: 4, h: 4 },
+];
+
+const TZ_ARCHITEKTEN_BOLD_GLYPHS: ReadonlyArray<{ ch: string; cx: number }> = [
+  { ch: "t", cx: 4.0 },
+  { ch: "r", cx: 17.5 },
+  { ch: "a", cx: 31.0 },
+  { ch: "c", cx: 47.5 },
+  { ch: "h", cx: 63.5 },
+  { ch: "s", cx: 80.0 },
+  { ch: "e", cx: 95.5 },
+  { ch: "l", cx: 109.5 },
+  { ch: "z", cx: 133.0 },
+  { ch: "e", cx: 148.5 },
+  { ch: "l", cx: 162.5 },
+  { ch: "t", cx: 174.0 },
+  { ch: "n", cx: 189.5 },
+  { ch: "e", cx: 207.5 },
+  { ch: "r", cx: 222.5 },
+];
+
+const TZ_ARCHITEKTEN_LIGHT_GLYPHS: ReadonlyArray<{ ch: string; cx: number }> = [
+  { ch: "a", cx: 245.5 },
+  { ch: "r", cx: 259.5 },
+  { ch: "c", cx: 272.0 },
+  { ch: "h", cx: 286.5 },
+  { ch: "t", cx: 309.5 },
+  { ch: "e", cx: 322.5 },
+  { ch: "k", cx: 338.0 },
+  { ch: "t", cx: 352.0 },
+  { ch: "e", cx: 365.5 },
+  { ch: "n", cx: 381.5 },
+];
+
 const DRAW_LOGOS: Record<ClientLogoShape, (ctx: CanvasRenderingContext2D, w: number, h: number) => void> = {
   "muehle-hunziken": (ctx, w, h) => {
     const palmW = 159;
@@ -183,20 +230,37 @@ const DRAW_LOGOS: Record<ClientLogoShape, (ctx: CanvasRenderingContext2D, w: num
   },
 
   "tz-architekten": (ctx, w, h) => {
-    const ox = w * 0.5;
-    const oy = h * 0.28;
-    // Signature ascending square-dot motif from trachsel.zeltner.architekten
-    ctx.fillRect(ox - 102, oy + 14, 30, 30);
-    ctx.fillRect(ox - 14, oy + 2, 52, 52);
-    ctx.fillRect(ox + 84, oy - 18, 30, 30);
-    ctx.fillRect(ox + 150, oy - 74, 68, 68);
+    const scale = Math.min((w * 0.94) / TZ_ARCHITEKTEN_WIDTH, (h * 0.84) / TZ_ARCHITEKTEN_HEIGHT);
+    const ox = (w - TZ_ARCHITEKTEN_WIDTH * scale) / 2;
+    const oy = (h - TZ_ARCHITEKTEN_HEIGHT * scale) / 2;
+    const fontPx = 25 * scale;
+    const baselineY = oy + 126.7 * scale;
+
+    // Three equal signature squares in the exact L-formation above "architekten"
+    for (const sq of TZ_ARCHITEKTEN_SQUARES) {
+      ctx.fillRect(ox + sq.x * scale, oy + sq.y * scale, sq.w * scale, sq.h * scale);
+    }
+
+    // Two square separator dots on the baseline and the square dot above "i"
+    for (const dot of TZ_ARCHITEKTEN_DOTS) {
+      ctx.fillRect(ox + dot.x * scale, oy + dot.y * scale, dot.w * scale, dot.h * scale);
+    }
+
+    // Crisp vertical stem for "i" so the square dot stays cleanly separated
+    ctx.fillRect(ox + 298.5 * scale, oy + 114.5 * scale, 2.0 * scale, 12.2 * scale);
 
     ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.font = '800 92px "Manrope", "DM Sans", sans-serif';
-    ctx.fillText("trachsel.zeltner", w / 2, h * 0.62);
-    ctx.font = '700 78px "DM Sans", sans-serif';
-    ctx.fillText("architekten", w / 2, h * 0.84);
+    ctx.textBaseline = "alphabetic";
+
+    ctx.font = `700 ${fontPx}px "Manrope", "DM Sans", sans-serif`;
+    for (const { ch, cx } of TZ_ARCHITEKTEN_BOLD_GLYPHS) {
+      ctx.fillText(ch, ox + cx * scale, baselineY);
+    }
+
+    ctx.font = `400 ${fontPx}px "Manrope", "DM Sans", sans-serif`;
+    for (const { ch, cx } of TZ_ARCHITEKTEN_LIGHT_GLYPHS) {
+      ctx.fillText(ch, ox + cx * scale, baselineY);
+    }
   },
 
   solina: (ctx, w, h) => {
@@ -887,6 +951,47 @@ const ParticleBento = ({
                               >
                                 1974
                               </text>
+                            </svg>
+                          ) : item.shape === "tz-architekten" ? (
+                            <svg
+                              viewBox={`-4 -2 ${TZ_ARCHITEKTEN_WIDTH + 8} ${TZ_ARCHITEKTEN_HEIGHT + 4}`}
+                              aria-label={item.title}
+                              className="h-auto w-full max-w-[18rem] text-foreground transition-colors duration-300 group-hover:text-accent"
+                              fill="currentColor"
+                            >
+                              {TZ_ARCHITEKTEN_SQUARES.map((sq) => (
+                                <rect key={`sq-${sq.x}-${sq.y}`} x={sq.x} y={sq.y} width={sq.w} height={sq.h} />
+                              ))}
+                              {TZ_ARCHITEKTEN_DOTS.map((dot) => (
+                                <rect key={`dot-${dot.x}-${dot.y}`} x={dot.x} y={dot.y} width={dot.w} height={dot.h} />
+                              ))}
+                              <rect x={298.5} y={114.5} width={2.0} height={12.2} />
+                              {TZ_ARCHITEKTEN_BOLD_GLYPHS.map(({ ch, cx }) => (
+                                <text
+                                  key={`b-${ch}-${cx}`}
+                                  x={cx}
+                                  y={126.7}
+                                  textAnchor="middle"
+                                  fontSize="25"
+                                  fontWeight="700"
+                                  fontFamily="Manrope, DM Sans, sans-serif"
+                                >
+                                  {ch}
+                                </text>
+                              ))}
+                              {TZ_ARCHITEKTEN_LIGHT_GLYPHS.map(({ ch, cx }) => (
+                                <text
+                                  key={`l-${ch}-${cx}`}
+                                  x={cx}
+                                  y={126.7}
+                                  textAnchor="middle"
+                                  fontSize="25"
+                                  fontWeight="400"
+                                  fontFamily="Manrope, DM Sans, sans-serif"
+                                >
+                                  {ch}
+                                </text>
+                              ))}
                             </svg>
                           ) : (
                             <span className="text-2xl font-semibold tracking-tight text-foreground">
