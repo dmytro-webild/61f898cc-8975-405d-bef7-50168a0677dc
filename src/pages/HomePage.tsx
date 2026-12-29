@@ -36,8 +36,8 @@ export default function HomePage() {
               {
                 title: "Baschi - Mühle Hunziken",
                 description: "",
-                imageSrc: "https://img.b2bpic.net/free-photo/process-creating-stand-up-comedy_23-2151053493.jpg",
-                imageAlt: "The process of creating stand up comedy",
+                imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798537981132-778rco0n.png",
+                imageAlt: "Baschi live auf der Bühne in der Mühle Hunziken mit Cowboyhut und Mikrofon im warmen Bühnenlicht",
                 embedUrl: "https://www.instagram.com/reel/DhK_mFpR7-9/embed/",
                 externalUrl: "https://www.instagram.com/reel/DhK_mFpR7-9/?knvt=MXVtenNsYmw2cWNjZg==",
               },
