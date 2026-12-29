@@ -10,13 +10,6 @@ interface NavbarFloatingProps {
   ctaButton: { text: string; href: string };
 }
 
-const formatTimecode = (totalSeconds: number) => {
-  const hours = String(Math.floor(totalSeconds / 3600)).padStart(2, "0");
-  const minutes = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
-  const seconds = String(totalSeconds % 60).padStart(2, "0");
-  return `${hours}:${minutes}:${seconds}`;
-};
-
 const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string, onClose?: () => void) => {
   if (href.startsWith("#")) {
     e.preventDefault();
@@ -28,15 +21,11 @@ const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string, on
 
 const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const navRef = useRef<HTMLElement | null>(null);
   const shouldReduceMotion = useReducedMotion();
 
   const handleToggleMenu = () => {
-    setMenuOpen((prev) => {
-      if (!prev) setElapsedSeconds(0);
-      return !prev;
-    });
+    setMenuOpen((prev) => !prev);
   };
 
   useEffect(() => {
@@ -50,16 +39,12 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
         setMenuOpen(false);
       }
     };
-    const intervalId = window.setInterval(() => {
-      setElapsedSeconds((prev) => prev + 1);
-    }, 1000);
 
     document.addEventListener("keydown", handleKeyDown);
     document.addEventListener("pointerdown", handlePointerDownOutside);
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
       document.removeEventListener("pointerdown", handlePointerDownOutside);
-      window.clearInterval(intervalId);
     };
   }, [menuOpen]);
 
@@ -151,29 +136,6 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
                 </motion.button>
               </div>
             </div>
-
-            <AnimatePresence>
-              {menuOpen && (
-                <motion.div
-                  key="rec-timer"
-                  initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, x: -8, scale: 0.92 }}
-                  animate={{ opacity: 1, x: 0, scale: 1 }}
-                  exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: -6, scale: 0.94 }}
-                  transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute left-full ml-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#242424]/90 border border-white/20 text-white shadow-sm pointer-events-none select-none whitespace-nowrap"
-                  aria-hidden="true"
-                >
-                  <motion.span
-                    animate={shouldReduceMotion ? { opacity: 1 } : { opacity: [1, 0.25, 1] }}
-                    transition={{ duration: 1.1, repeat: Infinity, ease: "easeInOut" }}
-                    className="size-1.5 rounded-full bg-[#E80415] shrink-0"
-                  />
-                  <span className="font-mono text-xs leading-none tracking-wider tabular-nums">
-                    {formatTimecode(elapsedSeconds)}
-                  </span>
-                </motion.div>
-              )}
-            </AnimatePresence>
           </div>
 
           <AnimatePresence>
