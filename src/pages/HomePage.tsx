@@ -64,32 +64,32 @@ export default function HomePage() {
               {
                 title: "Projekt 4",
                 description: "",
-                imageSrc: "photo://film camera crew shooting a music video on set",
-                imageAlt: "Filmteam bei einem Videodreh am Set",
+                imageSrc: "https://img.b2bpic.net/free-photo/people-working-together-new-film_23-2149066349.jpg",
+                imageAlt: "People working together for a new film",
               },
               {
                 title: "Projekt 5",
                 description: "",
-                imageSrc: "photo://concert stage lighting live music performance crowd",
-                imageAlt: "Live-Konzert mit Bühnenlicht vor Publikum",
+                imageSrc: "https://img.b2bpic.net/free-photo/musicial-music-live-band-performing-stage-with-different-lights_627829-10061.jpg",
+                imageAlt: "Musicial music live band performing on a stage with different lights",
               },
               {
                 title: "Projekt 6",
                 description: "",
-                imageSrc: "photo://cinematographer holding camera gimbal golden hour",
-                imageAlt: "Kameramann mit Gimbal im warmen Abendlicht",
+                imageSrc: "https://img.b2bpic.net/free-photo/man-filming-with-professional-camera-new-movie_23-2149066382.jpg",
+                imageAlt: "Man filming with a professional camera for a new movie",
               },
               {
                 title: "Projekt 7",
                 description: "",
-                imageSrc: "photo://video editing suite color grading monitor dark studio",
-                imageAlt: "Schnittplatz und Color Grading im Studio",
+                imageSrc: "https://img.b2bpic.net/free-photo/african-american-it-expert-using-ai-technology-generate-realistic-images-from-text-prompts-young_482257-135651.jpg",
+                imageAlt: "African american it expert using ai technology to generate realistic images from text prompts young",
               },
               {
                 title: "Projekt 8",
                 description: "",
-                imageSrc: "photo://aerial drone filming coastal mountain landscape sunset",
-                imageAlt: "Drohnenaufnahme einer Küstenlandschaft bei Sonnenuntergang",
+                imageSrc: "https://img.b2bpic.net/free-photo/high-angle-shot-ocean-rock-formation-covered-greenery_181624-10911.jpg",
+                imageAlt: "High angle shot of the ocean at a rock formation covered in greenery",
               },
             ]}
           />
