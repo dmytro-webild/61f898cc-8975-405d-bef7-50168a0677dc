@@ -52,6 +52,10 @@ const SPANS_7 = [
 const MUEHLE_HUNZIKEN_PALM_PATH =
   "M87,0.4L95.9,9L96.4,21L92.1,42.9L116,35.1L136,36.4L148,40.4L158.6,49L116.4,64L130.9,75L142.9,100.6L134,97.6L115,84.3L94,79.1L90.4,81L88.1,92L103.7,125L104.9,144L89.1,199L97.1,213L116.9,234L117.9,239.9L111,242.9L78,245L63,243.6L50,238.6L42.1,232.1L57,222.9L61.7,217L66.3,185L75.6,163L83.9,134L84.9,127L81.9,120L73.9,108.1L62,100.1L41,109.3L12.1,135.6L11.4,130L37.6,89L34,87.1L25.1,90.6L27.6,84L26,81.7L14,84.4L3.9,93.6L0.4,91L9.8,63L19,50.3L37,44L62.9,48.9L64.1,31L69.8,13L76,6.1Z";
 
+// Exact silhouette traced from the uploaded Spital Thun logo (bounds: 444.8 x 110.6)
+const SPITAL_THUN_LOGO_PATH =
+  "M120.5,0.4L132.4,0.4L121.5,0.9L90.5,6.1L71.5,11.1L50.5,19.1L39.5,25.1L29.5,32.1L22.5,38.7L17.3,45.4L13.3,54.4L12.1,62.4L13.1,70.4L16.5,78.3L21.4,85.4L26.5,90.7L32.5,95.6L43.5,102.7L55.5,108.4L53.5,108.9L50.5,107.8L38.5,102.9L28.5,97.8L19.5,91.9L14.5,87.7L10,83.4L5.3,77.4L1.1,68.4L0,61.4L0.9,54.4L2.1,50.4L5.9,43.4L10.9,37.4L23.5,27.1L42.5,17.1L62.5,10L88.5,4L102.5,2ZM243.8,32.4L249.5,32.1L250.5,33.4L250.7,75.4L251,77.4L252.5,78.8L256.7,79.4L258.1,83.4L258.2,84.4L257.5,84.9L249.5,84.7L245.8,82.4L243.9,79.4L243.2,73.4L243.2,33.4ZM307.6,32.4L319.1,32.4L319.6,33.4L319.6,49.4L320.5,50.3L324.5,47.2L330.5,45.9L337.5,47.1L341.6,50.4L343.6,54.4L344.1,58.4L344.2,83.4L343.5,84.5L332.3,84.4L331.8,83.4L331.5,60.4L330.3,58.4L327.5,57.7L324.5,58.2L322.8,59.4L320.3,63.4L319.5,84.1L307.5,84.1L307.1,33.4ZM150.1,34.4L157.5,34.1L157.9,41.4L150.5,41.8ZM274.9,37.4L275.5,36.7L286.5,36.7L287,37.4L287.4,47.4L293.5,47.5L294.8,48.4L294.5,57L287.5,57.4L287,58.4L287,68.4L288,71.4L289.5,72.7L294.5,73.5L295.3,74.4L295.3,83.4L294.5,84.6L289.5,84.6L281.5,82.5L277.5,79.3L275.2,75.4L274.5,58.4L273.5,57.4L270.5,57.4L269.7,56.4L269.7,48.4L270.5,47.5L274.5,47.4L274.9,46.4ZM179.5,38.4L181.6,38.4L181.7,47.4L191.5,47.8L192.9,48.4L192.5,53.7L182.5,53.8L181.7,54.4L182.5,77.3L183.5,78.7L185.5,79L190.5,77.2L193.8,81.4L192.5,82.9L187.5,84.9L180.5,84.8L176,81.4L174.3,75.4L174.3,54.4L167.5,54L166.9,53.4L166.9,48.4L174.4,47.4L174.8,40.4ZM427.4,46.4L433.5,45.9L437.5,46.9L441.1,49.4L443.8,53.4L444.8,59.4L444.8,83.4L443.5,84.5L432.5,84.4L432,83.4L431.8,60.4L430.5,58.2L427.5,57.8L425.5,58L423,59.4L421.4,61.4L420.3,64.4L419.5,84.4L408.5,84.5L407.5,83.4L407.5,47.4L408.5,46.8L418.5,46.8L419.5,47.4L419.5,50.4L420.5,50.8L423.5,48ZM76.4,47.4L81.5,47L86.5,48L92.4,51.4L89.8,55.4L88.5,56.1L84.5,54L79.5,53L74.5,54.2L73,56.4L73.2,59.4L74.5,60.6L87.5,64.9L91.3,67.4L93.7,70.4L94.6,75.4L92.8,80.4L90.5,82.6L85.5,84.9L79.5,85.7L72.5,84.8L67.5,82.8L64.2,80.4L68.5,75.9L73.5,78.7L78.5,79.7L84.5,78.8L86.7,76.4L86.8,74.4L85.5,72.3L83.5,71.1L74.5,68.7L70.5,66.9L67.4,64.4L65.1,60.4L65.3,55.4L67.5,51.8L71.5,48.8ZM212.6,47.4L217.5,47L222.5,48.2L225.5,49.9L228.6,53.4L229.8,56.4L230.2,61.4L230.2,83.4L229.5,84.7L223.5,84.6L222.5,81.7L216.5,84.8L211.5,85.5L207.5,84.8L203.8,82.4L201,78.4L200.5,74.4L200.9,71.4L204.5,66.3L208.5,64L212.5,63L222.7,62.4L221.8,56.4L219.5,53.9L217.5,53.1L213.5,53.2L206.5,56.9L202.9,53.4L202.7,52.4L205.5,50ZM356.9,47.4L358.5,46.8L368.5,46.8L369.4,47.4L369.6,69.4L370.4,72.4L373.5,73.7L378.5,71.6L380.7,67.4L381,47.4L382.5,46.8L393.5,47.1L393.5,83.8L382.5,84.2L381.7,83.4L381.5,79.5L376.5,83.8L372.5,85L365.5,84.6L360.5,81.7L358.2,78.4L357.1,74.4ZM106.1,48.4L112.5,47.9L113.5,48.4L114.5,50.7L118.5,48.2L121.5,47.6L127.5,47.9L130.5,49.1L135.9,54.4L137.8,58.4L138.8,63.4L138.8,69.4L137.7,74.4L134.9,79.4L131.5,82.8L128.5,84.6L123.5,85.7L118.5,84.8L114.5,82.5L113.8,83.4L113.8,97.4L113.7,98.4L112.5,98.9L106.2,98.4ZM150.4,48.4L151.5,47.9L157.7,48.4L157.8,83.4L157.5,84.4L156.5,84.7L151.5,84.7L150.3,83.4ZM122.5,53.4L118.5,54.1L114.5,57L113.9,58.4L113.9,74.4L117.5,77.8L122.5,79.3L125.5,78.8L128.5,76.4L130.8,71.4L131.2,66.4L130.8,61.4L128.6,56.4L126.3,54.4ZM216.5,68.2L210.5,70L208.2,72.4L208.1,76.4L209.5,78.7L211.5,79.8L216.5,79.4L222.6,75.4L222.9,68.4Z";
+
 const CRISP_BEAD_VERTEX = `
   uniform float uSize;
   uniform float uScale;
@@ -291,41 +295,17 @@ const DRAW_LOGOS: Record<ClientLogoShape, (ctx: CanvasRenderingContext2D, w: num
   },
 
   "spital-thun": (ctx, w, h) => {
-    const cy = h * 0.5;
-    ctx.textBaseline = "middle";
-    ctx.textAlign = "left";
+    const logoW = 444.8;
+    const logoH = 110.6;
+    const scale = Math.min((w * 0.92) / logoW, (h * 0.86) / logoH);
+    const ox = (w - logoW * scale) / 2;
+    const oy = (h - logoH * scale) / 2;
 
-    ctx.font = '600 124px "DM Sans", sans-serif';
-    const spitalW = ctx.measureText("spital").width;
-    ctx.font = '900 124px "DM Sans", sans-serif';
-    const thunW = ctx.measureText("thun").width;
-    const gap = 14;
-    const totalWordW = spitalW + gap + thunW;
-    const wordStart = (w - totalWordW) / 2;
-
-    // Cleanly framed concentric twin curved arcs outside left side of "spital"
-    const leftArcCenterX = wordStart + 50;
-    ctx.lineWidth = 16;
-    ctx.lineCap = "round";
-    ctx.beginPath();
-    ctx.arc(leftArcCenterX, cy, 126, Math.PI * 0.72, Math.PI * 1.28);
-    ctx.stroke();
-
-    ctx.lineWidth = 13;
-    ctx.beginPath();
-    ctx.arc(leftArcCenterX, cy, 90, Math.PI * 0.76, Math.PI * 1.24);
-    ctx.stroke();
-
-    // Closing arc outside right side of "thun"
-    ctx.lineWidth = 16;
-    ctx.beginPath();
-    ctx.arc(wordStart + totalWordW - 56, cy, 126, -Math.PI * 0.28, Math.PI * 0.28);
-    ctx.stroke();
-
-    ctx.font = '600 124px "DM Sans", sans-serif';
-    ctx.fillText("spital", wordStart, cy + 4);
-    ctx.font = '900 124px "DM Sans", sans-serif';
-    ctx.fillText("thun", wordStart + spitalW + gap, cy + 4);
+    ctx.save();
+    ctx.translate(ox, oy);
+    ctx.scale(scale, scale);
+    ctx.fill(new Path2D(SPITAL_THUN_LOGO_PATH), "evenodd");
+    ctx.restore();
   },
 };
 
@@ -852,6 +832,15 @@ const ParticleBento = ({
                               fill="currentColor"
                             >
                               <path d={MUEHLE_HUNZIKEN_PALM_PATH} />
+                            </svg>
+                          ) : item.shape === "spital-thun" ? (
+                            <svg
+                              viewBox="0 0 445 111"
+                              aria-label={item.title}
+                              className="h-auto w-full max-w-[18rem] text-foreground transition-colors duration-300 group-hover:text-accent"
+                              fill="currentColor"
+                            >
+                              <path d={SPITAL_THUN_LOGO_PATH} fillRule="evenodd" clipRule="evenodd" />
                             </svg>
                           ) : (
                             <span className="text-2xl font-semibold tracking-tight text-foreground">
