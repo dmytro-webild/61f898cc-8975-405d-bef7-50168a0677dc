@@ -10,7 +10,7 @@ export default function Layout() {
     <StyleProvider buttonVariant="default" siteBackground="none" heroBackground="none">
       <SiteBackgroundSlot />
       <NavbarFloating
-                logo="SuperHealth"
+                logo="FILMEUNDSO"
                 navItems={[
                   { name: "Services", href: "#services" },
                   { name: "How It Works", href: "#how-it-works" },
@@ -25,7 +25,7 @@ export default function Layout() {
       </main>
       <FooterSimpleMedia
                 imageSrc="https://storage.googleapis.com/webild/default/templates/health-optimization/hero.webp"
-                brand="SuperHealth"
+                brand="FILMEUNDSO"
                 columns={[
                   {
                     title: "Company",
@@ -52,7 +52,7 @@ export default function Layout() {
                     ],
                   },
                 ]}
-                copyright="© 2026 SuperHealth. All rights reserved."
+                copyright="© 2026 FILMEUNDSO. All rights reserved."
                 links={[
                   { label: "Privacy Policy", href: "#" },
                   { label: "Terms of Service", href: "#" },

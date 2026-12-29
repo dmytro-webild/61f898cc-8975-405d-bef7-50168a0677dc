@@ -18,7 +18,7 @@ export default function HealthOptimizationTemplate() {
         <SiteBackgroundSlot />
 
         <NavbarFloating
-          logo="SuperHealth"
+          logo="FILMEUNDSO"
           navItems={[
             { name: "Services", href: "#services" },
             { name: "How It Works", href: "#how-it-works" },
@@ -234,7 +234,7 @@ export default function HealthOptimizationTemplate() {
 
         <FooterSimpleMedia
           imageSrc="https://storage.googleapis.com/webild/default/templates/health-optimization/hero.webp"
-          brand="SuperHealth"
+          brand="FILMEUNDSO"
           columns={[
             {
               title: "Company",
@@ -261,7 +261,7 @@ export default function HealthOptimizationTemplate() {
               ],
             },
           ]}
-          copyright="© 2026 SuperHealth. All rights reserved."
+          copyright="© 2026 FILMEUNDSO. All rights reserved."
           links={[
             { label: "Privacy Policy", href: "#" },
             { label: "Terms of Service", href: "#" },
