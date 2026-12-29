@@ -22,7 +22,7 @@ const TEAM_MEMBERS: TeamFlipMember[] = [
   {
     id: "noah",
     name: "Noah Urfer",
-    role: "Kamera & schnitt",
+    role: "Kamera, schnitt, design",
     frontImageSrc: "https://img.b2bpic.net/free-photo/man-portrait-with-blue-lights-visual-effects_23-2149419466.jpg",
     frontImageAlt: "young male photographer portrait creative studio soft light",
     backImageSrc: "https://img.b2bpic.net/free-photo/pretty-woman-posing-studio_23-2148532565.jpg",
