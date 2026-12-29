@@ -10,7 +10,6 @@ export default function Layout() {
     <StyleProvider buttonVariant="default" siteBackground="none" heroBackground="none">
       <SiteBackgroundSlot />
       <NavbarFloating
-                logo="Menu"
                 navItems={[
                   { name: "Film", href: "#services" },
                   { name: "Foto", href: "#how-it-works" },
