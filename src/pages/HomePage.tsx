@@ -89,10 +89,14 @@ export default function HomePage() {
                 externalUrl: "https://www.instagram.com/reel/DfxdU8yvpBj/?gwpx=eG1xd3RkZ2pzaDBp",
               },
               {
-                title: "Projekt 7",
+                title: "Torino",
                 description: "",
-                imageSrc: "https://img.b2bpic.net/free-photo/african-american-it-expert-using-ai-technology-generate-realistic-images-from-text-prompts-young_482257-135651.jpg",
-                imageAlt: "African american it expert using ai technology to generate realistic images from text prompts young",
+                imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798548694832-6wl74815.jpg",
+                imageAlt: "Eine Person in College-Jacke und Jeans läuft über einen belebten Flohmarkt in Turin vor einem weißen Lieferwagen und historischen Backsteingebäuden",
+                embedUrl: "https://www.youtube.com/embed/3YKM2t9wKRY?autoplay=1&rel=0",
+                externalUrl: "https://youtu.be/3YKM2t9wKRY",
+                externalLabel: "YouTube",
+                embedAspect: "video",
               },
               {
                 title: "Garage Burri - Leapmotor B05",
