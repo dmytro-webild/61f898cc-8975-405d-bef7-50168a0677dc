@@ -249,6 +249,10 @@ export const PHOTO_CHAPTERS: PhotoChapter[] = [
         imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798580335518-2gebodr4.jpg",
         imageAlt: "Reihe geparkter SUVs mit einem dunkelgrünen Land Rover Defender im Vordergrund vor dem beleuchteten Glas-Showroom der garage burri ag in der Dämmerung",
       },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798580889870-aukpuayy.jpg",
+        imageAlt: "Blick aus dem Flugzeugfenster über die Tragfläche mit orangefarbenem easyJet-Winglet auf ein Flughafengelände, eine Ortschaft und bewaldete Hügel unter blauem Himmel",
+      },
     ],
   },
   {
