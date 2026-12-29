@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import Button from "@/components/ui/Button";
 import HeroBackgroundSlot from "@/components/ui/HeroBackgroundSlot";
+import WaveLinesBackground from "@/components/backgrounds/WaveLinesBackground";
 import { useStyle } from "@/components/ui/useStyle";
 import TextAnimation from "@/components/ui/TextAnimation";
 import ImageOrVideo from "@/components/ui/ImageOrVideo";
@@ -79,6 +80,16 @@ const HeroOverlayStatistics = ({
             />
           )}
         </>
+      )}
+
+      {hasGrainGradient && (
+        <WaveLinesBackground
+          className="absolute z-[1] text-white"
+          density={18}
+          rotation={-25}
+          strokeWidth={1.6}
+          strokeOpacity={0.28}
+        />
       )}
 
       <div className="relative z-10 w-content-width mx-auto flex justify-center pb-12 md:pb-0">
