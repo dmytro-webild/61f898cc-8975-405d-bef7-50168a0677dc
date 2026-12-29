@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useLenis } from "lenis/react";
 import {
   motion,
   AnimatePresence,
@@ -11,6 +13,7 @@ import { ArrowUpRight } from "lucide-react";
 import Button from "@/components/ui/Button";
 
 const GLOW_SPRING = { stiffness: 260, damping: 28, mass: 0.4 };
+const NAVBAR_SCROLL_OFFSET = -24;
 
 interface NavbarFloatingProps {
   logo?: string;
@@ -19,21 +22,95 @@ interface NavbarFloatingProps {
   ctaButton: { text: string; href: string };
 }
 
-const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string, onClose?: () => void) => {
-  if (href.startsWith("#")) {
-    e.preventDefault();
-    const element = document.getElementById(href.slice(1));
-    element?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-  onClose?.();
-};
-
 const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [glassHovered, setGlassHovered] = useState(false);
   const navRef = useRef<HTMLElement | null>(null);
   const glassRef = useRef<HTMLDivElement | null>(null);
   const shouldReduceMotion = useReducedMotion();
+  const lenis = useLenis();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const scrollToTop = (delay = 0, immediate = Boolean(shouldReduceMotion)) => {
+    const run = () => {
+      if (lenis) {
+        lenis.scrollTo(0, { immediate });
+      } else {
+        window.scrollTo({
+          top: 0,
+          behavior: immediate ? "auto" : "smooth",
+        });
+      }
+    };
+
+    if (delay > 0) {
+      window.setTimeout(run, delay);
+    } else {
+      run();
+    }
+  };
+
+  const scrollToSection = (sectionId: string, delay = 50) => {
+    window.setTimeout(() => {
+      const element = document.getElementById(sectionId);
+      if (!element) return;
+
+      if (lenis) {
+        lenis.scrollTo(element, {
+          offset: NAVBAR_SCROLL_OFFSET,
+          immediate: Boolean(shouldReduceMotion),
+        });
+      } else {
+        const top = element.getBoundingClientRect().top + window.scrollY + NAVBAR_SCROLL_OFFSET;
+        window.scrollTo({
+          top: Math.max(0, top),
+          behavior: shouldReduceMotion ? "auto" : "smooth",
+        });
+      }
+    }, delay);
+  };
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    const isExternalLink = /^(https?:\/\/|www\.)/.test(href);
+    const isEmailOrPhone = /^(mailto:|tel:)/.test(href);
+
+    if (isExternalLink) {
+      e.preventDefault();
+      window.open(
+        href.startsWith("www.") ? `https://${href}` : href,
+        "_blank",
+        "noopener,noreferrer",
+      );
+    } else if (isEmailOrPhone) {
+      setMenuOpen(false);
+      return;
+    } else if (href.startsWith("/")) {
+      e.preventDefault();
+      const [path, hash] = href.split("#");
+      const targetPath = path || "/";
+      if (targetPath !== location.pathname) {
+        navigate(targetPath);
+        if (hash) {
+          scrollToSection(hash, 180);
+        } else {
+          scrollToTop(0, true);
+        }
+      } else if (hash) {
+        scrollToSection(hash, 50);
+      } else {
+        scrollToTop();
+      }
+    } else if (href.startsWith("#")) {
+      e.preventDefault();
+      scrollToSection(href.slice(1), 50);
+    } else {
+      e.preventDefault();
+      scrollToSection(href, 50);
+    }
+
+    setMenuOpen(false);
+  };
 
   const glareX = useMotionValue(28);
   const glareY = useMotionValue(18);
@@ -274,7 +351,7 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
                       <div key={item.name}>
                         <a
                           href={item.href}
-                          onClick={(e) => handleNavClick(e, item.href, () => setMenuOpen(false))}
+                          onClick={(e) => handleNavClick(e, item.href)}
                           className="group flex items-center justify-between py-3 w-full"
                         >
                           <span className="text-xl md:text-2xl font-medium text-foreground group-hover:ml-3 transition-[margin] duration-300">
