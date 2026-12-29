@@ -225,6 +225,10 @@ export const PHOTO_CHAPTERS: PhotoChapter[] = [
         imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798580098200-xrq9tavn.jpg",
         imageAlt: "Aufnahme aus dem Cockpit während des Fluges über den Wolken und Alpen mit zwei Personen mit Headsets vor dem Instrumentenbrett",
       },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798580335518-2gebodr4.jpg",
+        imageAlt: "Reihe geparkter SUVs mit einem dunkelgrünen Land Rover Defender im Vordergrund vor dem beleuchteten Glas-Showroom der garage burri ag in der Dämmerung",
+      },
     ],
   },
   {
