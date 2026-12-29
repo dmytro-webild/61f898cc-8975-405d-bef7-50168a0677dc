@@ -137,7 +137,7 @@ export const TEAM_MEMBERS: TeamFlipMember[] = [
     backImageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798553208535-85oa4uni.jpg",
     backImageAlt: "Blerton in grauer Jacke beim Drehen im Freien mit einem Stift und einer transparenten Scheibe vor einer Filmkamera auf Stativ",
     bio: [
-      "Ich bin seit 2024 dabei und offen für jedes Gespräch. Mit meinen albanischen Wurtseln habe ich oft eine anderen Blickwinkel auf den shot.",
+      "Ich bin Blerton Tafili und seit 2024 dabei und offen für jedes Gespräch. Mit meinen albanischen Wurtseln habe ich oft einen anderen Blickwinkel auf das Bild.",
       "Lieblingslied - Obsession Tayna",
     ],
   },
