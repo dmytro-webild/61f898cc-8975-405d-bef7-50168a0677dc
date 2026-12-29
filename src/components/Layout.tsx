@@ -46,7 +46,6 @@ export default function Layout() {
                 copyright="© 2026 FILMEUNDSO. All rights reserved."
                 links={[
                   { label: "AGB", href: "/agb", newTab: true },
-                  { label: "Terms of Service", href: "#" },
                 ]}
               />
     </StyleProvider>
