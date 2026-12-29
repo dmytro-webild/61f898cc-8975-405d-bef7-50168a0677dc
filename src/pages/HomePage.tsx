@@ -2,6 +2,45 @@ import { StyleProvider } from "@/components/ui/StyleProvider";
 import SiteBackgroundSlot from "@/components/ui/SiteBackgroundSlot";
 import HeroOverlayStatistics from "@/components/sections/hero/HeroOverlayStatistics";
 import FeaturesSpatialCarousel from "@/components/sections/features/FeaturesSpatialCarousel";
+import ParticleBento, { type ParticleBentoItem } from "@/components/showcase/ParticleBento";
+
+const CLIENT_REFERENCES: ParticleBentoItem[] = [
+  {
+    title: "Mühle Hunziken",
+    href: "https://www.muehlehunziken.ch",
+    shape: "muehle-hunziken",
+  },
+  {
+    title: "garage burri ag",
+    href: "https://garage-burri.ch",
+    shape: "garage-burri",
+  },
+  {
+    title: "Trachsel Zeltner Architekten",
+    href: "https://www.tzarch.ch",
+    shape: "tz-architekten",
+  },
+  {
+    title: "Stiftung Solina",
+    href: "https://www.solina.ch/de/index.html",
+    shape: "solina",
+  },
+  {
+    title: "FC Hünibach",
+    href: "https://www.fc-huenibach.ch",
+    shape: "fc-huenibach",
+  },
+  {
+    title: "LAB37 · Kan37",
+    href: "https://www.kan37.ch/lab37",
+    shape: "lab37",
+  },
+  {
+    title: "Spital Thun",
+    href: "https://www.spitalthun.ch/startseite-spital-sts-ag/ueber-uns",
+    shape: "spital-thun",
+  },
+];
 
 export default function HomePage() {
   return (
@@ -156,6 +195,15 @@ export default function HomePage() {
                 imageAlt: "architectural minimalist concrete building",
               },
             ]}
+          />
+        </div>
+
+        <div id="referenzen" data-section="referenzen">
+          <ParticleBento
+            tag="Kunden"
+            title="Referenzen"
+            textAnimation="slide-up"
+            items={CLIENT_REFERENCES}
           />
         </div>
 
