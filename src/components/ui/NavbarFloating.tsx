@@ -52,12 +52,12 @@ const NavbarFloating = ({ logo, logoClassName, navItems, ctaButton }: NavbarFloa
             <a href="/" className={cls("font-medium text-foreground", logoClassName ?? "text-xl")}>{logo}</a>
 
             <div
-              className="flex items-center justify-center shrink-0 size-9 rounded cursor-pointer primary-button"
+              className="flex items-center justify-center shrink-0 size-9 rounded cursor-pointer bg-white text-foreground shadow-[0_8px_24px_color-mix(in_srgb,var(--color-foreground)_18%,transparent)]"
               onClick={() => setMenuOpen(!menuOpen)}
             >
               <Plus
                 className={cls(
-                  "w-1/2 h-1/2 text-primary-cta-text transition-transform duration-300",
+                  "w-1/2 h-1/2 text-foreground transition-transform duration-300",
                   menuOpen ? "rotate-45" : "rotate-0"
                 )}
                 strokeWidth={1.5}
