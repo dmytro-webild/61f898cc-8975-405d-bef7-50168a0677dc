@@ -33,9 +33,9 @@ const FeaturesSpatialCarousel = ({
           <TextAnimation
             text={title}
             variant={textAnimation}
-            gradientText={true}
+            gradientText={false}
             tag="h2"
-            className="md:max-w-8/10 text-4xl md:text-6xl 2xl:text-7xl leading-[1.15] font-semibold text-center text-balance"
+            className="bg-gradient-to-r from-black to-[#9e0001] bg-clip-text text-transparent pb-[0.1em] -mb-[0.1em] md:max-w-8/10 text-4xl md:text-6xl 2xl:text-7xl leading-[1.15] font-semibold text-center text-balance"
           />
 
           <TextAnimation
