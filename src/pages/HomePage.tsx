@@ -61,6 +61,36 @@ export default function HomePage() {
                 externalLabel: "YouTube",
                 embedAspect: "video",
               },
+              {
+                title: "Projekt 4",
+                description: "",
+                imageSrc: "https://img.b2bpic.net/free-photo/people-working-together-new-film_23-2149066349.jpg",
+                imageAlt: "People working together for a new film",
+              },
+              {
+                title: "Projekt 5",
+                description: "",
+                imageSrc: "https://img.b2bpic.net/free-photo/musicial-music-live-band-performing-stage-with-different-lights_627829-10061.jpg",
+                imageAlt: "Musicial music live band performing on a stage with different lights",
+              },
+              {
+                title: "Projekt 6",
+                description: "",
+                imageSrc: "https://img.b2bpic.net/free-photo/man-filming-with-professional-camera-new-movie_23-2149066382.jpg",
+                imageAlt: "Man filming with a professional camera for a new movie",
+              },
+              {
+                title: "Projekt 7",
+                description: "",
+                imageSrc: "https://img.b2bpic.net/free-photo/african-american-it-expert-using-ai-technology-generate-realistic-images-from-text-prompts-young_482257-135651.jpg",
+                imageAlt: "African american it expert using ai technology to generate realistic images from text prompts young",
+              },
+              {
+                title: "Projekt 8",
+                description: "",
+                imageSrc: "https://img.b2bpic.net/free-photo/high-angle-shot-ocean-rock-formation-covered-greenery_181624-10911.jpg",
+                imageAlt: "High angle shot of the ocean at a rock formation covered in greenery",
+              },
             ]}
           />
         </div>
