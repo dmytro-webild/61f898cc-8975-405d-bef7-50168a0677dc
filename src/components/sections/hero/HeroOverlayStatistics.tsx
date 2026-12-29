@@ -1,11 +1,28 @@
+import { motion } from "motion/react";
 import Button from "@/components/ui/Button";
 import HeroBackgroundSlot from "@/components/ui/HeroBackgroundSlot";
 import TextAnimation from "@/components/ui/TextAnimation";
 import ImageOrVideo from "@/components/ui/ImageOrVideo";
 import AvatarGroup from "@/components/ui/AvatarGroup";
 
+const LOGO_VARIANTS = {
+  "slide-up": {
+    initial: { opacity: 0, y: 24 },
+    animate: { opacity: 1, y: 0 },
+  },
+  "fade-blur": {
+    initial: { opacity: 0, filter: "blur(10px)" },
+    animate: { opacity: 1, filter: "blur(0px)" },
+  },
+  "fade": {
+    initial: { opacity: 0 },
+    animate: { opacity: 1 },
+  },
+};
+
 type HeroOverlayStatisticsProps = {
   title: string;
+  titleLogoSrc?: string;
   description: string;
   primaryButton: { text: string; href: string };
   secondaryButton: { text: string; href: string };
@@ -17,6 +34,7 @@ type HeroOverlayStatisticsProps = {
 
 const HeroOverlayStatistics = ({
   title,
+  titleLogoSrc,
   description,
   primaryButton,
   secondaryButton,
@@ -27,6 +45,8 @@ const HeroOverlayStatistics = ({
   statistics,
   textAnimation,
 }: HeroOverlayStatisticsProps) => {
+  const logoVariant = LOGO_VARIANTS[textAnimation];
+
   return (
     <section
       aria-label="Hero section"
@@ -52,13 +72,33 @@ const HeroOverlayStatistics = ({
             </div>
           )}
 
-          <TextAnimation
-            text={title}
-            variant={textAnimation}
-            gradientText={true}
-            tag="h1"
-            className="text-7xl 2xl:text-8xl leading-[1.15] font-semibold text-white text-balance"
-          />
+          {titleLogoSrc ? (
+            <motion.h1
+              aria-label={title}
+              initial={logoVariant.initial}
+              animate={logoVariant.animate}
+              transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
+              className="w-full max-w-[38rem] py-1"
+            >
+              <span className="block drop-shadow-[0_4px_24px_rgba(0,0,0,0.4)]">
+                <span className="relative block w-full overflow-hidden aspect-[814/173]">
+                  <img
+                    src={titleLogoSrc}
+                    alt={title}
+                    className="absolute left-1/2 top-1/2 w-[192.015%] h-auto max-w-none -translate-x-[50.064%] -translate-y-[51.056%] pointer-events-none select-none"
+                  />
+                </span>
+              </span>
+            </motion.h1>
+          ) : (
+            <TextAnimation
+              text={title}
+              variant={textAnimation}
+              gradientText={true}
+              tag="h1"
+              className="text-7xl 2xl:text-8xl leading-[1.15] font-semibold text-white text-balance"
+            />
+          )}
 
           <TextAnimation
             text={description}

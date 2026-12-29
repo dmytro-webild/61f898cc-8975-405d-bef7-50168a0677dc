@@ -17,7 +17,8 @@ export default function HomePage() {
         <div id="hero" data-section="hero">
           <HeroOverlayStatistics
             textAnimation="slide-up"
-            title="Your Body Keeps a Score. We Read It."
+            title="FILMEUNDSO MULTIMEDIA"
+            titleLogoSrc="https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798522610631-wyx3pkbb.png"
             description="Bloodwork. Biomarkers. Breakthroughs. We turn raw data into your unfair advantage — so aging becomes optional and peak performance becomes the baseline."
             primaryButton={{ text: "Apply Now", href: "#contact" }}
             secondaryButton={{ text: "See Our Protocols", href: "#services" }}
