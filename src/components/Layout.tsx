@@ -12,10 +12,10 @@ export default function Layout() {
       <NavbarFloating
                 logo="Menu"
                 navItems={[
-                  { name: "Projekte", href: "#services" },
-                  { name: "Das sind Wir", href: "#how-it-works" },
-                  { name: "Unsere Kunden", href: "#pricing" },
-                  { name: "Galerie", href: "#blog" },
+                  { name: "Film", href: "#services" },
+                  { name: "Foto", href: "#how-it-works" },
+                  { name: "Das sind Wir", href: "#pricing" },
+                  { name: "Weitere Reverenzen", href: "#blog" },
                   { name: "FAQ", href: "#faq" },
                 ]}
                 ctaButton={{ text: "Kontaktiere uns ", href: "#contact" }}
