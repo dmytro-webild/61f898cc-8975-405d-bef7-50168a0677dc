@@ -109,6 +109,26 @@ export const PHOTO_CHAPTERS: PhotoChapter[] = [
         imageAlt: "Frau mit Kamera auf einer Dachterrasse mit Blick über die Dächer von Paris und die Opéra Garnier",
         imagePosition: "35% 50%",
       },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798581791090-uwmx3e94.jpg",
+        imageAlt: "Badegäste am dunklen Stein- und Sandstrand vor mächtigen, steilen Küstenklippen und blauem Meer unter klarem Himmel",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798581791091-spyd2xk5.jpg",
+        imageAlt: "Sonniger Küstenort mit Palmen, pink blühender Bougainvillea an einer weissen Mauer und schroffen Felsklippen am Meer unter blauem Himmel",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798581791093-hczvgk2x.jpg",
+        imageAlt: "Mitzieher-Aufnahme eines Radfahrers mit Umhängetasche auf einer städtischen Strasse mit Tramgleisen vor weissen Fassaden und einem Café",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798581791094-wrn36sug.jpg",
+        imageAlt: "Zwei junge Männer auf einer Dachterrasse im Vordergrund mit Blick über die Dächer von Paris auf den Eiffelturm",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798581791096-lpain5po.jpg",
+        imageAlt: "Reisefotografie aus dem Portfolio von FILMEUNDSO MULTIMEDIA",
+      },
     ],
   },
   {
