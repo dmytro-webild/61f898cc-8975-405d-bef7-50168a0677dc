@@ -2,7 +2,37 @@ import { StyleProvider } from "@/components/ui/StyleProvider";
 import SiteBackgroundSlot from "@/components/ui/SiteBackgroundSlot";
 import HeroOverlayStatistics from "@/components/sections/hero/HeroOverlayStatistics";
 import FeaturesSpatialCarousel from "@/components/sections/features/FeaturesSpatialCarousel";
+import TeamFlipSection, { type TeamFlipMember } from "@/components/sections/about/TeamFlipSection";
 import ParticleBento, { type ParticleBentoItem } from "@/components/showcase/ParticleBento";
+
+const TEAM_MEMBERS: TeamFlipMember[] = [
+  {
+    id: "blerton",
+    name: "Blerton",
+    role: "Film & Regie",
+    frontImageSrc: "https://img.b2bpic.net/free-photo/young-man-working-his-photography-studio_23-2149033322.jpg",
+    frontImageAlt: "young male filmmaker portrait studio warm natural light",
+    backImageSrc: "https://img.b2bpic.net/free-photo/man-hiding-his-face-clapperboard_23-2147689333.jpg",
+    backImageAlt: "filmmaker holding cinema camera behind the scenes moody",
+    bio: [
+      "Mit einem klaren Blick für Rhythmus, Licht und Atmosphäre entstehen Filme, die im Kopf bleiben und echte Nähe schaffen.",
+      "Von der ersten Idee über den Dreh bis zum finalen Schnitt steht immer die Geschichte im Mittelpunkt – direkt, ehrlich und auf den Punkt.",
+    ],
+  },
+  {
+    id: "noah",
+    name: "Noah",
+    role: "Kamera & Fotografie",
+    frontImageSrc: "https://img.b2bpic.net/free-photo/man-portrait-with-blue-lights-visual-effects_23-2149419466.jpg",
+    frontImageAlt: "young male photographer portrait creative studio soft light",
+    backImageSrc: "https://img.b2bpic.net/free-photo/pretty-woman-posing-studio_23-2148532565.jpg",
+    backImageAlt: "photographer shooting with mirrorless camera concert stage",
+    bio: [
+      "Zwischen ruhigen Momenten und voller Bühnenenergie entstehen Bilder, die Stimmung spürbar machen und den richtigen Augenblick festhalten.",
+      "Ob Filmproduktion oder Fotoreportage: Jedes Projekt bekommt einen eigenen visuellen Charakter – abgestimmt auf die Menschen dahinter.",
+    ],
+  },
+];
 
 const CLIENT_REFERENCES: ParticleBentoItem[] = [
   {
@@ -195,6 +225,15 @@ export default function HomePage() {
                 imageAlt: "architectural minimalist concrete building",
               },
             ]}
+          />
+        </div>
+
+        <div id="das-sind-wir" data-section="das-sind-wir">
+          <TeamFlipSection
+            tag="Team"
+            title="Das sind wir"
+            textAnimation="slide-up"
+            members={TEAM_MEMBERS}
           />
         </div>
 
