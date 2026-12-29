@@ -21,15 +21,15 @@ const TEAM_MEMBERS: TeamFlipMember[] = [
   },
   {
     id: "noah",
-    name: "Noah",
-    role: "Kamera & Fotografie",
+    name: "Noah Urfer",
+    role: "Kamera & schnitt",
     frontImageSrc: "https://img.b2bpic.net/free-photo/man-portrait-with-blue-lights-visual-effects_23-2149419466.jpg",
     frontImageAlt: "young male photographer portrait creative studio soft light",
     backImageSrc: "https://img.b2bpic.net/free-photo/pretty-woman-posing-studio_23-2148532565.jpg",
     backImageAlt: "photographer shooting with mirrorless camera concert stage",
     bio: [
-      "Zwischen ruhigen Momenten und voller Bühnenenergie entstehen Bilder, die Stimmung spürbar machen und den richtigen Augenblick festhalten.",
-      "Ob Filmproduktion oder Fotoreportage: Jedes Projekt bekommt einen eigenen visuellen Charakter – abgestimmt auf die Menschen dahinter.",
+      "Ich bin 25 Jahre alt und beschäftige mich seit 2017 mit allem was mit Kameras zu tun hat. ",
+      "Lieblingslied - Wanted, Pt. 2 Nevelle Viracocha",
     ],
   },
 ];
