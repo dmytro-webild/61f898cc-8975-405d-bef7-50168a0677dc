@@ -34,8 +34,8 @@ export default function HomePage() {
             description="Every protocol starts with data — your bloodwork, your genetics, your goals. No guesswork. No generic plans. Just precision medicine that moves the needle."
             items={[
               {
-                title: "Seamless Diagnostics",
-                description: "Book lab appointments in seconds and get comprehensive bloodwork done at top-tier facilities.",
+                title: "Baschi - Mühle Hunziken",
+                description: "",
                 imageSrc: "https://storage.googleapis.com/webild/default/templates/health-optimization/features/feature-1.webp?_wi=1",
                 imageAlt: "Comprehensive bloodwork and diagnostic testing at a clinical lab",
               },
