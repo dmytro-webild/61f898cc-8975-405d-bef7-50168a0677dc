@@ -20,11 +20,45 @@ interface NavbarFloatingProps {
 
 const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [onDarkSurface, setOnDarkSurface] = useState(true);
   const navRef = useRef<HTMLElement | null>(null);
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
   const shouldReduceMotion = useReducedMotion();
   const lenis = useLenis();
   const navigate = useNavigate();
   const location = useLocation();
+
+  useEffect(() => {
+    const updateSurface = () => {
+      const rect = buttonRef.current?.getBoundingClientRect();
+      const probeY = rect ? rect.top + rect.height / 2 : 40;
+      const hero = document.getElementById("hero");
+
+      if (!hero) {
+        setOnDarkSurface(location.pathname === "/" && window.scrollY < 100);
+        return;
+      }
+
+      const heroRect = hero.getBoundingClientRect();
+      const overHero = probeY >= heroRect.top && probeY <= heroRect.bottom;
+
+      const contact = document.getElementById("contact");
+      const contactRect = contact?.getBoundingClientRect();
+      const overContact = Boolean(
+        contactRect && probeY >= contactRect.top && probeY <= contactRect.bottom,
+      );
+
+      setOnDarkSurface(overHero || overContact);
+    };
+
+    updateSurface();
+    window.addEventListener("scroll", updateSurface, { passive: true });
+    window.addEventListener("resize", updateSurface, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateSurface);
+      window.removeEventListener("resize", updateSurface);
+    };
+  }, [location.pathname]);
 
   const scrollToTop = (delay = 0, immediate = Boolean(shouldReduceMotion)) => {
     const run = () => {
@@ -179,20 +213,25 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
               </AnimatePresence>
 
               <motion.button
+                ref={buttonRef}
                 type="button"
                 aria-label={menuOpen ? "Menü schließen" : "Menü öffnen"}
                 aria-expanded={menuOpen}
                 whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
                 transition={{ type: "spring", stiffness: 520, damping: 28 }}
-                className="relative z-10 flex items-center justify-center shrink-0 size-9 p-0 rounded-full cursor-pointer bg-[#242424] border-2 border-white ring-1 ring-foreground/15 shadow-[0_8px_24px_color-mix(in_srgb,var(--color-foreground)_18%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className={`relative z-10 flex items-center justify-center shrink-0 size-10 p-0 rounded-full cursor-pointer bg-transparent border-2 transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                  onDarkSurface
+                    ? "border-white focus-visible:outline-white"
+                    : "border-foreground/85 focus-visible:outline-foreground"
+                }`}
                 onClick={handleToggleMenu}
               >
                 <motion.span
                   aria-hidden="true"
                   initial={false}
                   animate={{
-                    width: menuOpen ? 14 : 26,
-                    height: menuOpen ? 14 : 26,
+                    width: menuOpen ? 15 : 26,
+                    height: menuOpen ? 15 : 26,
                     borderRadius: menuOpen ? 4 : 13,
                   }}
                   transition={
@@ -205,7 +244,9 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
                           mass: 0.7,
                         }
                   }
-                  className="block shrink-0 bg-[#E80415] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                  className={`block shrink-0 bg-[#E80415] ${
+                    onDarkSurface ? "shadow-[0_1px_4px_rgba(0,0,0,0.22)]" : ""
+                  }`}
                 />
               </motion.button>
             </div>
