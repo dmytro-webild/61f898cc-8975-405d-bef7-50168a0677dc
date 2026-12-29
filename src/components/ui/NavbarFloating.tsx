@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Plus, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { cls } from "@/lib/utils";
 import Button from "@/components/ui/Button";
 
@@ -51,18 +51,32 @@ const NavbarFloating = ({ logo, logoClassName, navItems, ctaButton }: NavbarFloa
           <div className="relative z-10 flex items-center justify-between gap-3 xl:gap-4 2xl:gap-5 p-3 xl:p-4 2xl:p-5">
             <a href="/" className={cls("font-medium text-foreground", logoClassName ?? "text-xl")}>{logo}</a>
 
-            <div
-              className="flex items-center justify-center shrink-0 size-9 rounded cursor-pointer bg-white text-foreground shadow-[0_8px_24px_color-mix(in_srgb,var(--color-foreground)_18%,transparent)]"
+            <motion.button
+              type="button"
+              aria-label={menuOpen ? "Menü schließen" : "Menü öffnen"}
+              aria-expanded={menuOpen}
+              whileTap={{ scale: 0.92 }}
+              transition={{ type: "spring", stiffness: 500, damping: 30 }}
+              className="flex items-center justify-center shrink-0 size-9 p-0 rounded-full cursor-pointer bg-[#242424] border-2 border-white ring-1 ring-foreground/15 shadow-[0_8px_24px_color-mix(in_srgb,var(--color-foreground)_18%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               onClick={() => setMenuOpen(!menuOpen)}
             >
-              <Plus
-                className={cls(
-                  "w-1/2 h-1/2 text-foreground transition-transform duration-300",
-                  menuOpen ? "rotate-45" : "rotate-0"
-                )}
-                strokeWidth={1.5}
+              <motion.span
+                aria-hidden="true"
+                initial={false}
+                animate={{
+                  width: menuOpen ? 15 : 26,
+                  height: menuOpen ? 15 : 26,
+                  borderRadius: menuOpen ? 4 : 13,
+                }}
+                transition={{
+                  type: "spring",
+                  stiffness: 420,
+                  damping: 26,
+                  mass: 0.75,
+                }}
+                className="block shrink-0 bg-[#E80415]"
               />
-            </div>
+            </motion.button>
           </div>
 
           <AnimatePresence>
