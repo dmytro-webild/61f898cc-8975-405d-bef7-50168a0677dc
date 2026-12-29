@@ -2,6 +2,7 @@ import { StyleProvider } from "@/components/ui/StyleProvider";
 import SiteBackgroundSlot from "@/components/ui/SiteBackgroundSlot";
 import HeroOverlayStatistics from "@/components/sections/hero/HeroOverlayStatistics";
 import FeaturesSpatialCarousel from "@/components/sections/features/FeaturesSpatialCarousel";
+import FeaturesExpandingPanels from "@/components/sections/features/FeaturesExpandingPanels";
 import TeamFlipSection, { type TeamFlipMember } from "@/components/sections/about/TeamFlipSection";
 import ParticleBento, { type ParticleBentoItem } from "@/components/showcase/ParticleBento";
 
@@ -176,53 +177,32 @@ export default function HomePage() {
         </div>
 
         <div id="foto" data-section="foto">
-          <FeaturesSpatialCarousel
+          <FeaturesExpandingPanels
             textAnimation="slide-up"
             tag="Projekte"
             title="Foto"
-            description=""
             items={[
               {
-                title: "Fotoprojekt 1",
-                description: "",
-                imageSrc: "https://img.b2bpic.net/free-photo/musician-playing-electronic-guitar-studio_107420-96138.jpg",
-                imageAlt: "concert stage live music photography",
+                imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798554908463-nhc0cxop.jpg",
+                imageAlt: "Frau mit Kamera auf einer Dachterrasse mit Blick über die Dächer von Paris und die Opéra Garnier",
+                imagePosition: "35% 50%",
               },
               {
-                title: "Fotoprojekt 2",
-                description: "",
-                imageSrc: "https://img.b2bpic.net/free-photo/side-view-beautiful-ballerina-tutu-skirt-looking-through-window_23-2148816785.jpg",
-                imageAlt: "editorial portrait dramatic natural light",
+                imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798554908464-rrz7ouag.jpg",
+                imageAlt: "Drei Fussballspieler beim Vorbereiten vor dem Gebäude des C.F. L'Alfàs del Pi, einer bindet orangefarbene Fussballschuhe",
               },
               {
-                title: "Fotoprojekt 3",
-                description: "",
-                imageSrc: "https://img.b2bpic.net/free-photo/digital-lavender-natural-landscape_23-2150538382.jpg",
-                imageAlt: "cinematic alpine mountain landscape sunset",
+                imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798554908465-fz29lmfp.jpg",
+                imageAlt: "Schwarz-Weiss-Aufnahme des Eiffelturms und der Seine durch ein Zugfenster in Paris",
+                imagePosition: "50% 35%",
               },
               {
-                title: "Fotoprojekt 4",
-                description: "",
-                imageSrc: "https://img.b2bpic.net/free-photo/beautiful-miami-bayside-marketplace-scene_23-2151599599.jpg",
-                imageAlt: "urban night street photography neon",
+                imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798554908466-cwze9ler.jpg",
+                imageAlt: "Junger Mann mit Mütze und dunklem Strickpullover am Strand bei Sonnenuntergang vor Dünen",
               },
               {
-                title: "Fotoprojekt 5",
-                description: "",
-                imageSrc: "https://img.b2bpic.net/free-photo/3d-rendering-black-white-background_23-2150498630.jpg",
-                imageAlt: "automotive car detail moody studio",
-              },
-              {
-                title: "Fotoprojekt 6",
-                description: "",
-                imageSrc: "https://img.b2bpic.net/free-photo/group-friends-sitting-restaurant_23-2147828275.jpg",
-                imageAlt: "behind the scenes film crew",
-              },
-              {
-                title: "Fotoprojekt 7",
-                description: "",
-                imageSrc: "https://img.b2bpic.net/free-photo/neo-brutalism-inspired-building_23-2151004767.jpg",
-                imageAlt: "architectural minimalist concrete building",
+                imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798554908467-06r8wrvb.jpg",
+                imageAlt: "Fotografie aus dem Portfolio von FILMEUNDSO MULTIMEDIA",
               },
             ]}
           />
