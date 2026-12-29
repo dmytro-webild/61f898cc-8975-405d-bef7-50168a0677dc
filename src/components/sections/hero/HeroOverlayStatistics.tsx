@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import Button from "@/components/ui/Button";
 import HeroBackgroundSlot from "@/components/ui/HeroBackgroundSlot";
+import { useStyle } from "@/components/ui/useStyle";
 import TextAnimation from "@/components/ui/TextAnimation";
 import ImageOrVideo from "@/components/ui/ImageOrVideo";
 import AvatarGroup from "@/components/ui/AvatarGroup";
@@ -30,7 +31,11 @@ type HeroOverlayStatisticsProps = {
   avatarsLabel?: string;
   statistics?: { title: string; subtitle: string }[];
   textAnimation: "slide-up" | "fade-blur" | "fade";
-} & ({ imageSrc: string; videoSrc?: never } | { videoSrc: string; imageSrc?: never });
+} & (
+  | { imageSrc: string; videoSrc?: never }
+  | { videoSrc: string; imageSrc?: never }
+  | { imageSrc?: never; videoSrc?: never }
+);
 
 const HeroOverlayStatistics = ({
   title,
@@ -45,24 +50,36 @@ const HeroOverlayStatistics = ({
   statistics,
   textAnimation,
 }: HeroOverlayStatisticsProps) => {
+  const { heroBackground } = useStyle();
+  const hasGrainGradient = heroBackground === "grainGradient";
   const logoVariant = LOGO_VARIANTS[textAnimation];
 
   return (
     <section
       aria-label="Hero section"
-      className="relative w-full h-svh overflow-hidden flex flex-col items-center justify-center mb-20"
+      className="relative isolate w-full h-svh overflow-hidden flex flex-col items-center justify-center mb-20"
     >
       <HeroBackgroundSlot />
-      <ImageOrVideo
-        imageSrc={imageSrc}
-        videoSrc={videoSrc}
-        className="absolute inset-0 w-full h-full object-cover rounded-none"
-      />
+      {(imageSrc || videoSrc) && (
+        <>
+          <ImageOrVideo
+            imageSrc={imageSrc}
+            videoSrc={videoSrc}
+            className={
+              hasGrainGradient
+                ? "absolute inset-0 w-full h-full object-cover rounded-none opacity-25 mix-blend-multiply"
+                : "absolute inset-0 w-full h-full object-cover rounded-none"
+            }
+          />
 
-      <div
-        className="absolute z-10 w-[120vw] h-[120vw] md:w-[85vw] md:h-[85vw] max-w-[1100px] max-h-[1100px] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 backdrop-blur mask-[radial-gradient(circle,black_20%,transparent_70%)] pointer-events-none"
-        aria-hidden="true"
-      />
+          {!hasGrainGradient && (
+            <div
+              className="absolute z-10 w-[120vw] h-[120vw] md:w-[85vw] md:h-[85vw] max-w-[1100px] max-h-[1100px] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 backdrop-blur mask-[radial-gradient(circle,black_20%,transparent_70%)] pointer-events-none"
+              aria-hidden="true"
+            />
+          )}
+        </>
+      )}
 
       <div className="relative z-10 w-content-width mx-auto flex justify-center pb-12 md:pb-0">
         <div className="flex flex-col items-center text-center gap-3 w-full md:w-8/10 lg:w-7/10 xl:w-6/10 2xl:w-1/2 max-w-[46rem]">

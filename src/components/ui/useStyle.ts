@@ -28,6 +28,7 @@ export type SiteBackgroundVariant =
 
 export type HeroBackgroundVariant =
   | "none"
+  | "grainGradient"
   | "lightRaysCenter"
   | "lightRaysCorner"
   | "gradientBars"
