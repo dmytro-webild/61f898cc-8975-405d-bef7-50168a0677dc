@@ -204,6 +204,28 @@ export default function HomePage() {
                 imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798554908467-06r8wrvb.jpg",
                 imageAlt: "Fotografie aus dem Portfolio von FILMEUNDSO MULTIMEDIA",
               },
+              {
+                imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798555278391-9yembniu.jpg",
+                imageAlt: "Schwarz-Weiss-Porträt eines lächelnden jungen Mannes mit Kopfhörer, der sich aus einem Zugfenster lehnt, mit Spiegelung in der Scheibe",
+                imagePosition: "50% 45%",
+              },
+              {
+                imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798555278392-2d622gdm.jpg",
+                imageAlt: "Sonnige Küstenstrasse mit Palmen, Meer, steilen Felsen im Hintergrund und violetten Bougainvillea-Blüten an einer weissen Mauer",
+              },
+              {
+                imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798555278393-wl2cub48.jpg",
+                imageAlt: "Ein Paar in dunklen Jacken küsst sich in einer gepflasterten Gasse der Berner Altstadt mit Blick auf den Zytglogge-Turm",
+              },
+              {
+                imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798555278394-ajtsjvbj.jpg",
+                imageAlt: "Ein SWISS-Passagierflugzeug beim Start von der Rollbahn in den nebligen Himmel",
+                imagePosition: "50% 55%",
+              },
+              {
+                imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798555278396-6i73mv1z.jpg",
+                imageAlt: "Fotografie aus dem Portfolio von FILMEUNDSO MULTIMEDIA",
+              },
             ]}
           />
         </div>
