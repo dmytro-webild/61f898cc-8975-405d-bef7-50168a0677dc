@@ -180,7 +180,7 @@ export default function HomePage() {
           <FeaturesExpandingPanels
             textAnimation="slide-up"
             tag="Projekte"
-            title="Foto"
+            title="Fotos"
             items={[
               {
                 imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798554908463-nhc0cxop.jpg",
