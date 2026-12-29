@@ -24,7 +24,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <FooterSimpleMedia
-                imageSrc="https://storage.googleapis.com/webild/default/templates/health-optimization/hero.webp?_wi=1"
+                imageSrc="https://storage.googleapis.com/webild/default/templates/health-optimization/hero.webp"
                 brand="SuperHealth"
                 columns={[
                   {

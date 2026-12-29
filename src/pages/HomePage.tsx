@@ -21,7 +21,7 @@ export default function HomePage() {
             description="Bloodwork. Biomarkers. Breakthroughs. We turn raw data into your unfair advantage — so aging becomes optional and peak performance becomes the baseline."
             primaryButton={{ text: "Apply Now", href: "#contact" }}
             secondaryButton={{ text: "See Our Protocols", href: "#services" }}
-            imageSrc="https://storage.googleapis.com/webild/default/templates/health-optimization/hero.webp?_wi=2"
+            imageSrc="https://storage.googleapis.com/webild/default/templates/health-optimization/hero.webp"
             avatarsSrc={[
               "https://randomuser.me/api/portraits/women/44.jpg",
               "https://randomuser.me/api/portraits/men/32.jpg",
@@ -46,17 +46,17 @@ export default function HomePage() {
               {
                 title: "Seamless Diagnostics",
                 description: "Book lab appointments in seconds and get comprehensive bloodwork done at top-tier facilities.",
-                imageSrc: "https://storage.googleapis.com/webild/default/templates/health-optimization/features/feature-1.webp?_wi=1",
+                imageSrc: "https://storage.googleapis.com/webild/default/templates/health-optimization/features/feature-1.webp",
               },
               {
                 title: "Real-Time Insights",
                 description: "Track every biomarker that matters from your phone. Watch your vitals trend upward in real time.",
-                imageSrc: "https://storage.googleapis.com/webild/default/templates/health-optimization/features/feature-2.webp?_wi=1",
+                imageSrc: "https://storage.googleapis.com/webild/default/templates/health-optimization/features/feature-2.webp",
               },
               {
                 title: "Personalized Protocols",
                 description: "Your data becomes your playbook — from nutrition timing to targeted supplementation.",
-                imageSrc: "https://storage.googleapis.com/webild/default/templates/health-optimization/features/feature-3.webp?_wi=1",
+                imageSrc: "https://storage.googleapis.com/webild/default/templates/health-optimization/features/feature-3.webp",
               },
             ]}
           />
@@ -155,7 +155,7 @@ export default function HomePage() {
                 authorName: "Dr. Sarah Chen",
                 authorImageSrc: "https://randomuser.me/api/portraits/women/44.jpg",
                 date: "May 12, 2026",
-                imageSrc: "https://storage.googleapis.com/webild/default/templates/health-optimization/features/feature-1.webp?_wi=2",
+                imageSrc: "https://storage.googleapis.com/webild/default/templates/health-optimization/features/feature-1.webp",
                 href: "#",
               },
               {
@@ -165,7 +165,7 @@ export default function HomePage() {
                 authorName: "Dr. James Okafor",
                 authorImageSrc: "https://randomuser.me/api/portraits/men/32.jpg",
                 date: "May 5, 2026",
-                imageSrc: "https://storage.googleapis.com/webild/default/templates/health-optimization/features/feature-2.webp?_wi=2",
+                imageSrc: "https://storage.googleapis.com/webild/default/templates/health-optimization/features/feature-2.webp",
                 href: "#",
               },
               {
@@ -175,7 +175,7 @@ export default function HomePage() {
                 authorName: "Dr. Mia Torres",
                 authorImageSrc: "https://randomuser.me/api/portraits/women/68.jpg",
                 date: "Apr 28, 2026",
-                imageSrc: "https://storage.googleapis.com/webild/default/templates/health-optimization/features/feature-3.webp?_wi=2",
+                imageSrc: "https://storage.googleapis.com/webild/default/templates/health-optimization/features/feature-3.webp",
                 href: "#",
               },
             ]}
