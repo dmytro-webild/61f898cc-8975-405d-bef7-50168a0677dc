@@ -131,7 +131,7 @@ export const TEAM_MEMBERS: TeamFlipMember[] = [
   {
     id: "blerton",
     name: "Blerton ",
-    role: "Kamera, schnitt, Admin",
+    role: "Kamera - EDIT - Admin",
     frontImageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798553208533-vy8ppgj5.jpg",
     frontImageAlt: "Blerton im hellen T-Shirt und dunkler Cargohose sitzend im warmen Gegenlicht auf einem Betonvorsprung",
     backImageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798553208535-85oa4uni.jpg",
