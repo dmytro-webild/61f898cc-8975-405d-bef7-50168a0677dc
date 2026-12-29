@@ -144,7 +144,7 @@ export const TEAM_MEMBERS: TeamFlipMember[] = [
   {
     id: "noah",
     name: "Noah ",
-    role: "Kamera, schnitt, design",
+    role: "Kamera - schnitt - design",
     frontImageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798558618721-db692lg0.jpg",
     frontImageAlt: "Noah in schwarzer Lederjacke mit kleinem Mikrofon vor dem Spielfeld und den blau-weiss-roten Tribünen eines Fussballstadions",
     backImageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798558958538-o4isa25k.jpg",
