@@ -193,6 +193,26 @@ export const PHOTO_CHAPTERS: PhotoChapter[] = [
         imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798579065596-9fz5twdn.jpg",
         imageAlt: "Hochzeitsfotografie aus dem Portfolio von FILMEUNDSO MULTIMEDIA",
       },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798579194120-zwglvcjo.jpg",
+        imageAlt: "Schwarz-Weiss-Aufnahme des Brautpaars beim gemeinsamen Anschneiden der Hochzeitstorte unter Lichterketten am Abend",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798579194121-mor3jsjg.jpg",
+        imageAlt: "Brautpaar küsst sich unter einem dichten grünen Blätterdach neben einer niedrigen Natursteinmauer",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798579194122-i3mx38bs.jpg",
+        imageAlt: "Schwarz-Weiss-Aufnahme des Brautpaars während der kirchlichen Trauung vor Buntglasfenstern, aufgenommen durch eine Harfe im Vordergrund",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798579194123-v8gtv6eq.jpg",
+        imageAlt: "Braut im rückenfreien weissen Kleid mit langer Schleppe und Bräutigam im grauen Anzug gehen eingehakt über einen sonnigen Kieshof vor historischen Mauern",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798579194124-n56xp35v.jpg",
+        imageAlt: "Hochzeitsfotografie aus dem Portfolio von FILMEUNDSO MULTIMEDIA",
+      },
     ],
   },
 ];
