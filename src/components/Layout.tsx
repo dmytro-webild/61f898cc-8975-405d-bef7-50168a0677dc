@@ -11,12 +11,12 @@ export default function Layout() {
       <SiteBackgroundSlot />
       <NavbarFloating
                 navItems={[
-                  { name: "Film", href: "#services" },
-                  { name: "Foto", href: "#foto" },
-                  { name: "Das sind wir", href: "#das-sind-wir" },
-                  { name: "Referenzen", href: "#referenzen" },
+                  { name: "Film", href: "/#services" },
+                  { name: "Foto", href: "/#foto" },
+                  { name: "Das sind wir", href: "/#das-sind-wir" },
+                  { name: "Referenzen", href: "/#referenzen" },
                 ]}
-                ctaButton={{ text: "Kontaktiere uns ", href: "#contact" }}
+                ctaButton={{ text: "Kontaktiere uns ", href: "/#contact" }}
               />
       <main className="flex-grow">
         <Outlet />
@@ -45,7 +45,7 @@ export default function Layout() {
                 ]}
                 copyright="© 2026 FILMEUNDSO. All rights reserved."
                 links={[
-                  { label: "Privacy Policy", href: "#" },
+                  { label: "AGB", href: "/agb", newTab: true },
                   { label: "Terms of Service", href: "#" },
                 ]}
               />
