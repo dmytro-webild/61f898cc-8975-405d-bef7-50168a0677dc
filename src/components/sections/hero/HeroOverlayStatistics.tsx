@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import Button from "@/components/ui/Button";
+import LiquidGlassButton from "@/components/buttons/LiquidGlassButton";
 import HeroBackgroundSlot from "@/components/ui/HeroBackgroundSlot";
 import WaveLinesBackground from "@/components/backgrounds/WaveLinesBackground";
 import TextAnimation from "@/components/ui/TextAnimation";
@@ -24,7 +25,7 @@ type HeroOverlayStatisticsProps = {
   title: string;
   titleLogoSrc?: string;
   description: string;
-  primaryButton: { text: string; href: string };
+  primaryButton: { text: string; href: string; variant?: "default" | "liquid" };
   secondaryButton: { text: string; href: string };
   avatarsSrc?: string[];
   avatarsLabel?: string;
@@ -109,7 +110,11 @@ const HeroOverlayStatistics = ({
           />
 
           <div className="flex flex-wrap justify-center gap-3 mt-2 md:mt-3">
-            <Button text={primaryButton.text} href={primaryButton.href} variant="primary"/>
+            {primaryButton.variant === "liquid" ? (
+              <LiquidGlassButton text={primaryButton.text} href={primaryButton.href} />
+            ) : (
+              <Button text={primaryButton.text} href={primaryButton.href} variant="primary"/>
+            )}
             <Button text={secondaryButton.text} href={secondaryButton.href} variant="secondary"animationDelay={0.1} />
           </div>
         </div>
