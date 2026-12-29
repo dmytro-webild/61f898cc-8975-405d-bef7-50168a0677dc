@@ -192,4 +192,14 @@ export const CLIENT_REFERENCES: ParticleBentoItem[] = [
     href: "https://www.spitalthun.ch/startseite-spital-sts-ag/ueber-uns",
     shape: "spital-thun",
   },
+  {
+    title: "Hovelit AG",
+    href: "https://www.hovelit.ch",
+    shape: "hovelit",
+  },
+  {
+    title: "Team Graf",
+    href: "https://www.teamgraf.ch",
+    shape: "teamgraf",
+  },
 ];
