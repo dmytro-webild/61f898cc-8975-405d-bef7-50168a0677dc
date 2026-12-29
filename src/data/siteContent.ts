@@ -129,6 +129,26 @@ export const PHOTO_CHAPTERS: PhotoChapter[] = [
         imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798581791096-lpain5po.jpg",
         imageAlt: "Reisefotografie aus dem Portfolio von FILMEUNDSO MULTIMEDIA",
       },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798581934297-o6q5hzuk.jpg",
+        imageAlt: "Junger Mann in schwarzer Lederjacke und hellblauen Jeans lehnt mit verschränkten Armen an einer niedrigen Mauer vor weissen Rosen und dichtem Grün im Abendlicht",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798581934299-31ki5g0i.jpg",
+        imageAlt: "Schwarz-Weiss-Aufnahme eines jungen Mannes in weissem Tanktop und Jogginghose auf einer sonnigen, gefliesten Dachterrasse vor hellen Gebäuden und Antennen",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798581934300-e1b7ln2d.jpg",
+        imageAlt: "Blick über die grauen Zinkdächer und Schornsteine von Paris mit einem Backsteinkamin im Vordergrund unter klarem blauem Himmel",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798581934300-3u1lo2um.jpg",
+        imageAlt: "Blick vom Eiffelturm über die Pont d'Iéna und die Seine auf die Gärten und das Palais de Chaillot am Trocadéro mit der Skyline von La Défense im Hintergrund",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798581934302-gndry2gw.jpg",
+        imageAlt: "Reisefotografie aus dem Portfolio von FILMEUNDSO MULTIMEDIA",
+      },
     ],
   },
   {
