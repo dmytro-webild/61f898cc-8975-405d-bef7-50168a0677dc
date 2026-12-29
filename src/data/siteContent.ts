@@ -149,6 +149,22 @@ export const PHOTO_CHAPTERS: PhotoChapter[] = [
         imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798581934302-gndry2gw.jpg",
         imageAlt: "Reisefotografie aus dem Portfolio von FILMEUNDSO MULTIMEDIA",
       },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798582040095-sroezm0t.jpg",
+        imageAlt: "Dunkler klassischer Porsche 911 SC in einer ruhigen Pariser Strasse vor hellen Altbaufassaden und einem grossen dunkelgrünen Holztor",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798582040096-ambx71zk.jpg",
+        imageAlt: "Paar auf einer hellen Terrasse am Geländer mit Blick im Abendlicht über eine auf einem Hügel gelegene Altstadt mit Kuppelkirche",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798582040098-3t7naesk.jpg",
+        imageAlt: "Rotes Motorrad an einer italienischen Tankstelle neben einem Mann, der auf einer niedrigen Mauer sitzt",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798582040099-3h8apj9t.jpg",
+        imageAlt: "Junger Mann in schwarzer Lederjacke, weissem T-Shirt und Jeans-Shorts bei Sonnenuntergang auf einer felsigen Küste über dem Meer",
+      },
     ],
   },
   {
