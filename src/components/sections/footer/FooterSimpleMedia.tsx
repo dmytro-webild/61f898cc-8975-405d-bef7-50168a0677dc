@@ -90,7 +90,7 @@ const FooterSimpleMedia = ({
         <div className="w-content-width mx-auto">
           <div className="flex flex-col md:flex-row gap-10 md:gap-0 justify-between items-start mb-10">
             {brandLogoSrc ? (
-              <h2 aria-label={brand} className="w-48 sm:w-56 md:w-64 shrink-0">
+              <h2 aria-label={brand} className="w-48 sm:w-56 md:w-64 shrink-0 md:self-center">
                 <span className="relative block w-full overflow-hidden aspect-[814/173]">
                   <img
                     src={brandLogoSrc}
