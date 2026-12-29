@@ -8,15 +8,15 @@ import ParticleBento, { type ParticleBentoItem } from "@/components/showcase/Par
 const TEAM_MEMBERS: TeamFlipMember[] = [
   {
     id: "blerton",
-    name: "Blerton",
-    role: "Film & Regie",
+    name: "Blerton Tafili",
+    role: "Kamera, schnitt, Admin",
     frontImageSrc: "https://img.b2bpic.net/free-photo/young-man-working-his-photography-studio_23-2149033322.jpg",
     frontImageAlt: "young male filmmaker portrait studio warm natural light",
     backImageSrc: "https://img.b2bpic.net/free-photo/man-hiding-his-face-clapperboard_23-2147689333.jpg",
     backImageAlt: "filmmaker holding cinema camera behind the scenes moody",
     bio: [
-      "Mit einem klaren Blick für Rhythmus, Licht und Atmosphäre entstehen Filme, die im Kopf bleiben und echte Nähe schaffen.",
-      "Von der ersten Idee über den Dreh bis zum finalen Schnitt steht immer die Geschichte im Mittelpunkt – direkt, ehrlich und auf den Punkt.",
+      "Seit 2024 dabei und offen für jedes Gespräch. Mit meinen Albanischen Wurtseln habe ich oft eine anderen Blickwinkel",
+      "Lieblingslied - Obsession Tayna",
     ],
   },
   {
