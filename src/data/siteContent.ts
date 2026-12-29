@@ -135,6 +135,26 @@ export const PHOTO_CHAPTERS: PhotoChapter[] = [
         imageAlt: "Schwarz-Weiss-Aufnahme des Eiffelturms und der Seine durch ein Zugfenster in Paris",
         imagePosition: "50% 35%",
       },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798579506550-9slmcvnl.jpg",
+        imageAlt: "Schwarz-Weiss-Aufnahme eines Mannes in dunklem Pullover, der über eine Wiese vor einem Waldrand an schwebenden Luftballons vorbeigeht",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798579506552-kttqqo4a.jpg",
+        imageAlt: "Schwarz-Weiss-Luftaufnahme durch ein Flugzeugfenster mit Tragfläche im Vordergrund über einer von Lichtstrahlen beschienenen Küsten- und Seenlandschaft",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798579506552-64boum52.jpg",
+        imageAlt: "Schwarz-Weiss-Aufnahme einer Frau mit Hochsteckfrisur und Creolen im Profil in einem Strassencafé vor historischen Fassaden am Abend",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798579506553-yfg774ps.jpg",
+        imageAlt: "Schwarz-Weiss-Aufnahme eines Paares auf einem Balkon, das sich küsst, mit Blick über eine schmale Strasse zwischen alten Häusern",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798579506554-gs8iczk8.jpg",
+        imageAlt: "Schwarz-Weiss-Fotografie aus dem Portfolio von FILMEUNDSO MULTIMEDIA",
+      },
     ],
   },
   {
