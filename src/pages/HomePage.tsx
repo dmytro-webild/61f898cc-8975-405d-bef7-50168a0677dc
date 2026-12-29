@@ -81,10 +81,12 @@ export default function HomePage() {
                 embedAspect: "video",
               },
               {
-                title: "Projekt 6",
+                title: "Lo & Leduc - Mühle Hunziken",
                 description: "",
-                imageSrc: "https://img.b2bpic.net/free-photo/man-filming-with-professional-camera-new-movie_23-2149066382.jpg",
-                imageAlt: "Man filming with a professional camera for a new movie",
+                imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798548430130-k6xmt413.png",
+                imageAlt: "Ein lächelnder Musiker von Lo & Leduc live auf der Bühne in der Mühle Hunziken in weißem Shirt mit Blumenmotiv im blauen Bühnenlicht vor dem Publikum",
+                embedUrl: "https://www.instagram.com/reel/DfxdU8yvpBj/embed/",
+                externalUrl: "https://www.instagram.com/reel/DfxdU8yvpBj/?gwpx=eG1xd3RkZ2pzaDBp",
               },
               {
                 title: "Projekt 7",
