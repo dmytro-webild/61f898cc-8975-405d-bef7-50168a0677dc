@@ -17,7 +17,9 @@ export type ClientLogoShape =
   | "solina"
   | "fc-huenibach"
   | "lab37"
-  | "spital-thun";
+  | "spital-thun"
+  | "hovelit"
+  | "teamgraf";
 
 export type ParticleBentoItem = {
   title: string;
@@ -50,7 +52,20 @@ const SPANS_7 = [
 
 const LOGO_FIT_SCALE: Partial<Record<ClientLogoShape, number>> = {
   lab37: 0.72,
+  teamgraf: 0.84,
 };
+
+// Exact wordmark traced from the uploaded HoveLIT logo (bounds: 553.5 x 103)
+const HOVELIT_WIDTH = 553.5;
+const HOVELIT_HEIGHT = 103;
+const HOVELIT_LOGO_PATH =
+  "M127,0.3L146.8,0L155.5,2.3L163.5,6.3L175.5,17.3L180.5,25.3L184.8,38L185.8,60L182.5,72.8L177.5,82.8L164.5,95.8L148.8,102L142.8,103L125.8,102L109,94.8L103,89.8L95,78.8L89.8,64L88.8,57L89.8,39L96,22.3L107,9.3L117,3.3ZM309,0.3L328.8,0L344.5,6.3L355.5,16.3L359.5,22.3L365.8,40L366.8,46L366.8,57L365.8,58L296,58.3L296.8,65L301,74.8L307,79.8L313.8,82L329.5,80.8L334.5,77.8L341.8,70L364.5,70.3L357.5,85.8L345.5,96.8L332.8,102L310.8,103L301.8,101L292,96.8L280,86.8L273,74.8L269.8,65L268.8,44L275,24.3L279,18.3L288,9.3L296,4.3ZM0,2.3L18.5,2.3L18.8,38L19.8,39L58.5,38.8L58,3.3L59.8,2L80.5,2.3L80.5,99.8L59.5,100.8L58,99.8L58.8,60L56.8,58L20,58.3L18.8,60L19.5,99.8L0,99.8ZM182,2.3L202.8,2L204.5,3.3L225.8,69L247,3.3L248.8,2L269.5,2.3L269.8,5L237.5,99.8L213,99.8L182.8,8ZM374,2.3L394.8,2L395.8,3L396,81.8L443.5,82.3L443.5,99.8L374,99.8ZM450,2.3L470.8,2L471.8,3L471.8,99L470.8,100L454,100.8L449.8,99ZM477,2.3L553.5,2.3L553.5,20.8L528.8,21L527.8,22L527.5,99.8L506,99.8L505.8,22L504.8,21L478,20.8L476.8,19ZM134.8,18L123,22.3L117,28.3L112.8,38L110.8,53L114,68.8L119,76.8L128.8,83L141.8,84L152.5,79.8L159.5,71.8L163.8,57L163.8,45L160.5,33.3L154.5,24.3L144.8,19ZM316.8,20L308,22.3L302,26.3L298,32.3L296,39.3L297,40.8L338.5,40.8L336.5,31.3L331.5,24.3L324.8,21Z";
+
+// Exact emblem traced from the uploaded TEAM GRAF logo (bounds: 616 x 542.8)
+const TEAMGRAF_WIDTH = 616;
+const TEAMGRAF_HEIGHT = 542.8;
+const TEAMGRAF_LOGO_PATH =
+  "M2.3,0L103.8,0L103.8,22.5L71.3,23L65,25.8L65,130.8L62.8,133.5L43,133.8L40,130.8L39.8,25L37,22.8L2.3,22.5L0,16.8L0,2.8ZM159.3,0L260.8,0L261,21.8L258,23.8L188,22.8L183,25.8L183,49.8L185.3,52.5L234,52.8L237,55.8L235.8,76.5L184.3,77L183.3,107.5L187,110.8L259.8,111L259.8,133.5L162,133.8L158.3,131.5L158,81.8L155.8,77L146,76.8L142.3,74.5L141,59.8L143.3,54L155,52.8L158,49.8L157,2.8ZM319.3,0L373.8,0L429.8,130L427.8,133.5L404.3,132.5L396.8,115L392,108.8L339,108.8L335.3,112L328.8,129.5L325.8,132.5L302.3,132.5L302.3,128L347,25.8L346.8,23L344,21.8L320.3,21.5L318,18.8ZM479.3,0L536,55.8L592.3,0L595.8,1L596,130.8L593.8,133.5L575,133.8L571,129.8L569.8,53L537,85.8L503.3,54L502,130.8L498,133.8L478.3,132.5L477,1.8ZM364,42.8L350.3,74L347.3,85.5L381.8,86.5L382,77.8L373.8,57L368.8,45ZM567.3,210L597.8,210L598,232.8L524,236.8L454,249.8L410,261.8L267,308.8L219,320.8L194,324.8L183,324.8L169.3,320.5L161.3,313.5L158,303.8L161.3,286L179.8,251.5L178,245.8L161,245.8L123,253.8L82,265.8L26,285.8L21.3,282.5L16,268.8L16.3,265L20.3,262L112,232.8L146,224.8L169.3,222L181,222.8L195.8,229L200.8,234L204,241.8L204,250.8L200.8,261.5L182,297.8L184,300.8L199,300.8L252,288.8L396,241.8L454,225.8L521,213.8ZM68.3,403L83,402.8L108.8,410L122.8,419L131.8,428L132,431.8L115,444.8L112.3,444.5L101.8,434L85,426.8L69,426.8L49.3,435L36.3,450L31,464.8L32.3,487.5L36.3,496.5L49.3,510.5L66,518.8L88,518.8L106.8,509.5L118.8,493.5L121,485.8L118,482.8L77.3,482.5L77.3,460L145,458.8L149,465.8L148,486.8L135.8,514.5L114.8,533.5L89,542.8L60,541.8L48.3,538.5L34.3,530.5L19.3,516.5L12.3,506.5L4,482.8L4,463.8L8,448.8L20.3,428L41.3,411ZM199.3,406L269,405.8L285.8,411L300.8,423L309,439.8L309,462.8L301.8,476.5L292.8,485.5L281.3,491L280,493.8L308.8,535L308.8,539.5L284.3,540.5L278.3,537.5L256.8,503L250,497.8L223.3,499L221.8,537.5L217,540.8L198.3,539.5L197,500.8L193,497.8L184.3,498.5L181.3,496.5L181,476.8L183,474.8L194,474.8L197,472.8L197,407.8ZM359.3,406L413.8,407L465.8,528L469,536.8L467.8,539.5L444.3,539.5L432,514.8L379,514.8L375.3,517L369.8,532.5L364.8,539.5L342.3,539.5L342.3,533L386,434.8L386,429.8L384,427.8L358.3,426.5ZM514.3,406L613,405.8L616,409.8L616,422.8L613,429.8L540,429.8L537.3,432L537,455.8L540.3,459.5L588.8,459L592,464.8L592,478.8L589,482.8L538.3,484L537,536.8L534,539.8L515,539.8L512.3,537.5L512,485.8L509,482.8L499,482.8L496,480.8L496.3,462L502,458.8L508.8,459.5L512,455.8L512,407.8ZM225,429.8L222,431.8L223.3,473.5L269,473.8L275.8,470.5L283.8,460.5L284.8,445L280.8,438L271.8,431ZM404,447.8L387.3,487L387.3,492.5L420,492.8L422.8,490.5L409.8,455Z";
 
 // Exact palm tree silhouette traced from the uploaded Mühle Hunziken emblem (bounds: 159 x 245)
 const MUEHLE_HUNZIKEN_PALM_PATH =
@@ -376,6 +391,30 @@ const DRAW_LOGOS: Record<ClientLogoShape, (ctx: CanvasRenderingContext2D, w: num
     ctx.translate(ox, oy);
     ctx.scale(scale, scale);
     ctx.fill(new Path2D(SPITAL_THUN_LOGO_PATH), "evenodd");
+    ctx.restore();
+  },
+
+  hovelit: (ctx, w, h) => {
+    const scale = Math.min((w * 0.92) / HOVELIT_WIDTH, (h * 0.84) / HOVELIT_HEIGHT);
+    const ox = (w - HOVELIT_WIDTH * scale) / 2;
+    const oy = (h - HOVELIT_HEIGHT * scale) / 2;
+
+    ctx.save();
+    ctx.translate(ox, oy);
+    ctx.scale(scale, scale);
+    ctx.fill(new Path2D(HOVELIT_LOGO_PATH), "evenodd");
+    ctx.restore();
+  },
+
+  teamgraf: (ctx, w, h) => {
+    const scale = Math.min((w * 0.88) / TEAMGRAF_WIDTH, (h * 0.88) / TEAMGRAF_HEIGHT);
+    const ox = (w - TEAMGRAF_WIDTH * scale) / 2;
+    const oy = (h - TEAMGRAF_HEIGHT * scale) / 2;
+
+    ctx.save();
+    ctx.translate(ox, oy);
+    ctx.scale(scale, scale);
+    ctx.fill(new Path2D(TEAMGRAF_LOGO_PATH), "evenodd");
     ctx.restore();
   },
 };
@@ -914,6 +953,24 @@ const ParticleBento = ({
                               fill="currentColor"
                             >
                               <path d={SPITAL_THUN_LOGO_PATH} fillRule="evenodd" clipRule="evenodd" />
+                            </svg>
+                          ) : item.shape === "hovelit" ? (
+                            <svg
+                              viewBox={`0 0 ${HOVELIT_WIDTH} ${HOVELIT_HEIGHT}`}
+                              aria-label={item.title}
+                              className="h-auto w-full max-w-[15rem] text-foreground transition-colors duration-300 group-hover:text-accent"
+                              fill="currentColor"
+                            >
+                              <path d={HOVELIT_LOGO_PATH} fillRule="evenodd" clipRule="evenodd" />
+                            </svg>
+                          ) : item.shape === "teamgraf" ? (
+                            <svg
+                              viewBox={`0 0 ${TEAMGRAF_WIDTH} ${TEAMGRAF_HEIGHT}`}
+                              aria-label={item.title}
+                              className="h-28 w-auto text-foreground transition-colors duration-300 group-hover:text-accent"
+                              fill="currentColor"
+                            >
+                              <path d={TEAMGRAF_LOGO_PATH} fillRule="evenodd" clipRule="evenodd" />
                             </svg>
                           ) : item.shape === "fc-huenibach" ? (
                             <svg
