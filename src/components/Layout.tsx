@@ -40,7 +40,7 @@ export default function Layout() {
                   {
                     label: "YouTube",
                     sublabel: "@filmeundso-ch",
-                    href: "https://www.youtube.com/channel/UCl44acoNxvw0TsI-ZQKlZGg",
+                    href: "https://www.youtube.com/@filmeundso-ch",
                   },
                 ]}
                 copyright="© 2026 FILMEUNDSO. All rights reserved."
