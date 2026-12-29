@@ -252,7 +252,7 @@ const SpatialCardSlider = ({
           hoveredRef.current = false;
         }}
         className={cls(
-          "flex w-full flex-col items-center gap-4 md:gap-6 overflow-x-clip outline-none focus-visible:ring-2 focus-visible:ring-primary-cta/40",
+          "flex w-full flex-col items-center gap-4 md:gap-6 overflow-x-clip outline-none focus-visible:ring-2 focus-visible:ring-background-accent/40",
           className
         )}
       >
@@ -336,7 +336,7 @@ const SpatialCardSlider = ({
                 className={cls(
                   "h-2 cursor-pointer rounded-full transition-all duration-300",
                   i === active
-                    ? "w-6 bg-primary-cta"
+                    ? "w-6 bg-background-accent"
                     : "w-2 bg-foreground/25 hover:bg-foreground/45"
                 )}
               />
