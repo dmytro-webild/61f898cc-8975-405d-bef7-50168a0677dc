@@ -158,8 +158,8 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
                   <motion.span
                     key="rec-shutter-burst"
                     aria-hidden="true"
-                    initial={{ scale: 0.95, opacity: 0.85 }}
-                    animate={{ scale: 1.5, opacity: 0 }}
+                    initial={{ scale: 0.75, opacity: 0.85 }}
+                    animate={{ scale: 1.45, opacity: 0 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                     className="pointer-events-none absolute inset-0 rounded-full border-2 border-[#E80415]"
@@ -169,9 +169,9 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
                   <motion.span
                     key="rec-live-pulse"
                     aria-hidden="true"
-                    initial={{ scale: 1, opacity: 0 }}
-                    animate={{ scale: [1, 1.38, 1.38], opacity: [0.55, 0, 0] }}
-                    exit={{ opacity: 0, scale: 1, transition: { duration: 0.2 } }}
+                    initial={{ scale: 0.8, opacity: 0 }}
+                    animate={{ scale: [0.8, 1.35, 1.35], opacity: [0.55, 0, 0] }}
+                    exit={{ opacity: 0, scale: 0.8, transition: { duration: 0.2 } }}
                     transition={{ duration: 1.6, repeat: Infinity, ease: "easeOut", times: [0, 0.75, 1] }}
                     className="pointer-events-none absolute inset-0 rounded-full border border-[#E80415]/80"
                   />
@@ -182,18 +182,18 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
                 type="button"
                 aria-label={menuOpen ? "Menü schließen" : "Menü öffnen"}
                 aria-expanded={menuOpen}
-                whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
+                whileTap={shouldReduceMotion ? undefined : { scale: 0.9 }}
                 transition={{ type: "spring", stiffness: 520, damping: 28 }}
-                className="relative z-10 flex items-center justify-center shrink-0 size-9 p-0 rounded-full cursor-pointer bg-[#242424] border-2 border-white ring-1 ring-foreground/15 shadow-[0_8px_24px_color-mix(in_srgb,var(--color-foreground)_18%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="relative z-10 flex items-center justify-center shrink-0 size-10 p-0 rounded-full cursor-pointer bg-transparent border-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 onClick={handleToggleMenu}
               >
                 <motion.span
                   aria-hidden="true"
                   initial={false}
                   animate={{
-                    width: menuOpen ? 14 : 26,
-                    height: menuOpen ? 14 : 26,
-                    borderRadius: menuOpen ? 4 : 13,
+                    width: menuOpen ? 16 : 28,
+                    height: menuOpen ? 16 : 28,
+                    borderRadius: menuOpen ? 4 : 14,
                   }}
                   transition={
                     shouldReduceMotion
@@ -205,7 +205,7 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
                           mass: 0.7,
                         }
                   }
-                  className="block shrink-0 bg-[#E80415] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                  className="block shrink-0 bg-[#E80415] shadow-[0_4px_16px_rgba(0,0,0,0.32)]"
                 />
               </motion.button>
             </div>
