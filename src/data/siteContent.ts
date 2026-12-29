@@ -145,8 +145,8 @@ export const TEAM_MEMBERS: TeamFlipMember[] = [
     id: "noah",
     name: "Noah ",
     role: "Kamera, schnitt, design",
-    frontImageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798553478396-a7np0o1d.jpg",
-    frontImageAlt: "Noah in schwarzer Daunenjacke mit weißem Umhängegurt auf einer Dachterrasse vor Altstadtdächern unter hellem Himmel mit zwei Vögeln",
+    frontImageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798558618721-db692lg0.jpg",
+    frontImageAlt: "Noah in schwarzer Lederjacke mit kleinem Mikrofon vor dem Spielfeld und den blau-weiss-roten Tribünen eines Fussballstadions",
     backImageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798552891414-4349z6uh.jpg",
     backImageAlt: "Noah in blauer Trainingsjacke umarmt und küsst nachts seine Filmkamera mit 25mm-Objektiv",
     bio: [
