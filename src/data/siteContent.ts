@@ -121,6 +121,26 @@ export const PHOTO_CHAPTERS: PhotoChapter[] = [
         imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798554908464-rrz7ouag.jpg",
         imageAlt: "Drei Fussballspieler beim Vorbereiten vor dem Gebäude des C.F. L'Alfàs del Pi, einer bindet orangefarbene Fussballschuhe",
       },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798581017460-5dl7f3e1.jpg",
+        imageAlt: "Fussballspieler in orangefarbenem Trikot und schwarzer Hose im Training mit Bällen auf einem sonnigen Kunstrasenplatz vor Tor, Palmen und Bergen",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798581017463-ozetjd8y.jpg",
+        imageAlt: "Tätowierter Mann mit Cap und blauem T-Shirt hockt konzentriert auf der weissen Seitenlinie eines Fussballplatzes unter bewölktem Himmel",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798581017463-q858x51j.jpg",
+        imageAlt: "Fussballspieler in schwarzen und weissen Trikots während eines Spiels auf einem Kunstrasenplatz vor Gebäuden und Palmen",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798581017464-cyydmoht.jpg",
+        imageAlt: "Volleyballspieler in roten Trikots beim Spiel in einer Sporthalle mit Holzdecke, ein Spieler springt im Angriff am Netz hoch",
+      },
+      {
+        imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798581017466-sujswu0z.jpg",
+        imageAlt: "Sportfotografie aus dem Portfolio von FILMEUNDSO MULTIMEDIA",
+      },
     ],
   },
   {
