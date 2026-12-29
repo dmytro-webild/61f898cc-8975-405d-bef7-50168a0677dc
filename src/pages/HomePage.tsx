@@ -8,7 +8,7 @@ import ParticleBento, { type ParticleBentoItem } from "@/components/showcase/Par
 const TEAM_MEMBERS: TeamFlipMember[] = [
   {
     id: "blerton",
-    name: "Blerton Tafili",
+    name: "Blerton ",
     role: "Kamera, schnitt, Admin",
     frontImageSrc: "https://img.b2bpic.net/free-photo/young-man-working-his-photography-studio_23-2149033322.jpg",
     frontImageAlt: "young male filmmaker portrait studio warm natural light",
