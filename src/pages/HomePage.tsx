@@ -42,10 +42,14 @@ export default function HomePage() {
                 externalUrl: "https://www.instagram.com/reel/DhK_mFpR7-9/?knvt=MXVtenNsYmw2cWNjZg==",
               },
               {
-                title: "Real-Time Insights",
-                description: "Track every biomarker that matters from your phone. Watch your vitals trend upward in real time.",
-                imageSrc: "https://storage.googleapis.com/webild/default/templates/health-optimization/features/feature-2.webp?_wi=1",
-                imageAlt: "Real-time biomarker and vitals tracking insights on a phone",
+                title: "Marte - Lanzarote",
+                description: "",
+                imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798539175547-ogl0t92g.png",
+                imageAlt: "Marte lehnt sich aus dem Autofenster auf einer Straße durch die Vulkanlandschaft von Lanzarote im warmen Gegenlicht",
+                embedUrl: "https://www.youtube.com/embed/KEIm31OUY5w?autoplay=1&rel=0",
+                externalUrl: "https://youtu.be/KEIm31OUY5w",
+                externalLabel: "YouTube",
+                embedAspect: "video",
               },
               {
                 title: "Personalized Protocols",
