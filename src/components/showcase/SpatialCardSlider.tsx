@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import gsap from "gsap";
 import { CustomEase } from "gsap/CustomEase";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink, Play, X } from "lucide-react";
 import { cls } from "@/lib/utils";
 import { useFullBleed } from "@/components/kit/useFullBleed";
 
@@ -14,6 +15,8 @@ export type SpatialCardItem = {
   description?: string;
   imageSrc: string;
   imageAlt?: string;
+  embedUrl?: string;
+  externalUrl?: string;
 };
 
 export type SpatialCardSliderProps = {
@@ -47,10 +50,30 @@ const SpatialCardSlider = ({
   const goRef = useRef<(delta: number) => void>(() => {});
   const goToRef = useRef<(index: number) => void>(() => {});
   const hoveredRef = useRef(false);
+  const itemsRef = useRef(items);
   const [active, setActive] = useState(0);
+  const [activeEmbed, setActiveEmbed] = useState<SpatialCardItem | null>(null);
   const total = items.length;
   const count = total ? total * Math.ceil(MIN_CARDS / total) : 0;
   const cards = Array.from({ length: count }, (_, i) => items[i % total]);
+
+  useEffect(() => {
+    itemsRef.current = items;
+  }, [items]);
+
+  useEffect(() => {
+    if (!activeEmbed) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setActiveEmbed(null);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [activeEmbed]);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -145,6 +168,12 @@ const SpatialCardSlider = ({
             if (offset > count / 2) offset -= count;
             if (Math.abs(Math.round(offset)) >= 1) {
               tweenTo(Math.round(state.pos) + Math.round(offset), 0.9);
+              return;
+            }
+            const trigger = hit?.closest("[data-embed-trigger]");
+            const item = itemsRef.current[clickedIdx % total];
+            if (trigger && item?.embedUrl) {
+              setActiveEmbed(item);
               return;
             }
           }
@@ -248,8 +277,25 @@ const SpatialCardSlider = ({
                   draggable={false}
                   loading={i < total ? "eager" : "lazy"}
                   decoding="async"
+                  referrerPolicy={item.imageSrc.includes("cdninstagram.com") ? "no-referrer" : undefined}
                   className="pointer-events-none absolute inset-0 h-full w-full object-cover"
                 />
+                {item.embedUrl && (
+                  <button
+                    type="button"
+                    data-embed-trigger
+                    aria-label={`${item.title} abspielen`}
+                    tabIndex={i % total === active && i < total ? 0 : -1}
+                    onClick={(event) => {
+                      if (event.detail === 0) setActiveEmbed(item);
+                    }}
+                    className="group absolute inset-0 flex cursor-pointer items-center justify-center bg-foreground/15 transition-colors duration-300 hover:bg-foreground/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-cta-text"
+                  >
+                    <span className="flex size-14 items-center justify-center rounded-full bg-background/85 text-foreground shadow-lg backdrop-blur-md transition-transform duration-300 group-hover:scale-105">
+                      <Play className="ml-0.5 size-6 fill-current" strokeWidth={1.75} />
+                    </span>
+                  </button>
+                )}
               </div>
               <div className="flex flex-1 flex-col gap-1.5 p-2 xl:p-2.5 text-left">
                 <h3 className="text-xl md:text-2xl font-semibold leading-tight text-foreground">
@@ -306,6 +352,61 @@ const SpatialCardSlider = ({
           </button>
         </div>
       </div>
+
+      {activeEmbed?.embedUrl &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeEmbed.title}
+            data-lenis-prevent
+            onClick={() => setActiveEmbed(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/75 p-4 backdrop-blur-sm"
+          >
+            <div
+              onClick={(event) => event.stopPropagation()}
+              className="flex w-full max-w-[420px] flex-col overflow-hidden rounded-[var(--radius)] border border-foreground/10 bg-background shadow-2xl"
+            >
+              <div className="flex items-center justify-between gap-3 border-b border-foreground/10 px-4 py-3">
+                <h3 className="truncate text-base font-semibold text-foreground">
+                  {activeEmbed.title}
+                </h3>
+                <div className="flex shrink-0 items-center gap-2">
+                  {activeEmbed.externalUrl && (
+                    <a
+                      href={activeEmbed.externalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-medium text-foreground/70 transition-colors hover:bg-secondary-cta/60 hover:text-foreground"
+                    >
+                      <span>Instagram</span>
+                      <ExternalLink className="size-3.5" strokeWidth={2} />
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setActiveEmbed(null)}
+                    aria-label="Schließen"
+                    className="flex size-8 cursor-pointer items-center justify-center rounded-full text-foreground/70 transition-colors hover:bg-secondary-cta/60 hover:text-foreground"
+                  >
+                    <X className="size-4" strokeWidth={2} />
+                  </button>
+                </div>
+              </div>
+              <div className="max-h-[78vh] w-full overflow-y-auto bg-background">
+                <iframe
+                  src={activeEmbed.embedUrl}
+                  title={activeEmbed.title}
+                  allow="autoplay; encrypted-media; picture-in-picture"
+                  allowFullScreen
+                  loading="lazy"
+                  className="block h-[680px] w-full border-0"
+                />
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   );
 };
