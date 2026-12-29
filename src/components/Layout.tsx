@@ -32,6 +32,16 @@ export default function Layout() {
                     sublabel: "filmeundso@gmx.ch",
                     href: "mailto:filmeundso@gmx.ch",
                   },
+                  {
+                    label: "Instagram",
+                    sublabel: "@filmeundso.ch",
+                    href: "https://www.instagram.com/filmeundso.ch?fqnt=dWIzYTdjNmZiMGVv&utm_source=qr",
+                  },
+                  {
+                    label: "YouTube",
+                    sublabel: "@filmeundso-ch",
+                    href: "https://www.youtube.com/@filmeundso-ch",
+                  },
                 ]}
                 copyright="© 2026 FILMEUNDSO. All rights reserved."
                 links={[
