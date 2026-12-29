@@ -6,7 +6,7 @@ import * as THREE from "three";
 import { ArrowUpRight } from "lucide-react";
 import { createRenderer, releaseRenderer } from "@/components/kit/webgl";
 import { frameBudget } from "@/components/kit/frameBudget";
-import { BEAD_VERTEX, BeadCloud, StirField } from "@/components/kit/beadCloud";
+import { BeadCloud, StirField } from "@/components/kit/beadCloud";
 import TextAnimation from "@/components/ui/TextAnimation";
 import { cls } from "@/lib/utils";
 
@@ -48,6 +48,32 @@ const SPANS_7 = [
   "md:col-span-3",
 ];
 
+// Exact palm tree silhouette traced from the uploaded Mühle Hunziken emblem (bounds: 159 x 245)
+const MUEHLE_HUNZIKEN_PALM_PATH =
+  "M87,0.4L95.9,9L96.4,21L92.1,42.9L116,35.1L136,36.4L148,40.4L158.6,49L116.4,64L130.9,75L142.9,100.6L134,97.6L115,84.3L94,79.1L90.4,81L88.1,92L103.7,125L104.9,144L89.1,199L97.1,213L116.9,234L117.9,239.9L111,242.9L78,245L63,243.6L50,238.6L42.1,232.1L57,222.9L61.7,217L66.3,185L75.6,163L83.9,134L84.9,127L81.9,120L73.9,108.1L62,100.1L41,109.3L12.1,135.6L11.4,130L37.6,89L34,87.1L25.1,90.6L27.6,84L26,81.7L14,84.4L3.9,93.6L0.4,91L9.8,63L19,50.3L37,44L62.9,48.9L64.1,31L69.8,13L76,6.1Z";
+
+const CRISP_BEAD_VERTEX = `
+  uniform float uSize;
+  uniform float uScale;
+  uniform float uForm;
+  uniform float uTime;
+  uniform float uDrift;
+  attribute float aRandom;
+  attribute float aDepth;
+  varying float vDepth;
+  void main() {
+    vec3 p = position + uDrift * vec3(
+      sin(uTime * (1.0 + aRandom * 0.7) + aRandom * 40.0),
+      cos(uTime * (0.85 + aRandom * 0.6) + aRandom * 30.0),
+      sin(uTime * (0.7 + aRandom * 0.5) + aRandom * 20.0)
+    );
+    vec4 mv = modelViewMatrix * vec4(p, 1.0);
+    vDepth = aDepth;
+    gl_PointSize = uSize * (0.88 + aRandom * 0.24) * mix(0.62, 1.0, uForm) * uScale / -mv.z;
+    gl_Position = projectionMatrix * mv;
+  }
+`;
+
 const LIGHT_BEAD_FRAGMENT = `
   uniform vec3 uTint;
   uniform float uForm;
@@ -59,15 +85,15 @@ const LIGHT_BEAD_FRAGMENT = `
     float r2 = dot(c, c);
     if (r2 > 1.0) discard;
     vec3 n = vec3(c.x, -c.y, sqrt(1.0 - r2));
-    vec3 L = normalize(vec3(-0.35, 0.55, 0.78));
+    vec3 L = normalize(vec3(-0.35, 0.55, 0.8));
     float diffuse = max(dot(n, L), 0.0);
     vec3 H = normalize(L + vec3(0.0, 0.0, 1.0));
-    float spec = pow(max(dot(n, H), 0.0), 42.0) * 0.42;
-    float shade = 0.62 + diffuse * 0.48;
+    float spec = pow(max(dot(n, H), 0.0), 48.0) * 0.14;
+    float shade = 0.82 + diffuse * 0.24;
     vec3 col = uTint * shade + vec3(1.0) * spec;
-    col *= 0.88 + vDepth * uDepthTone * 0.45;
-    float edge = smoothstep(1.0, 0.7, r2);
-    gl_FragColor = vec4(col, mix(0.45, 0.96, uForm) * edge * uAlpha);
+    col *= 0.96 + vDepth * uDepthTone * 0.14;
+    float edge = smoothstep(1.0, 0.6, r2);
+    gl_FragColor = vec4(col, mix(0.5, 1.0, uForm) * edge * uAlpha);
   }
 `;
 
@@ -102,78 +128,77 @@ function drawArcText(
 
 const DRAW_LOGOS: Record<ClientLogoShape, (ctx: CanvasRenderingContext2D, w: number, h: number) => void> = {
   "muehle-hunziken": (ctx, w, h) => {
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.font = '900 132px "DM Sans", "Arial Black", sans-serif';
-    ctx.lineWidth = 10;
-    ctx.lineJoin = "round";
-    ctx.strokeText("MÜHLE", w / 2, h * 0.34);
-    ctx.fillText("MÜHLE", w / 2, h * 0.34);
+    const palmW = 159;
+    const palmH = 245;
+    const scale = (h * 0.88) / palmH;
+    const ox = (w - palmW * scale) / 2;
+    const oy = (h - palmH * scale) / 2;
 
-    ctx.font = '900 120px "DM Sans", "Arial Black", sans-serif';
-    ctx.lineWidth = 9;
-    ctx.strokeText("HUNZIKEN", w / 2, h * 0.69);
-    ctx.fillText("HUNZIKEN", w / 2, h * 0.69);
+    ctx.save();
+    ctx.translate(ox, oy);
+    ctx.scale(scale, scale);
+    ctx.fill(new Path2D(MUEHLE_HUNZIKEN_PALM_PATH));
+    ctx.restore();
   },
 
   "garage-burri": (ctx, w, h) => {
-    const boxW = w * 0.84;
-    const boxH = h * 0.56;
+    const boxW = w * 0.9;
+    const boxH = h * 0.62;
     const bx = (w - boxW) / 2;
     const by = (h - boxH) / 2;
 
-    ctx.lineWidth = 13;
+    ctx.lineWidth = 17;
     ctx.strokeRect(bx, by, boxW, boxH);
 
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.font = '700 62px "Manrope", "DM Sans", sans-serif';
-    ctx.fillText("garage burri ag", w / 2, by + boxH * 0.44);
+    ctx.font = '800 84px "Manrope", "DM Sans", sans-serif';
+    ctx.fillText("garage burri ag", w / 2, by + boxH * 0.42);
 
     const lineY = by + boxH * 0.78;
-    const gap = 86;
-    ctx.lineWidth = 9;
+    const gap = 112;
+    ctx.lineWidth = 12;
     ctx.beginPath();
-    ctx.moveTo(bx + 36, lineY);
+    ctx.moveTo(bx + 42, lineY);
     ctx.lineTo(w / 2 - gap, lineY);
     ctx.moveTo(w / 2 + gap, lineY);
-    ctx.lineTo(bx + boxW - 36, lineY);
+    ctx.lineTo(bx + boxW - 42, lineY);
     ctx.stroke();
 
-    ctx.font = '700 44px "DM Sans", sans-serif';
-    ctx.fillText("1927", w / 2, lineY + 1);
+    ctx.font = '800 58px "DM Sans", sans-serif';
+    ctx.fillText("1927", w / 2, lineY + 2);
   },
 
   "tz-architekten": (ctx, w, h) => {
-    const ox = w * 0.52;
-    const oy = h * 0.32;
-    // Iconic ascending square-dot motif from trachsel.zeltner.architekten
-    ctx.fillRect(ox - 54, oy + 12, 22, 22);
-    ctx.fillRect(ox + 26, oy + 16, 42, 42);
-    ctx.fillRect(ox + 102, oy - 8, 22, 22);
-    ctx.fillRect(ox + 150, oy - 62, 54, 54);
+    const ox = w * 0.5;
+    const oy = h * 0.28;
+    // Signature ascending square-dot motif from trachsel.zeltner.architekten
+    ctx.fillRect(ox - 102, oy + 14, 30, 30);
+    ctx.fillRect(ox - 14, oy + 2, 52, 52);
+    ctx.fillRect(ox + 84, oy - 18, 30, 30);
+    ctx.fillRect(ox + 150, oy - 74, 68, 68);
 
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.font = '700 66px "Manrope", "DM Sans", sans-serif';
-    ctx.fillText("trachsel.zeltner", w / 2, h * 0.64);
-    ctx.font = '500 58px "DM Sans", sans-serif';
-    ctx.fillText("architekten", w / 2, h * 0.82);
+    ctx.font = '800 92px "Manrope", "DM Sans", sans-serif';
+    ctx.fillText("trachsel.zeltner", w / 2, h * 0.62);
+    ctx.font = '700 78px "DM Sans", sans-serif';
+    ctx.fillText("architekten", w / 2, h * 0.84);
   },
 
   solina: (ctx, w, h) => {
-    // Organic dot-burst emblem (Bildmarke) above SOLINA wordmark
+    // Bold organic dot-burst emblem (Bildmarke) above SOLINA wordmark
     const cx = w / 2;
-    const cy = h * 0.38;
+    const cy = h * 0.34;
     const goldenAngle = 2.399963229728653;
-    const dots = 78;
+    const dots = 42;
     for (let i = 0; i < dots; i++) {
       const t = (i + 0.5) / dots;
-      const rad = Math.sqrt(t) * 116;
+      const rad = Math.sqrt(t) * 124;
       const theta = i * goldenAngle;
       const x = cx + Math.cos(theta) * rad;
       const y = cy + Math.sin(theta) * rad;
-      const dotR = 4.5 + ((i * 19) % 10) * 0.95;
+      const dotR = 9 + ((i * 19) % 7) * 1.4;
       ctx.beginPath();
       ctx.arc(x, y, dotR, 0, Math.PI * 2);
       ctx.fill();
@@ -181,64 +206,64 @@ const DRAW_LOGOS: Record<ClientLogoShape, (ctx: CanvasRenderingContext2D, w: num
 
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.font = '700 94px "Manrope", "DM Sans", sans-serif';
-    ctx.fillText("SOLINA", w / 2, h * 0.82);
+    ctx.font = '800 138px "Manrope", "DM Sans", sans-serif';
+    ctx.fillText("SOLINA", w / 2, h * 0.83);
   },
 
   "fc-huenibach": (ctx, w, h) => {
     const cx = w / 2;
     const cy = h / 2;
-    const outerR = 178;
-    const innerR = 112;
+    const outerR = 222;
+    const innerR = 132;
 
     // Outer thick crest ring
-    ctx.lineWidth = 14;
+    ctx.lineWidth = 17;
     ctx.beginPath();
     ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
     ctx.stroke();
 
     // Inner ring separating text band from center emblem
-    ctx.lineWidth = 9;
+    ctx.lineWidth = 11;
     ctx.beginPath();
     ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
     ctx.stroke();
 
-    // Curved club name & founding year
-    ctx.font = '800 38px "DM Sans", sans-serif';
-    drawArcText(ctx, "FC HÜNIBACH", cx, cy, (outerR + innerR) / 2, -Math.PI * 0.92, -Math.PI * 0.08, false);
-    ctx.font = '800 42px "DM Sans", sans-serif';
-    drawArcText(ctx, "1974", cx, cy, (outerR + innerR) / 2, Math.PI * 0.68, Math.PI * 0.32, true);
+    // Curved club name & founding year with wide readable letter spacing
+    ctx.font = '800 50px "DM Sans", sans-serif';
+    drawArcText(ctx, "FC HÜNIBACH", cx, cy, (outerR + innerR) / 2, -Math.PI * 0.94, -Math.PI * 0.06, false);
+    ctx.font = '800 54px "DM Sans", sans-serif';
+    drawArcText(ctx, "1974", cx, cy, (outerR + innerR) / 2, Math.PI * 0.67, Math.PI * 0.33, true);
 
-    // Classic stylized football seam / FH center badge
-    ctx.lineWidth = 9;
+    // Classic stylized center badge
+    ctx.lineWidth = 12;
     ctx.beginPath();
-    ctx.arc(cx, cy, 74, 0, Math.PI * 2);
+    ctx.arc(cx, cy, 88, 0, Math.PI * 2);
     ctx.stroke();
 
-    ctx.font = '900 64px "Manrope", "DM Sans", sans-serif';
+    ctx.font = '900 84px "Manrope", "DM Sans", sans-serif';
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText("FH", cx, cy + 2);
+    ctx.fillText("FH", cx, cy + 3);
   },
 
   lab37: (ctx, w, h) => {
-    const baselineY = h * 0.44;
-    const topY = baselineY - 58;
-    const botY = baselineY + 56;
+    const baselineY = h * 0.42;
+    const topY = baselineY - 72;
+    const botY = baselineY + 70;
     const midY = (topY + botY) / 2;
-    const barH = 24;
-    const threeW = 108;
-    const sevenW = 104;
-    const gap = 24;
+    const barH = 30;
+    const threeW = 130;
+    const sevenW = 126;
+    const gap = 30;
 
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
-    ctx.font = '800 144px "Manrope", "DM Sans", sans-serif';
+    ctx.font = '900 176px "Manrope", "DM Sans", sans-serif';
     const labWidth = ctx.measureText("LAB").width;
     const totalW = labWidth + gap + threeW + gap + sevenW;
     const startX = (w - totalW) / 2;
 
-    ctx.fillText("LAB", startX, baselineY + 4);
+    ctx.fillText("LAB", startX, baselineY + 5);
 
     // Signature geometric 3 (three horizontal bars joined on the right)
     const threeX = startX + labWidth + gap;
@@ -253,16 +278,16 @@ const DRAW_LOGOS: Record<ClientLogoShape, (ctx: CanvasRenderingContext2D, w: num
     ctx.moveTo(sevenX, topY);
     ctx.lineTo(sevenX + sevenW, topY);
     ctx.lineTo(sevenX + sevenW, topY + barH);
-    ctx.lineTo(sevenX + 44, botY);
-    ctx.lineTo(sevenX + 16, botY);
-    ctx.lineTo(sevenX + sevenW - 28, topY + barH);
+    ctx.lineTo(sevenX + 52, botY);
+    ctx.lineTo(sevenX + 18, botY);
+    ctx.lineTo(sevenX + sevenW - 34, topY + barH);
     ctx.lineTo(sevenX, topY + barH);
     ctx.closePath();
     ctx.fill();
 
     ctx.textAlign = "center";
-    ctx.font = '600 44px "DM Sans", sans-serif';
-    ctx.fillText("Fussball Center Thun", w / 2, h * 0.78);
+    ctx.font = '700 60px "DM Sans", sans-serif';
+    ctx.fillText("Fussball Center Thun", w / 2, h * 0.79);
   },
 
   "spital-thun": (ctx, w, h) => {
@@ -270,42 +295,43 @@ const DRAW_LOGOS: Record<ClientLogoShape, (ctx: CanvasRenderingContext2D, w: num
     ctx.textBaseline = "middle";
     ctx.textAlign = "left";
 
-    ctx.font = '400 96px "DM Sans", sans-serif';
+    ctx.font = '600 124px "DM Sans", sans-serif';
     const spitalW = ctx.measureText("spital").width;
-    ctx.font = '800 96px "DM Sans", sans-serif';
+    ctx.font = '900 124px "DM Sans", sans-serif';
     const thunW = ctx.measureText("thun").width;
-    const gap = 8;
+    const gap = 14;
     const totalWordW = spitalW + gap + thunW;
     const wordStart = (w - totalWordW) / 2;
 
-    // Iconic twin curved framing arcs on the left of "spital thun"
+    // Cleanly framed concentric twin curved arcs outside left side of "spital"
+    const leftArcCenterX = wordStart + 50;
     ctx.lineWidth = 16;
     ctx.lineCap = "round";
     ctx.beginPath();
-    ctx.arc(wordStart + 14, cy, 94, Math.PI * 0.7, Math.PI * 1.32);
+    ctx.arc(leftArcCenterX, cy, 126, Math.PI * 0.72, Math.PI * 1.28);
     ctx.stroke();
 
-    ctx.lineWidth = 10;
+    ctx.lineWidth = 13;
     ctx.beginPath();
-    ctx.arc(wordStart + 31, cy + 2, 75, Math.PI * 0.8, Math.PI * 1.24);
+    ctx.arc(leftArcCenterX, cy, 90, Math.PI * 0.76, Math.PI * 1.24);
     ctx.stroke();
 
-    // Delicate closing arc on the right
-    ctx.lineWidth = 12;
+    // Closing arc outside right side of "thun"
+    ctx.lineWidth = 16;
     ctx.beginPath();
-    ctx.arc(wordStart + totalWordW - 32, cy, 90, -Math.PI * 0.3, Math.PI * 0.3);
+    ctx.arc(wordStart + totalWordW - 56, cy, 126, -Math.PI * 0.28, Math.PI * 0.28);
     ctx.stroke();
 
-    ctx.font = '400 96px "DM Sans", sans-serif';
+    ctx.font = '600 124px "DM Sans", sans-serif';
     ctx.fillText("spital", wordStart, cy + 4);
-    ctx.font = '800 96px "DM Sans", sans-serif';
+    ctx.font = '900 124px "DM Sans", sans-serif';
     ctx.fillText("thun", wordStart + spitalW + gap, cy + 4);
   },
 };
 
-function makeShapeGeometry(shape: ClientLogoShape, count: number, maxW: number, maxH: number) {
-  const cw = 768;
-  const ch = 420;
+function makeShapeGeometry(shape: ClientLogoShape, targetCount: number, maxW: number, maxH: number) {
+  const cw = 900;
+  const ch = 500;
   const canvas = document.createElement("canvas");
   canvas.width = cw;
   canvas.height = ch;
@@ -324,12 +350,12 @@ function makeShapeGeometry(shape: ClientLogoShape, count: number, maxW: number, 
 
   paint();
   const mask = ctx.getImageData(0, 0, cw, ch).data;
-  ctx.filter = "blur(8px)";
+  ctx.filter = "blur(6px)";
   paint();
   ctx.filter = "none";
   const heightMap = ctx.getImageData(0, 0, cw, ch).data;
 
-  const filled: number[] = [];
+  let filledCount = 0;
   let minX = cw;
   let maxX = 0;
   let minY = ch;
@@ -339,7 +365,7 @@ function makeShapeGeometry(shape: ClientLogoShape, count: number, maxW: number, 
     for (let x = 0; x < cw; x++) {
       const idx = y * cw + x;
       if (mask[idx * 4] > 110) {
-        filled.push(idx);
+        filledCount++;
         if (x < minX) minX = x;
         if (x > maxX) maxX = x;
         if (y < minY) minY = y;
@@ -348,7 +374,31 @@ function makeShapeGeometry(shape: ClientLogoShape, count: number, maxW: number, 
     }
   }
 
-  if (!filled.length) return null;
+  if (!filledCount) return null;
+
+  // Hexagonal stratified sampling distributes beads evenly across every stroke without gaps or clumps
+  const step = Math.max(1.5, Math.sqrt(filledCount / (targetCount * 0.866)));
+  const rowStep = step * 0.866;
+  const pts: Array<{ x: number; y: number; hVal: number }> = [];
+  let row = 0;
+  for (let y = minY; y <= maxY; y += rowStep) {
+    const xOff = (row % 2) * (step * 0.5);
+    for (let x = minX + xOff; x <= maxX; x += step) {
+      const jx = x + (Math.random() - 0.5) * step * 0.24;
+      const jy = y + (Math.random() - 0.5) * step * 0.24;
+      const ix = Math.round(jx);
+      const iy = Math.round(jy);
+      if (ix >= 0 && ix < cw && iy >= 0 && iy < ch) {
+        const idx = iy * cw + ix;
+        if (mask[idx * 4] > 115) {
+          pts.push({ x: jx, y: jy, hVal: heightMap[idx * 4] / 255 });
+        }
+      }
+    }
+    row++;
+  }
+
+  if (!pts.length) return null;
 
   const spanX = Math.max(1, maxX - minX);
   const spanY = Math.max(1, maxY - minY);
@@ -357,26 +407,24 @@ function makeShapeGeometry(shape: ClientLogoShape, count: number, maxW: number, 
   const scale = Math.min(maxW / spanX, maxH / spanY);
   const worldW = spanX * scale;
   const worldH = spanY * scale;
+  const spacingWorld = step * scale;
 
+  const count = pts.length;
   const positions = new Float32Array(count * 3);
   const scatter = new Float32Array(count * 3);
   const randoms = new Float32Array(count);
 
   for (let i = 0; i < count; i++) {
-    const px = filled[Math.floor(Math.random() * filled.length)];
-    const x = (px % cw) + Math.random() - 0.5;
-    const y = Math.floor(px / cw) + Math.random() - 0.5;
-    const hVal = heightMap[px * 4] / 255;
-
-    positions[i * 3] = (x - centerX) * scale;
-    positions[i * 3 + 1] = (centerY - y) * scale;
-    positions[i * 3 + 2] = (Math.random() * 2 - 1) * Math.sqrt(hVal) * worldH * 0.08;
+    const p = pts[i];
+    positions[i * 3] = (p.x - centerX) * scale;
+    positions[i * 3 + 1] = (centerY - p.y) * scale;
+    positions[i * 3 + 2] = (Math.random() * 2 - 1) * Math.sqrt(p.hVal) * worldH * 0.028;
 
     const a = Math.random() * Math.PI * 2;
     const r = Math.sqrt(Math.random()) * Math.max(worldW, worldH) * 0.72;
     scatter[i * 3] = Math.cos(a) * r;
     scatter[i * 3 + 1] = Math.sin(a) * r * 0.65;
-    scatter[i * 3 + 2] = (Math.random() - 0.5) * 1.6;
+    scatter[i * 3 + 2] = (Math.random() - 0.5) * 1.4;
     randoms[i] = Math.random();
   }
 
@@ -385,7 +433,7 @@ function makeShapeGeometry(shape: ClientLogoShape, count: number, maxW: number, 
   geometry.setAttribute("aScatter", new THREE.BufferAttribute(scatter, 3));
   geometry.setAttribute("aRandom", new THREE.BufferAttribute(randoms, 1));
   geometry.computeBoundingSphere();
-  return { geometry, worldW, worldH };
+  return { geometry, worldW, worldH, spacingWorld };
 }
 
 type ShapeRuntime = {
@@ -455,21 +503,21 @@ const ParticleBento = ({
     let buildTimer = 0;
 
     const makeShape = (item: ParticleBentoItem): ShapeRuntime | undefined => {
-      const particleCount = isMobile ? 3600 : 5400;
-      const result = makeShapeGeometry(item.shape, particleCount, 4.4, 2.5);
+      const targetCount = isMobile ? 2800 : 4200;
+      const result = makeShapeGeometry(item.shape, targetCount, 4.6, 2.6);
       if (!result) return undefined;
 
-      const { geometry, worldW, worldH } = result;
+      const { geometry, worldW, worldH, spacingWorld } = result;
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(35, 1.6, 0.1, 50);
-      camera.position.z = 6.5;
+      camera.position.z = 6.2;
 
       const home = (geometry.attributes.position.array as Float32Array).slice();
       const cloud = new BeadCloud(
         home,
         geometry.attributes.aScatter.array as Float32Array,
         geometry.attributes.aRandom.array as Float32Array,
-        3.2,
+        3.6,
       );
       const depth = new Float32Array(cloud.count);
       for (let k = 0; k < cloud.count; k++) depth[k] = home[k * 3 + 2];
@@ -479,17 +527,22 @@ const ParticleBento = ({
       positions.setUsage(THREE.DynamicDrawUsage);
       geometry.setAttribute("position", positions);
 
+      const beadSize = THREE.MathUtils.clamp(
+        spacingWorld * 1.14,
+        isMobile ? 0.032 : 0.026,
+        isMobile ? 0.072 : 0.062,
+      );
       const tint = restTint.clone();
       const material = new THREE.ShaderMaterial({
-        vertexShader: BEAD_VERTEX,
+        vertexShader: CRISP_BEAD_VERTEX,
         fragmentShader: LIGHT_BEAD_FRAGMENT,
         uniforms: {
-          uSize: { value: isMobile ? 0.044 : 0.036 },
+          uSize: { value: beadSize },
           uScale: { value: 1 },
           uForm: { value: 0 },
-          uDepthTone: { value: 1.1 },
+          uDepthTone: { value: 0.45 },
           uTime: { value: 0 },
-          uDrift: { value: reduce ? 0 : 0.008 },
+          uDrift: { value: reduce ? 0 : 0.0028 },
           uAlpha: { value: 1 },
           uTint: { value: tint },
         },
@@ -641,8 +694,8 @@ const ParticleBento = ({
         const aspect = r.w / r.h;
         shape.camera.aspect = aspect;
         const halfFov = THREE.MathUtils.degToRad(shape.camera.fov / 2);
-        const neededZForH = (shape.worldH * 1.48) / (2 * Math.tan(halfFov));
-        const neededZForW = (shape.worldW * 1.24) / (2 * Math.tan(halfFov) * aspect);
+        const neededZForH = (shape.worldH * 1.24) / (2 * Math.tan(halfFov));
+        const neededZForW = (shape.worldW * 1.12) / (2 * Math.tan(halfFov) * aspect);
         shape.camera.position.z = Math.max(neededZForH, neededZForW);
         shape.camera.updateProjectionMatrix();
         shape.camera.updateMatrixWorld();
@@ -651,8 +704,8 @@ const ParticleBento = ({
 
         if (!reduce && !still) {
           shape.group.rotation.set(
-            Math.sin(now / 2600 + i * 1.1) * 0.055,
-            Math.sin(now / 3100 + i * 1.7) * 0.14,
+            Math.sin(now / 2800 + i * 1.1) * 0.025,
+            Math.sin(now / 3300 + i * 1.7) * 0.06,
             0,
           );
         }
@@ -782,18 +835,29 @@ const ParticleBento = ({
                       }}
                       className={cls(
                         "relative w-full",
-                        isWide ? "aspect-[16/9] md:aspect-[16/8]" : "aspect-[16/10] md:aspect-[16/11]",
+                        isWide ? "aspect-[16/9] md:aspect-[16/8.2]" : "aspect-[16/10] md:aspect-[4/3]",
                       )}
                     >
                       <div
                         aria-hidden="true"
-                        className="absolute inset-0 bg-[radial-gradient(circle,color-mix(in_srgb,var(--foreground)_9%,transparent)_1px,transparent_1.5px)] [background-size:20px_20px] [mask-image:radial-gradient(ellipse_at_center,black_32%,transparent_78%)]"
+                        className="absolute inset-0 bg-[radial-gradient(circle,color-mix(in_srgb,var(--foreground)_5%,transparent)_1px,transparent_1.5px)] [background-size:20px_20px] [mask-image:radial-gradient(ellipse_at_center,black_28%,transparent_76%)]"
                       />
                       {!webglReady && (
                         <div className="absolute inset-0 flex items-center justify-center p-6 text-center">
-                          <span className="text-2xl font-semibold tracking-tight text-foreground">
-                            {item.title}
-                          </span>
+                          {item.shape === "muehle-hunziken" ? (
+                            <svg
+                              viewBox="0 0 159 245"
+                              aria-label={item.title}
+                              className="h-28 w-auto text-foreground transition-colors duration-300 group-hover:text-accent"
+                              fill="currentColor"
+                            >
+                              <path d={MUEHLE_HUNZIKEN_PALM_PATH} />
+                            </svg>
+                          ) : (
+                            <span className="text-2xl font-semibold tracking-tight text-foreground">
+                              {item.title}
+                            </span>
+                          )}
                         </div>
                       )}
                     </div>
