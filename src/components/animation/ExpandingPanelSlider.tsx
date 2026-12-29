@@ -50,7 +50,7 @@ const ExpandingPanelSlider = ({
   items,
   intro = true,
   shade = "gradient",
-  panelsClassName = "h-[36rem] sm:h-[40rem] md:h-[30rem] lg:h-[34rem] xl:h-[37rem]",
+  panelsClassName,
   ariaLabel = "Bildergalerie",
   prevLabel = "Zurück",
   nextLabel = "Weiter",
@@ -67,6 +67,12 @@ const ExpandingPanelSlider = ({
   const reduceMotion = useReducedMotion() || !intro;
   const isShown = isInView || !!reduceMotion;
   const count = items.length;
+  const isDense = count > 6;
+  const effectivePanelsClassName =
+    panelsClassName ??
+    (isDense
+      ? "h-[42rem] sm:h-[44rem] md:h-[30rem] lg:h-[34rem] xl:h-[37rem]"
+      : "h-[36rem] sm:h-[40rem] md:h-[30rem] lg:h-[34rem] xl:h-[37rem]");
 
   useEffect(() => onActiveChange?.(activeIndex), [activeIndex, onActiveChange]);
 
@@ -91,11 +97,19 @@ const ExpandingPanelSlider = ({
   if (count === 0) return null;
 
   const length = isVertical ? size.height : size.width;
-  const activeShare = isVertical ? ACTIVE_SIZE_MOBILE : ACTIVE_SIZE_DESKTOP;
+  const gap = isDense ? (isVertical ? 6 : 8) : GAP;
+  const activeShare = isVertical
+    ? isDense
+      ? 0.44
+      : ACTIVE_SIZE_MOBILE
+    : isDense
+      ? 0.52
+      : ACTIVE_SIZE_DESKTOP;
+  const staggerStep = isDense ? 0.05 : 0.08;
   const slideSize = length * activeShare;
   const narrowSize = Math.max(
     0,
-    (length - slideSize - (count - 1) * GAP) / Math.max(1, count - 1),
+    (length - slideSize - (count - 1) * gap) / Math.max(1, count - 1),
   );
 
   let start = 0;
@@ -105,7 +119,7 @@ const ExpandingPanelSlider = ({
       offset: start + slotSize / 2 - slideSize / 2,
       clip: Math.max(0, (slideSize - slotSize) / 2),
     };
-    start += slotSize + GAP;
+    start += slotSize + gap;
     return slot;
   });
 
@@ -130,7 +144,7 @@ const ExpandingPanelSlider = ({
     >
       <div
         ref={viewportRef}
-        className={cls("relative w-full overflow-hidden", panelsClassName)}
+        className={cls("relative w-full overflow-hidden", effectivePanelsClassName)}
       >
         {size.width > 0 &&
           size.height > 0 &&
@@ -175,13 +189,13 @@ const ExpandingPanelSlider = ({
                 <motion.div
                   initial={reduceMotion ? false : { y: "100%" }}
                   animate={isShown ? { y: "0%" } : undefined}
-                  transition={{ duration: 1.1, ease: INTRO_EASE, delay: index * 0.08 }}
+                  transition={{ duration: 1.1, ease: INTRO_EASE, delay: index * staggerStep }}
                   className="absolute inset-0 overflow-hidden"
                 >
                   <motion.div
                     initial={reduceMotion ? false : { scale: 1.25 }}
                     animate={isShown ? { scale: 1 } : undefined}
-                    transition={{ duration: 1.4, ease: INTRO_EASE, delay: index * 0.08 }}
+                    transition={{ duration: 1.4, ease: INTRO_EASE, delay: index * staggerStep }}
                     className="absolute inset-0"
                   >
                     {item.videoSrc ? (
@@ -266,8 +280,8 @@ const ExpandingPanelSlider = ({
         aria-label={`${ariaLabel} Navigation`}
         initial={reduceMotion ? false : { opacity: 0, y: 14 }}
         animate={isShown ? { opacity: 1, y: 0 } : undefined}
-        transition={{ duration: 0.8, ease: INTRO_EASE, delay: count * 0.08 + 0.15 }}
-        className="flex items-center justify-center gap-3 sm:gap-4 md:gap-5 mt-8"
+        transition={{ duration: 0.8, ease: INTRO_EASE, delay: count * staggerStep + 0.15 }}
+        className="flex items-center justify-center gap-2 sm:gap-4 md:gap-5 mt-8"
       >
         <button
           type="button"
@@ -279,7 +293,7 @@ const ExpandingPanelSlider = ({
           <span className="hidden sm:inline">{prevLabel}</span>
         </button>
 
-        <div className="flex items-center gap-2" role="tablist" aria-label="Foto Auswahl">
+        <div className="flex items-center gap-1.5 sm:gap-2" role="tablist" aria-label="Foto Auswahl">
           {items.map((item, i) => (
             <button
               key={`dot-${item.imageSrc ?? item.videoSrc ?? i}`}
