@@ -26,11 +26,11 @@ export default function Layout() {
                 brand="FILMEUNDSO MULTIMEDIA"
                 brandLogoSrc="https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798553857571-bbb8l077.png"
                 menuItems={[
-                  { label: "Film", href: "#services" },
-                  { label: "Foto", href: "#foto" },
-                  { label: "Das sind wir", href: "#das-sind-wir" },
-                  { label: "Referenzen", href: "#referenzen" },
-                  { label: "Kontakt", href: "#contact" },
+                  {
+                    label: "Kontaktiere uns",
+                    sublabel: "filmeundso@gmx.ch",
+                    href: "mailto:filmeundso@gmx.ch",
+                  },
                 ]}
                 copyright="© 2026 FILMEUNDSO. All rights reserved."
                 links={[

@@ -4,6 +4,7 @@ import ImageOrVideo from "@/components/ui/ImageOrVideo";
 
 type FooterLink = {
   label: string;
+  sublabel?: string;
   href?: string;
   onClick?: () => void;
 };
@@ -26,22 +27,43 @@ const FooterLinkItem = ({ label, href, onClick }: FooterLink) => {
   );
 };
 
-const FooterMenuLinkItem = ({ label, href, onClick }: FooterLink) => {
+const FooterMenuLinkItem = ({ label, sublabel, href, onClick }: FooterLink) => {
   const handleClick = useButtonClick(href, onClick);
-
-  return (
-    <button
-      type="button"
-      onClick={handleClick}
-      className="group flex items-center justify-between py-2.5 w-full text-left text-primary-cta-text cursor-pointer"
-    >
-      <span className="text-lg md:text-xl font-medium group-hover:ml-2 transition-[margin] duration-300">
-        {label}
+  const className =
+    "group flex items-center justify-between py-2.5 w-full text-left text-primary-cta-text cursor-pointer";
+  const content = (
+    <>
+      <span className="flex flex-col gap-0.5 group-hover:ml-2 transition-[margin] duration-300">
+        <span className="text-lg md:text-xl font-medium">{label}</span>
+        {sublabel && (
+          <span className="text-sm md:text-base opacity-80 group-hover:opacity-100 transition-opacity duration-300">
+            {sublabel}
+          </span>
+        )}
       </span>
       <ArrowUpRight
         className="h-(--text-lg) md:h-(--text-xl) w-auto text-primary-cta-text opacity-80 group-hover:opacity-100 group-hover:rotate-45 group-hover:mr-2 transition-all duration-300 shrink-0"
         strokeWidth={2}
       />
+    </>
+  );
+
+  if (href) {
+    const isDirectProtocol = /^(mailto:|tel:)/.test(href);
+    return (
+      <a
+        href={href}
+        onClick={isDirectProtocol ? onClick : handleClick}
+        className={className}
+      >
+        {content}
+      </a>
+    );
+  }
+
+  return (
+    <button type="button" onClick={handleClick} className={className}>
+      {content}
     </button>
   );
 };
@@ -88,7 +110,7 @@ const FooterSimpleMedia = ({
 
       <div className="w-full py-15 primary-button text-primary-cta-text">
         <div className="w-content-width mx-auto">
-          <div className="flex flex-col md:flex-row gap-10 md:gap-0 justify-between items-start mb-10">
+          <div className="flex flex-col md:flex-row gap-10 md:gap-0 justify-between items-start md:items-center mb-10">
             {brandLogoSrc ? (
               <h2 aria-label={brand} className="w-48 sm:w-56 md:w-64 shrink-0 md:self-center">
                 <span className="relative block w-full overflow-hidden aspect-[814/173]">
@@ -107,7 +129,12 @@ const FooterSimpleMedia = ({
               <div className="w-full md:w-72 lg:w-80">
                 {menuItems.map((item, index) => (
                   <div key={item.label}>
-                    <FooterMenuLinkItem label={item.label} href={item.href} onClick={item.onClick} />
+                    <FooterMenuLinkItem
+                      label={item.label}
+                      sublabel={item.sublabel}
+                      href={item.href}
+                      onClick={item.onClick}
+                    />
                     {index < menuItems.length - 1 && (
                       <div className="h-px bg-primary-cta-text/25" />
                     )}
