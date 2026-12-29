@@ -82,6 +82,7 @@ const FooterBottomLink = ({ label, href, onClick }: FooterLink) => {
 };
 
 const FooterSimpleMedia = ({
+  id,
   imageSrc,
   videoSrc,
   brand,
@@ -91,6 +92,7 @@ const FooterSimpleMedia = ({
   copyright,
   links,
 }: ({ imageSrc: string; videoSrc?: never } | { videoSrc: string; imageSrc?: never }) & {
+  id?: string;
   brand: string;
   brandLogoSrc?: string;
   columns?: FooterColumn[];
@@ -108,7 +110,7 @@ const FooterSimpleMedia = ({
         />
       </div>
 
-      <div className="w-full py-15 primary-button text-primary-cta-text">
+      <div id={id} className="w-full py-15 primary-button text-primary-cta-text">
         <div className="w-content-width mx-auto">
           <div className="flex flex-col md:flex-row gap-10 md:gap-0 justify-between items-start md:items-center mb-10">
             {brandLogoSrc ? (

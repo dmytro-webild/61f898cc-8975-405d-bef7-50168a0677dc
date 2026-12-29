@@ -22,6 +22,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <FooterSimpleMedia
+                id="contact"
                 imageSrc="https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798553721749-hmrsr0k7.jpg"
                 brand="FILMEUNDSO MULTIMEDIA"
                 brandLogoSrc="https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798553857571-bbb8l077.png"
