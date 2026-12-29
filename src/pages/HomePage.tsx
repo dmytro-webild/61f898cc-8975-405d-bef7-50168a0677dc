@@ -71,10 +71,14 @@ export default function HomePage() {
                 embedAspect: "video",
               },
               {
-                title: "Projekt 5",
+                title: "Lena-Lisa - HORIZONT",
                 description: "",
-                imageSrc: "https://img.b2bpic.net/free-photo/musicial-music-live-band-performing-stage-with-different-lights_627829-10061.jpg",
-                imageAlt: "Musicial music live band performing on a stage with different lights",
+                imageSrc: "https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798548218156-1sh2zk5d.jpg",
+                imageAlt: "Rosa Seerosenblüten zwischen grünen Seerosenblättern auf ruhigem, dunklem Wasser",
+                embedUrl: "https://www.youtube.com/embed/YxKDQwhIZF0?autoplay=1&rel=0",
+                externalUrl: "https://youtu.be/YxKDQwhIZF0",
+                externalLabel: "YouTube",
+                embedAspect: "video",
               },
               {
                 title: "Projekt 6",
