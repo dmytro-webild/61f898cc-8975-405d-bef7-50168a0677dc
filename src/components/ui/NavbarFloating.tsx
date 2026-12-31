@@ -40,7 +40,11 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
       }
 
       const heroRect = hero.getBoundingClientRect();
-      const overHero = probeY >= heroRect.top && probeY <= heroRect.bottom;
+      const transition = document.getElementById("hero-transition");
+      const heroBottom = transition
+        ? transition.getBoundingClientRect().top + transition.getBoundingClientRect().height * 0.45
+        : heroRect.bottom;
+      const overHero = probeY >= heroRect.top && probeY <= heroBottom;
 
       const contact = document.getElementById("contact");
       const contactRect = contact?.getBoundingClientRect();
@@ -59,6 +63,22 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
       window.removeEventListener("resize", updateSurface);
     };
   }, [location.pathname]);
+
+  useEffect(() => {
+    const rootStyles = getComputedStyle(document.documentElement);
+    const accent = rootStyles.getPropertyValue("--background-accent").trim() || "#9e0001";
+    const bg = rootStyles.getPropertyValue("--background").trim() || "#fafaf9";
+    const color = onDarkSurface ? accent : bg;
+
+    let meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.setAttribute("name", "theme-color");
+      document.head.appendChild(meta);
+    }
+    meta.setAttribute("content", color);
+    document.documentElement.style.backgroundColor = color;
+  }, [onDarkSurface]);
 
   const scrollToTop = (delay = 0, immediate = Boolean(shouldReduceMotion)) => {
     const run = () => {
@@ -182,7 +202,7 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
       <nav
         ref={navRef}
         data-section="navbar"
-        className="fixed z-1000 top-5 left-1/2 -translate-x-1/2 w-content-width pointer-events-none"
+        className="fixed z-1000 top-[calc(1.25rem+env(safe-area-inset-top))] left-1/2 -translate-x-1/2 w-content-width pointer-events-none"
       >
         <div className="flex flex-col items-center">
           <div className="relative flex items-center justify-center pointer-events-auto">
