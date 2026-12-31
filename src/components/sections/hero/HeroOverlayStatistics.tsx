@@ -31,6 +31,7 @@ type HeroOverlayStatisticsProps = {
   avatarsLabel?: string;
   statistics?: { title: string; subtitle: string }[];
   textAnimation: "slide-up" | "fade-blur" | "fade";
+  bottomTransition?: boolean;
 } & (
   | { imageSrc: string; videoSrc?: never }
   | { videoSrc: string; imageSrc?: never }
@@ -47,13 +48,18 @@ const HeroOverlayStatistics = ({
   avatarsLabel,
   statistics,
   textAnimation,
+  bottomTransition = false,
 }: HeroOverlayStatisticsProps) => {
   const logoVariant = LOGO_VARIANTS[textAnimation];
 
   return (
     <section
       aria-label="Hero section"
-      className="relative isolate w-full h-svh overflow-hidden flex flex-col items-center justify-center mb-20 bg-background-accent"
+      className={`relative isolate w-full overflow-hidden flex flex-col items-center justify-center bg-background-accent ${
+        bottomTransition
+          ? "h-[88svh] min-h-[32rem] md:h-[86svh] mb-0"
+          : "h-svh mb-20"
+      }`}
     >
       <HeroBackgroundSlot />
 
@@ -64,6 +70,17 @@ const HeroOverlayStatistics = ({
         strokeWidth={1.6}
         strokeOpacity={0.28}
       />
+
+      {bottomTransition && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-28 md:h-36"
+          style={{
+            background:
+              "linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--background-accent) 45%, transparent) 45%, var(--background-accent) 100%)",
+          }}
+        />
+      )}
 
       <div className="relative z-10 w-content-width mx-auto flex justify-center pb-12 md:pb-0">
         <div className="flex flex-col items-center text-center gap-3 w-full md:w-8/10 lg:w-7/10 xl:w-6/10 2xl:w-1/2 max-w-[46rem]">

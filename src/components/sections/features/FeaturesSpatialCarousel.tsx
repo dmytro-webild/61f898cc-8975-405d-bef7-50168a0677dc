@@ -11,6 +11,7 @@ interface FeaturesSpatialCarouselProps {
   secondaryButton?: { text: string; href: string };
   items: SpatialCardItem[];
   textAnimation: "slide-up" | "fade-blur" | "fade";
+  className?: string;
 }
 
 const FeaturesSpatialCarousel = ({
@@ -21,9 +22,10 @@ const FeaturesSpatialCarousel = ({
   secondaryButton,
   items,
   textAnimation,
+  className = "py-20",
 }: FeaturesSpatialCarouselProps) => {
   return (
-    <section aria-label="Features section" className="py-20">
+    <section aria-label="Features section" className={className}>
       <div className="flex flex-col gap-8 md:gap-10">
         <div className="flex flex-col items-center w-content-width mx-auto gap-2">
           <div className="px-3 py-1 mb-1 text-sm card rounded w-fit">
