@@ -1,4 +1,4 @@
-import { useState, useEffect, useLayoutEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useLayoutEffect, useRef, useCallback, useMemo } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useLenis } from "lenis/react";
 import {
@@ -35,6 +35,14 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
   const navigate = useNavigate();
   const location = useLocation();
 
+  const allItems = useMemo(
+    () => [
+      ...navItems,
+      { name: ctaButton.text.trim(), href: ctaButton.href },
+    ],
+    [navItems, ctaButton.text, ctaButton.href],
+  );
+
   const resolveActiveHref = useCallback((): string | null => {
     if (location.pathname.startsWith("/fotos")) {
       return navItems.find((item) => item.href.includes("#foto"))?.href ?? null;
@@ -43,8 +51,18 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
       return null;
     }
 
+    const ctaHashIndex = ctaButton.href.indexOf("#");
+    const ctaId = ctaHashIndex >= 0 ? ctaButton.href.slice(ctaHashIndex + 1) : null;
+    if (ctaId && document.getElementById(ctaId)) {
+      const nearBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48;
+      if (nearBottom) {
+        return ctaButton.href;
+      }
+    }
+
     const probeY = window.innerHeight * 0.35;
-    const hashItems = navItems
+    const hashItems = allItems
       .map((item) => {
         const hashIndex = item.href.indexOf("#");
         const id = hashIndex >= 0 ? item.href.slice(hashIndex + 1) : null;
@@ -63,7 +81,7 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
       (item) => item.href === "/" || item.href === "/#hero" || item.href === "#hero",
     );
     return homeItem?.href ?? navItems[0]?.href ?? null;
-  }, [location.pathname, navItems]);
+  }, [allItems, ctaButton.href, location.pathname, navItems]);
 
   const updatePositionAndSurface = useCallback(() => {
     const nav = navRef.current;
@@ -251,7 +269,7 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
     }
 
     e.preventDefault();
-    if (navItems.some((item) => item.href === href)) {
+    if (allItems.some((item) => item.href === href)) {
       setActiveHref(href);
       isProgrammaticScrollRef.current = true;
       if (programmaticScrollTimerRef.current !== null) {
@@ -409,67 +427,50 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
                 contentClassName="w-auto max-w-full"
               >
                 <LayoutGroup id="navbar-glass-tabs">
-                  <div className="isolate flex flex-col md:flex-row items-center gap-1.5 md:gap-1 p-2 md:p-1.5 max-w-full">
-                    <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-0.5 md:gap-1">
-                      {navItems.map((item) => {
-                        const isActive = activeHref === item.href;
-                        return (
-                          <a
-                            key={item.name}
-                            href={item.href}
-                            aria-current={isActive ? "page" : undefined}
-                            onClick={(e) => handleNavClick(e, item.href)}
-                            className={`relative flex items-center justify-center px-2.5 md:px-3.5 lg:px-4 py-1.5 md:py-2 text-[13px] min-[769px]:text-base font-medium leading-none whitespace-nowrap shrink-0 rounded-full transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-[-2px] ${
-                              isActive
-                                ? "text-foreground"
-                                : onDarkSurface
-                                  ? "text-white/85 hover:text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.18)] focus-visible:outline-white"
-                                  : "text-foreground/72 hover:text-foreground focus-visible:outline-foreground"
-                            }`}
-                          >
-                            {isActive && (
-                              <motion.span
-                                layoutId="navbar-active-pill"
-                                aria-hidden="true"
-                                transition={
-                                  shouldReduceMotion
-                                    ? { duration: 0 }
-                                    : {
-                                        type: "spring",
-                                        stiffness: 420,
-                                        damping: 34,
-                                        mass: 0.85,
-                                      }
-                                }
-                                className={`absolute inset-0 z-0 rounded-full bg-white ${
-                                  onDarkSurface
-                                    ? "shadow-[0_4px_14px_rgba(0,0,0,0.18)]"
-                                    : "shadow-[0_2px_10px_rgba(12,10,9,0.14),0_0_0_1px_rgba(12,10,9,0.06)]"
-                                }`}
-                              />
-                            )}
-                            <span className="relative z-10">{item.name}</span>
-                          </a>
-                        );
-                      })}
-                    </div>
-
-                    <span
-                      aria-hidden="true"
-                      className={`h-px w-full md:w-px md:h-5 md:mx-1 shrink-0 transition-colors duration-300 ${
-                        onDarkSurface ? "bg-white/25" : "bg-foreground/15"
-                      }`}
-                    />
-
-                    <a
-                      href={ctaButton.href}
-                      onClick={(e) => handleNavClick(e, ctaButton.href)}
-                      className={`primary-button flex items-center justify-center w-full md:w-auto px-4 py-2 text-[13px] min-[769px]:text-base font-medium leading-none whitespace-nowrap shrink-0 rounded-full text-primary-cta-text transition-opacity duration-300 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-[-2px] ${
-                        onDarkSurface ? "focus-visible:outline-white" : "focus-visible:outline-foreground"
-                      }`}
-                    >
-                      {ctaButton.text.trim()}
-                    </a>
+                  <div className="isolate flex flex-wrap md:flex-nowrap items-center justify-center gap-0.5 md:gap-1 p-2 md:p-1.5 max-w-full">
+                    {allItems.map((item) => {
+                      const isActive = activeHref === item.href;
+                      return (
+                        <a
+                          key={`${item.name}-${item.href}`}
+                          href={item.href}
+                          aria-current={isActive ? "page" : undefined}
+                          onClick={(e) => handleNavClick(e, item.href)}
+                          className={`relative flex items-center justify-center px-2.5 md:px-3.5 lg:px-4 py-1.5 md:py-2 text-[13px] min-[769px]:text-base font-medium leading-none whitespace-nowrap shrink-0 rounded-full transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-[-2px] ${
+                            isActive
+                              ? onDarkSurface
+                                ? "text-foreground focus-visible:outline-foreground"
+                                : "text-primary-cta-text focus-visible:outline-primary-cta-text"
+                              : onDarkSurface
+                                ? "text-white/85 hover:text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.18)] focus-visible:outline-white"
+                                : "text-foreground/72 hover:text-foreground focus-visible:outline-foreground"
+                          }`}
+                        >
+                          {isActive && (
+                            <motion.span
+                              layoutId="navbar-active-pill"
+                              aria-hidden="true"
+                              transition={
+                                shouldReduceMotion
+                                  ? { duration: 0 }
+                                  : {
+                                      type: "spring",
+                                      stiffness: 420,
+                                      damping: 34,
+                                      mass: 0.85,
+                                    }
+                              }
+                              className={`absolute inset-0 z-0 rounded-full transition-colors duration-300 ${
+                                onDarkSurface
+                                  ? "bg-white shadow-[0_4px_14px_rgba(0,0,0,0.18)]"
+                                  : "bg-primary-cta shadow-[0_4px_14px_color-mix(in_srgb,var(--color-primary-cta)_32%,transparent)]"
+                              }`}
+                            />
+                          )}
+                          <span className="relative z-10">{item.name}</span>
+                        </a>
+                      );
+                    })}
                   </div>
                 </LayoutGroup>
               </GlassSurface>
