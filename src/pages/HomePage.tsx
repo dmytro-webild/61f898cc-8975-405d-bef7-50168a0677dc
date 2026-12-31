@@ -1,6 +1,7 @@
 import { StyleProvider } from "@/components/ui/StyleProvider";
 import SiteBackgroundSlot from "@/components/ui/SiteBackgroundSlot";
 import HeroOverlayStatistics from "@/components/sections/hero/HeroOverlayStatistics";
+import HeroWaveTransition from "@/components/ui/HeroWaveTransition";
 import FeaturesSpatialCarousel from "@/components/sections/features/FeaturesSpatialCarousel";
 import FeaturesExpandingPanels from "@/components/sections/features/FeaturesExpandingPanels";
 import TeamFlipSection from "@/components/sections/about/TeamFlipSection";
@@ -34,17 +35,9 @@ export default function HomePage() {
           />
         </div>
 
-        <div
-          id="hero-transition"
-          aria-hidden="true"
-          className="pointer-events-none w-full h-36 md:h-48"
-          style={{
-            background:
-              "linear-gradient(to bottom, var(--background-accent) 0%, color-mix(in srgb, var(--background-accent) 88%, var(--background)) 16%, color-mix(in srgb, var(--background-accent) 68%, var(--background)) 34%, color-mix(in srgb, var(--background-accent) 44%, var(--background)) 54%, color-mix(in srgb, var(--background-accent) 22%, var(--background)) 72%, color-mix(in srgb, var(--background-accent) 8%, var(--background)) 88%, var(--background) 100%)",
-          }}
-        />
+        <HeroWaveTransition id="hero-transition" />
 
-        <div id="services" data-section="services">
+        <div id="services" data-section="services" className="relative z-10 bg-background -mt-px">
           <FeaturesSpatialCarousel
             textAnimation="slide-up"
             tag="Projekte"
