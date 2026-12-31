@@ -17,7 +17,7 @@ export default function Layout() {
                   { name: "Das sind wir", href: "/#das-sind-wir" },
                   { name: "Referenzen", href: "/#referenzen" },
                 ]}
-                ctaButton={{ text: "Kontaktiere uns ", href: "/#contact" }}
+                ctaButton={{ text: "Kontaktiere uns", href: "/#contact" }}
               />
       <main className="flex-grow">
         <Outlet />
