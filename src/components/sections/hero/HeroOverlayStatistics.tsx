@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import Button from "@/components/ui/Button";
 import LiquidGlassButton from "@/components/buttons/LiquidGlassButton";
@@ -26,8 +26,9 @@ type HeroOverlayStatisticsProps = {
   title: string;
   titleLogoSrc?: string;
   description: string;
-  primaryButton: { text: string; href: string; variant?: "default" | "liquid" };
+  primaryButton?: { text: string; href: string; variant?: "default" | "liquid" };
   secondaryButton?: { text: string; href: string; variant?: "default" | "liquid" };
+  showMenuSlot?: boolean;
   avatarsSrc?: string[];
   avatarsLabel?: string;
   statistics?: { title: string; subtitle: string }[];
@@ -45,6 +46,7 @@ const HeroOverlayStatistics = ({
   description,
   primaryButton,
   secondaryButton,
+  showMenuSlot = false,
   avatarsSrc,
   avatarsLabel,
   statistics,
@@ -54,6 +56,14 @@ const HeroOverlayStatistics = ({
   const logoVariant = LOGO_VARIANTS[textAnimation];
   const sectionRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
+
+  useLayoutEffect(() => {
+    if (!showMenuSlot) return;
+    window.dispatchEvent(new Event("webild:hero-rec-slot"));
+    return () => {
+      window.dispatchEvent(new Event("webild:hero-rec-slot"));
+    };
+  }, [showMenuSlot]);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -139,20 +149,30 @@ const HeroOverlayStatistics = ({
           />
 
           <div className="flex flex-wrap justify-center gap-3 mt-2 md:mt-3">
-            {primaryButton.variant === "liquid" ? (
-              <LiquidGlassButton text={primaryButton.text} href={primaryButton.href} />
-            ) : (
-              <Button text={primaryButton.text} href={primaryButton.href} variant="primary"/>
-            )}
-            {secondaryButton && (secondaryButton.variant === "liquid" ? (
-              <LiquidGlassButton
-                text={secondaryButton.text}
-                href={secondaryButton.href}
-                animationDelay={0.1}
+            {showMenuSlot ? (
+              <div
+                id="hero-rec-slot"
+                aria-hidden="true"
+                className="size-10 shrink-0 pointer-events-none"
               />
             ) : (
-              <Button text={secondaryButton.text} href={secondaryButton.href} variant="secondary"animationDelay={0.1} />
-            ))}
+              <>
+                {primaryButton && (primaryButton.variant === "liquid" ? (
+                  <LiquidGlassButton text={primaryButton.text} href={primaryButton.href} />
+                ) : (
+                  <Button text={primaryButton.text} href={primaryButton.href} variant="primary"/>
+                ))}
+                {secondaryButton && (secondaryButton.variant === "liquid" ? (
+                  <LiquidGlassButton
+                    text={secondaryButton.text}
+                    href={secondaryButton.href}
+                    animationDelay={0.1}
+                  />
+                ) : (
+                  <Button text={secondaryButton.text} href={secondaryButton.href} variant="secondary"animationDelay={0.1} />
+                ))}
+              </>
+            )}
           </div>
         </div>
       </motion.div>

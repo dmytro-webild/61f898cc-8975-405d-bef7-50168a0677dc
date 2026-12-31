@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useLayoutEffect, useRef, useCallback } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useLenis } from "lenis/react";
 import {
@@ -10,6 +10,8 @@ import { ArrowUpRight } from "lucide-react";
 import Button from "@/components/ui/Button";
 
 const NAVBAR_SCROLL_OFFSET = -24;
+const HERO_REC_SLOT_ID = "hero-rec-slot";
+const HERO_REC_SLOT_EVENT = "webild:hero-rec-slot";
 
 interface NavbarFloatingProps {
   logo?: string;
@@ -21,24 +23,47 @@ interface NavbarFloatingProps {
 const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [onDarkSurface, setOnDarkSurface] = useState(true);
+  const [menuMaxHeight, setMenuMaxHeight] = useState<number | undefined>(undefined);
   const navRef = useRef<HTMLElement | null>(null);
+  const innerRef = useRef<HTMLDivElement | null>(null);
   const buttonRef = useRef<HTMLButtonElement | null>(null);
+  const menuOpenRef = useRef(menuOpen);
+  const lastOffsetRef = useRef<number | null>(null);
+  const rafIdRef = useRef<number | null>(null);
   const shouldReduceMotion = useReducedMotion();
-  const lenis = useLenis();
   const navigate = useNavigate();
   const location = useLocation();
 
   useEffect(() => {
-    const updateSurface = () => {
-      const rect = buttonRef.current?.getBoundingClientRect();
-      const probeY = rect ? rect.top + rect.height / 2 : 40;
-      const hero = document.getElementById("hero");
+    menuOpenRef.current = menuOpen;
+  }, [menuOpen]);
 
-      if (!hero) {
-        setOnDarkSurface(location.pathname === "/" && window.scrollY < 100);
-        return;
-      }
+  const updatePositionAndSurface = useCallback(() => {
+    const nav = navRef.current;
+    const inner = innerRef.current;
+    const button = buttonRef.current;
+    const baseTop = nav ? nav.getBoundingClientRect().top : 20;
+    const buttonHeight = button ? button.offsetHeight : 40;
+    const slot = document.getElementById(HERO_REC_SLOT_ID);
 
+    let offsetY = 0;
+    if (slot) {
+      const slotRect = slot.getBoundingClientRect();
+      const desiredTop = slotRect.top + (slotRect.height - buttonHeight) / 2;
+      offsetY = Math.max(0, desiredTop - baseTop);
+    }
+
+    if (inner && lastOffsetRef.current !== offsetY) {
+      inner.style.transform = `translate3d(0, ${offsetY}px, 0)`;
+      lastOffsetRef.current = offsetY;
+    }
+
+    const probeY = baseTop + offsetY + buttonHeight / 2;
+    const hero = document.getElementById("hero");
+
+    if (!hero) {
+      setOnDarkSurface(location.pathname === "/" && window.scrollY < 100);
+    } else {
       const heroRect = hero.getBoundingClientRect();
       const transition = document.getElementById("hero-transition");
       const heroBottom = transition
@@ -53,16 +78,61 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
       );
 
       setOnDarkSurface(overHero || overContact);
+    }
+
+    if (menuOpenRef.current) {
+      const available = Math.max(180, Math.floor(window.innerHeight - (baseTop + offsetY + buttonHeight) - 24));
+      setMenuMaxHeight((prev) => (prev === available ? prev : available));
+    }
+  }, [location.pathname]);
+
+  const scheduleUpdate = useCallback(() => {
+    updatePositionAndSurface();
+    if (rafIdRef.current !== null) return;
+    rafIdRef.current = window.requestAnimationFrame(() => {
+      rafIdRef.current = null;
+      updatePositionAndSurface();
+    });
+  }, [updatePositionAndSurface]);
+
+  const lenis = useLenis(() => {
+    scheduleUpdate();
+  });
+
+  useLayoutEffect(() => {
+    updatePositionAndSurface();
+
+    const handleSlotEvent = () => {
+      updatePositionAndSurface();
     };
 
-    updateSurface();
-    window.addEventListener("scroll", updateSurface, { passive: true });
-    window.addEventListener("resize", updateSurface, { passive: true });
+    window.addEventListener(HERO_REC_SLOT_EVENT, handleSlotEvent);
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+
+    let resizeObserver: ResizeObserver | undefined;
+    if (typeof ResizeObserver !== "undefined") {
+      resizeObserver = new ResizeObserver(scheduleUpdate);
+      resizeObserver.observe(document.documentElement);
+    }
+
     return () => {
-      window.removeEventListener("scroll", updateSurface);
-      window.removeEventListener("resize", updateSurface);
+      window.removeEventListener(HERO_REC_SLOT_EVENT, handleSlotEvent);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      resizeObserver?.disconnect();
+      if (rafIdRef.current !== null) {
+        window.cancelAnimationFrame(rafIdRef.current);
+        rafIdRef.current = null;
+      }
     };
-  }, [location.pathname]);
+  }, [location.pathname, updatePositionAndSurface, scheduleUpdate]);
+
+  useLayoutEffect(() => {
+    if (menuOpen) {
+      updatePositionAndSurface();
+    }
+  }, [menuOpen, updatePositionAndSurface]);
 
   useEffect(() => {
     const rootStyles = getComputedStyle(document.documentElement);
@@ -204,7 +274,7 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
         data-section="navbar"
         className="fixed z-1000 top-[calc(1.25rem+env(safe-area-inset-top))] left-1/2 -translate-x-1/2 w-content-width pointer-events-none"
       >
-        <div className="flex flex-col items-center">
+        <div ref={innerRef} className="flex flex-col items-center will-change-transform">
           <div className="relative flex items-center justify-center pointer-events-auto">
             <div className="relative z-10 flex items-center justify-center shrink-0">
               <AnimatePresence>
@@ -283,7 +353,10 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
                 }
                 className="w-full md:w-1/2 mt-3 overflow-hidden rounded backdrop-blur-sm card pointer-events-auto"
               >
-                <div className="flex flex-col gap-3 xl:gap-4 2xl:gap-5 p-3 xl:p-4 2xl:p-5">
+                <div
+                  style={menuMaxHeight !== undefined ? { maxHeight: menuMaxHeight } : undefined}
+                  className="flex flex-col gap-3 xl:gap-4 2xl:gap-5 p-3 xl:p-4 2xl:p-5 overflow-y-auto"
+                >
                   <div className="px-3 xl:px-4 2xl:px-5 py-0 md:py-1 2xl:py-2 rounded card">
                     {navItems.map((item, index) => (
                       <div key={item.name}>
