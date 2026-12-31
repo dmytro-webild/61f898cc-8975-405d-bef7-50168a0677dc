@@ -4,9 +4,9 @@ import { useLenis } from "lenis/react";
 import {
   motion,
   AnimatePresence,
+  LayoutGroup,
   useReducedMotion,
 } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
 import Button from "@/components/ui/Button";
 import GlassSurface from "@/components/library/osmo/effects/GlassSurface";
 
@@ -24,20 +24,47 @@ interface NavbarFloatingProps {
 const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [onDarkSurface, setOnDarkSurface] = useState(true);
-  const [menuMaxHeight, setMenuMaxHeight] = useState<number | undefined>(undefined);
+  const [activeHref, setActiveHref] = useState<string | null>(navItems[0]?.href ?? null);
   const navRef = useRef<HTMLElement | null>(null);
   const innerRef = useRef<HTMLDivElement | null>(null);
   const buttonRef = useRef<HTMLButtonElement | null>(null);
-  const menuOpenRef = useRef(menuOpen);
   const lastOffsetRef = useRef<number | null>(null);
   const rafIdRef = useRef<number | null>(null);
+  const isProgrammaticScrollRef = useRef(false);
+  const programmaticScrollTimerRef = useRef<number | null>(null);
   const shouldReduceMotion = useReducedMotion();
   const navigate = useNavigate();
   const location = useLocation();
 
-  useEffect(() => {
-    menuOpenRef.current = menuOpen;
-  }, [menuOpen]);
+  const resolveActiveHref = useCallback((): string | null => {
+    if (location.pathname.startsWith("/fotos")) {
+      return navItems.find((item) => item.href.includes("#foto"))?.href ?? null;
+    }
+    if (location.pathname !== "/") {
+      return null;
+    }
+
+    const probeY = window.innerHeight * 0.35;
+    const hashItems = navItems
+      .map((item) => {
+        const hashIndex = item.href.indexOf("#");
+        const id = hashIndex >= 0 ? item.href.slice(hashIndex + 1) : null;
+        return { href: item.href, id };
+      })
+      .filter((entry): entry is { href: string; id: string } => Boolean(entry.id));
+
+    for (let i = hashItems.length - 1; i >= 0; i--) {
+      const el = document.getElementById(hashItems[i].id);
+      if (el && el.getBoundingClientRect().top <= probeY) {
+        return hashItems[i].href;
+      }
+    }
+
+    const homeItem = navItems.find(
+      (item) => item.href === "/" || item.href === "/#hero" || item.href === "#hero",
+    );
+    return homeItem?.href ?? navItems[0]?.href ?? null;
+  }, [location.pathname, navItems]);
 
   const updatePositionAndSurface = useCallback(() => {
     const nav = navRef.current;
@@ -81,11 +108,11 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
       setOnDarkSurface(overHero || overContact);
     }
 
-    if (menuOpenRef.current) {
-      const available = Math.max(180, Math.floor(window.innerHeight - (baseTop + offsetY + buttonHeight) - 24));
-      setMenuMaxHeight((prev) => (prev === available ? prev : available));
+    if (!isProgrammaticScrollRef.current) {
+      const nextActive = resolveActiveHref();
+      setActiveHref((prev) => (prev === nextActive ? prev : nextActive));
     }
-  }, [location.pathname]);
+  }, [location.pathname, resolveActiveHref]);
 
   const scheduleUpdate = useCallback(() => {
     updatePositionAndSurface();
@@ -134,6 +161,20 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
       updatePositionAndSurface();
     }
   }, [menuOpen, updatePositionAndSurface]);
+
+  useEffect(() => {
+    if (!isProgrammaticScrollRef.current) {
+      setActiveHref(resolveActiveHref());
+    }
+  }, [location.pathname, resolveActiveHref]);
+
+  useEffect(() => {
+    return () => {
+      if (programmaticScrollTimerRef.current !== null) {
+        window.clearTimeout(programmaticScrollTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     const rootStyles = getComputedStyle(document.documentElement);
@@ -201,11 +242,27 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
         "_blank",
         "noopener,noreferrer",
       );
-    } else if (isEmailOrPhone) {
       setMenuOpen(false);
       return;
-    } else if (href.startsWith("/")) {
-      e.preventDefault();
+    }
+
+    if (isEmailOrPhone) {
+      setMenuOpen(false);
+      return;
+    }
+
+    e.preventDefault();
+    setActiveHref(href);
+    isProgrammaticScrollRef.current = true;
+    if (programmaticScrollTimerRef.current !== null) {
+      window.clearTimeout(programmaticScrollTimerRef.current);
+    }
+    programmaticScrollTimerRef.current = window.setTimeout(() => {
+      isProgrammaticScrollRef.current = false;
+      programmaticScrollTimerRef.current = null;
+    }, 1200);
+
+    if (href.startsWith("/")) {
       const [path, hash] = href.split("#");
       const targetPath = path || "/";
       if (targetPath !== location.pathname) {
@@ -221,14 +278,10 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
         scrollToTop();
       }
     } else if (href.startsWith("#")) {
-      e.preventDefault();
       scrollToSection(href.slice(1), 50);
     } else {
-      e.preventDefault();
       scrollToSection(href, 50);
     }
-
-    setMenuOpen(false);
   };
 
   const handleToggleMenu = () => {
@@ -256,175 +309,164 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
   }, [menuOpen]);
 
   return (
-    <>
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 0.15 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
-            className="fixed inset-0 z-999 bg-foreground"
-            onClick={() => setMenuOpen(false)}
-          />
-        )}
-      </AnimatePresence>
-
-      <nav
-        ref={navRef}
-        data-section="navbar"
-        data-surface={onDarkSurface ? "dark" : "light"}
-        className="fixed z-1000 top-[calc(1.25rem+env(safe-area-inset-top))] left-1/2 -translate-x-1/2 w-content-width pointer-events-none"
-      >
-        <div ref={innerRef} className="flex flex-col items-center will-change-transform">
-          <div className="relative flex items-center justify-center pointer-events-auto">
-            <div className="relative z-10 flex items-center justify-center shrink-0">
-              <AnimatePresence>
-                {menuOpen && !shouldReduceMotion && (
-                  <motion.span
-                    key="rec-shutter-burst"
-                    aria-hidden="true"
-                    initial={{ scale: 0.95, opacity: 0.85 }}
-                    animate={{ scale: 1.5, opacity: 0 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                    className="pointer-events-none absolute inset-0 rounded-full border-2 border-[#E80415]"
-                  />
-                )}
-                {menuOpen && !shouldReduceMotion && (
-                  <motion.span
-                    key="rec-live-pulse"
-                    aria-hidden="true"
-                    initial={{ scale: 1, opacity: 0 }}
-                    animate={{ scale: [1, 1.38, 1.38], opacity: [0.55, 0, 0] }}
-                    exit={{ opacity: 0, scale: 1, transition: { duration: 0.2 } }}
-                    transition={{ duration: 1.6, repeat: Infinity, ease: "easeOut", times: [0, 0.75, 1] }}
-                    className="pointer-events-none absolute inset-0 rounded-full border border-[#E80415]/80"
-                  />
-                )}
-              </AnimatePresence>
-
-              <motion.button
-                ref={buttonRef}
-                type="button"
-                aria-label={menuOpen ? "Menü schließen" : "Menü öffnen"}
-                aria-expanded={menuOpen}
-                whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
-                transition={{ type: "spring", stiffness: 520, damping: 28 }}
-                className={`relative z-10 flex items-center justify-center shrink-0 size-10 p-0 rounded-full cursor-pointer bg-transparent border-2 transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 ${
-                  onDarkSurface
-                    ? "border-white focus-visible:outline-white"
-                    : "border-foreground/85 focus-visible:outline-foreground"
-                }`}
-                onClick={handleToggleMenu}
-              >
+    <nav
+      ref={navRef}
+      data-section="navbar"
+      data-surface={onDarkSurface ? "dark" : "light"}
+      className="fixed z-1000 top-[calc(1.25rem+env(safe-area-inset-top))] left-1/2 -translate-x-1/2 w-fit max-w-[calc(100vw-1rem)] pointer-events-none"
+    >
+      <div ref={innerRef} className="flex flex-col items-center will-change-transform">
+        <div className="relative flex items-center justify-center pointer-events-auto">
+          <div className="relative z-10 flex items-center justify-center shrink-0">
+            <AnimatePresence>
+              {menuOpen && !shouldReduceMotion && (
                 <motion.span
+                  key="rec-shutter-burst"
                   aria-hidden="true"
-                  initial={false}
-                  animate={{
-                    width: menuOpen ? 15 : 26,
-                    height: menuOpen ? 15 : 26,
-                    borderRadius: menuOpen ? 4 : 13,
-                  }}
-                  transition={
-                    shouldReduceMotion
-                      ? { duration: 0 }
-                      : {
-                          type: "spring",
-                          stiffness: 460,
-                          damping: 24,
-                          mass: 0.7,
-                        }
-                  }
-                  className={`block shrink-0 bg-[#E80415] ${
-                    onDarkSurface ? "shadow-[0_1px_4px_rgba(0,0,0,0.22)]" : ""
-                  }`}
+                  initial={{ scale: 0.95, opacity: 0.85 }}
+                  animate={{ scale: 1.5, opacity: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                  className="pointer-events-none absolute inset-0 rounded-full border-2 border-[#E80415]"
                 />
-              </motion.button>
-            </div>
-          </div>
+              )}
+              {menuOpen && !shouldReduceMotion && (
+                <motion.span
+                  key="rec-live-pulse"
+                  aria-hidden="true"
+                  initial={{ scale: 1, opacity: 0 }}
+                  animate={{ scale: [1, 1.38, 1.38], opacity: [0.55, 0, 0] }}
+                  exit={{ opacity: 0, scale: 1, transition: { duration: 0.2 } }}
+                  transition={{ duration: 1.6, repeat: Infinity, ease: "easeOut", times: [0, 0.75, 1] }}
+                  className="pointer-events-none absolute inset-0 rounded-full border border-[#E80415]/80"
+                />
+              )}
+            </AnimatePresence>
 
-          <AnimatePresence>
-            {menuOpen && (
-              <motion.div
-                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.94, y: -10 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: -8 }}
+            <motion.button
+              ref={buttonRef}
+              type="button"
+              aria-label={menuOpen ? "Menü schließen" : "Menü öffnen"}
+              aria-expanded={menuOpen}
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
+              transition={{ type: "spring", stiffness: 520, damping: 28 }}
+              className={`relative z-10 flex items-center justify-center shrink-0 size-10 p-0 rounded-full cursor-pointer bg-transparent border-2 transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                onDarkSurface
+                  ? "border-white focus-visible:outline-white"
+                  : "border-foreground/85 focus-visible:outline-foreground"
+              }`}
+              onClick={handleToggleMenu}
+            >
+              <motion.span
+                aria-hidden="true"
+                initial={false}
+                animate={{
+                  width: menuOpen ? 15 : 26,
+                  height: menuOpen ? 15 : 26,
+                  borderRadius: menuOpen ? 4 : 13,
+                }}
                 transition={
                   shouldReduceMotion
                     ? { duration: 0 }
-                    : { duration: 0.36, ease: [0.22, 1, 0.36, 1] }
+                    : {
+                        type: "spring",
+                        stiffness: 460,
+                        damping: 24,
+                        mass: 0.7,
+                      }
                 }
-                style={{ transformOrigin: "top center" }}
-                className="w-full max-w-[26rem] sm:max-w-[28rem] mt-3 pointer-events-auto"
+                className={`block shrink-0 bg-[#E80415] ${
+                  onDarkSurface ? "shadow-[0_1px_4px_rgba(0,0,0,0.22)]" : ""
+                }`}
+              />
+            </motion.button>
+          </div>
+        </div>
+
+        <AnimatePresence>
+          {menuOpen && (
+            <motion.div
+              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.94, y: -10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: -8 }}
+              transition={
+                shouldReduceMotion
+                  ? { duration: 0 }
+                  : { duration: 0.34, ease: [0.22, 1, 0.36, 1] }
+              }
+              style={{ transformOrigin: "top center" }}
+              className="mt-3 flex flex-col md:flex-row items-center justify-center gap-2 max-w-[calc(100vw-1rem)] pointer-events-auto"
+            >
+              <GlassSurface
+                blur="1em"
+                tone={onDarkSurface ? "dark" : "light"}
+                className={`max-w-[calc(100vw-1rem)] rounded-full transition-[box-shadow,border-color,background-color] duration-300 ${
+                  onDarkSurface
+                    ? "border border-white/25 shadow-[0_18px_44px_-14px_rgba(0,0,0,0.38),0_4px_14px_rgba(0,0,0,0.16)]"
+                    : "bg-foreground/[0.055] border border-foreground/12 shadow-[0_14px_40px_-14px_rgba(12,10,9,0.22),0_4px_12px_rgba(12,10,9,0.08)]"
+                }`}
+                contentClassName="w-auto max-w-full"
               >
-                <GlassSurface
-                  blur="1em"
-                  tone={onDarkSurface ? "dark" : "light"}
-                  className={`w-full rounded-[var(--radius)] transition-[box-shadow,border-color] duration-300 ${
-                    onDarkSurface
-                      ? "border border-white/25 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.42),0_4px_16px_rgba(0,0,0,0.16)]"
-                      : "border border-foreground/12 shadow-[0_20px_50px_-18px_rgba(12,10,9,0.22),0_4px_14px_rgba(12,10,9,0.08)]"
-                  }`}
-                  contentClassName="flex flex-col"
-                >
-                  <div
-                    style={menuMaxHeight !== undefined ? { maxHeight: menuMaxHeight } : undefined}
-                    className="flex flex-col gap-2.5 p-3 overflow-y-auto"
-                  >
-                    <div className="flex flex-col">
-                      {navItems.map((item, index) => (
-                        <div key={item.name}>
-                          <a
-                            href={item.href}
-                            onClick={(e) => handleNavClick(e, item.href)}
-                            className={`group flex items-center justify-between px-4 py-2.5 w-full rounded-[calc(var(--radius)-0.65rem)] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-[-2px] ${
-                              onDarkSurface
-                                ? "text-white hover:bg-white/14 focus-visible:outline-white"
-                                : "text-foreground hover:bg-foreground/[0.06] focus-visible:outline-foreground"
-                            }`}
-                          >
-                            <span
-                              className={`text-lg md:text-xl font-medium transition-transform duration-300 group-hover:translate-x-1.5 ${
+                <LayoutGroup id="navbar-glass-tabs">
+                  <div className="isolate flex items-center flex-nowrap gap-0.5 sm:gap-1 p-1 sm:p-1.5 max-w-full rounded-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                    {navItems.map((item) => {
+                      const isActive = activeHref === item.href;
+                      return (
+                        <a
+                          key={item.name}
+                          href={item.href}
+                          aria-current={isActive ? "page" : undefined}
+                          onClick={(e) => handleNavClick(e, item.href)}
+                          className={`relative flex items-center justify-center px-2.5 sm:px-4 py-1.5 sm:py-2 text-[12.5px] sm:text-sm md:text-base font-medium leading-none whitespace-nowrap shrink-0 rounded-full transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-[-2px] ${
+                            isActive
+                              ? "text-foreground"
+                              : onDarkSurface
+                                ? "text-white/85 hover:text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.18)] focus-visible:outline-white"
+                                : "text-foreground/72 hover:text-foreground focus-visible:outline-foreground"
+                          }`}
+                        >
+                          {isActive && (
+                            <motion.span
+                              layoutId="navbar-active-pill"
+                              aria-hidden="true"
+                              transition={
+                                shouldReduceMotion
+                                  ? { duration: 0 }
+                                  : {
+                                      type: "spring",
+                                      stiffness: 420,
+                                      damping: 34,
+                                      mass: 0.85,
+                                    }
+                              }
+                              className={`absolute inset-0 z-0 rounded-full bg-white ${
                                 onDarkSurface
-                                  ? "[text-shadow:0_1px_10px_rgba(0,0,0,0.18)]"
-                                  : ""
-                              }`}
-                            >
-                              {item.name}
-                            </span>
-                            <ArrowUpRight
-                              className="h-(--text-lg) md:h-(--text-xl) w-auto opacity-80 group-hover:opacity-100 group-hover:rotate-45 group-hover:-translate-x-1 transition-all duration-300 shrink-0"
-                              strokeWidth={2}
-                            />
-                          </a>
-                          {index < navItems.length - 1 && (
-                            <div
-                              className={`mx-4 h-px ${
-                                onDarkSurface ? "bg-white/18" : "bg-foreground/10"
+                                  ? "shadow-[0_4px_14px_rgba(0,0,0,0.18)]"
+                                  : "shadow-[0_2px_10px_rgba(12,10,9,0.14),0_0_0_1px_rgba(12,10,9,0.06)]"
                               }`}
                             />
                           )}
-                        </div>
-                      ))}
-                    </div>
-
-                    <Button
-                      text={ctaButton.text}
-                      href={ctaButton.href}
-                      variant="primary"
-                      animate={false}
-                      className="w-full h-11! rounded-full! font-medium"
-                      onClick={() => setMenuOpen(false)}
-                    />
+                          <span className="relative z-10">{item.name}</span>
+                        </a>
+                      );
+                    })}
                   </div>
-                </GlassSurface>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      </nav>
-    </>
+                </LayoutGroup>
+              </GlassSurface>
+
+              <Button
+                text={ctaButton.text}
+                href={ctaButton.href}
+                variant="primary"
+                animate={false}
+                className="h-9! sm:h-10! md:h-11! px-4! sm:px-5! text-[12.5px]! sm:text-sm! md:text-base! font-medium whitespace-nowrap shrink-0 rounded-full!"
+                onClick={() => setMenuOpen(false)}
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </nav>
   );
 };
 

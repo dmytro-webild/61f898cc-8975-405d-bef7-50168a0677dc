@@ -11,6 +11,7 @@ export default function Layout() {
       <SiteBackgroundSlot />
       <NavbarFloating
                 navItems={[
+                  { name: "Home", href: "/" },
                   { name: "Film", href: "/#services" },
                   { name: "Foto", href: "/#foto" },
                   { name: "Das sind wir", href: "/#das-sind-wir" },
