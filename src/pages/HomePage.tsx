@@ -30,7 +30,7 @@ export default function HomePage() {
             title="FILMEUNDSO MULTIMEDIA"
             titleLogoSrc="https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798522610631-wyx3pkbb.png"
             description=""
-            primaryButton={{ text: "Was wir machen ", href: "#services", variant: "liquid" }}
+            showMenuSlot
             bottomTransition
           />
         </div>
