@@ -42,7 +42,7 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
       const heroRect = hero.getBoundingClientRect();
       const transition = document.getElementById("hero-transition");
       const heroBottom = transition
-        ? transition.getBoundingClientRect().top + transition.getBoundingClientRect().height * 0.45
+        ? transition.getBoundingClientRect().top + transition.getBoundingClientRect().height * 0.62
         : heroRect.bottom;
       const overHero = probeY >= heroRect.top && probeY <= heroBottom;
 

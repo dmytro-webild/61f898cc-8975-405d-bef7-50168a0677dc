@@ -1,4 +1,5 @@
-import { motion } from "motion/react";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import Button from "@/components/ui/Button";
 import LiquidGlassButton from "@/components/buttons/LiquidGlassButton";
 import HeroBackgroundSlot from "@/components/ui/HeroBackgroundSlot";
@@ -51,13 +52,26 @@ const HeroOverlayStatistics = ({
   bottomTransition = false,
 }: HeroOverlayStatisticsProps) => {
   const logoVariant = LOGO_VARIANTS[textAnimation];
+  const sectionRef = useRef<HTMLElement>(null);
+  const reduceMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, -56]);
+  const contentScale = useTransform(scrollYProgress, [0, 1], [1, 0.95]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.78], [1, 0.25]);
+  const useDepthMotion = bottomTransition && !reduceMotion;
 
   return (
     <section
+      ref={sectionRef}
       aria-label="Hero section"
       className={`relative isolate w-full overflow-hidden flex flex-col items-center justify-center bg-background-accent ${
         bottomTransition
-          ? "h-[88svh] min-h-[32rem] md:h-[86svh] mb-0"
+          ? "h-[96svh] min-h-[34rem] md:h-[94svh] mb-0"
           : "h-svh mb-20"
       }`}
     >
@@ -71,18 +85,16 @@ const HeroOverlayStatistics = ({
         strokeOpacity={0.28}
       />
 
-      {bottomTransition && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-28 md:h-36"
-          style={{
-            background:
-              "linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--background-accent) 45%, transparent) 45%, var(--background-accent) 100%)",
-          }}
-        />
-      )}
-
-      <div className="relative z-10 w-content-width mx-auto flex justify-center pb-12 md:pb-0">
+      <motion.div
+        style={
+          useDepthMotion
+            ? { y: contentY, scale: contentScale, opacity: contentOpacity }
+            : undefined
+        }
+        className={`relative z-10 w-content-width mx-auto flex justify-center will-change-transform ${
+          bottomTransition ? "pb-20 md:pb-14" : "pb-12 md:pb-0"
+        }`}
+      >
         <div className="flex flex-col items-center text-center gap-3 w-full md:w-8/10 lg:w-7/10 xl:w-6/10 2xl:w-1/2 max-w-[46rem]">
           {avatarsSrc && avatarsSrc.length > 0 && (
             <div className="w-fit mb-1 p-2 pr-4 backdrop-blur-xl bg-background/8 border border-background/15 rounded-full">
@@ -143,7 +155,7 @@ const HeroOverlayStatistics = ({
             ))}
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {statistics && statistics.length > 0 && (
         <div className="absolute z-10 left-4 right-4 bottom-4 md:left-auto md:right-5 md:bottom-5 2xl:right-6 2xl:bottom-6 p-4 xl:p-5 2xl:p-6 backdrop-blur-xl bg-background/8 border border-background/15 rounded flex gap-3 xl:gap-4 2xl:gap-5">
