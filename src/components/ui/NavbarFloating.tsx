@@ -7,7 +7,6 @@ import {
   LayoutGroup,
   useReducedMotion,
 } from "motion/react";
-import Button from "@/components/ui/Button";
 import GlassSurface from "@/components/library/osmo/effects/GlassSurface";
 
 const NAVBAR_SCROLL_OFFSET = -24;
@@ -252,15 +251,17 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
     }
 
     e.preventDefault();
-    setActiveHref(href);
-    isProgrammaticScrollRef.current = true;
-    if (programmaticScrollTimerRef.current !== null) {
-      window.clearTimeout(programmaticScrollTimerRef.current);
+    if (navItems.some((item) => item.href === href)) {
+      setActiveHref(href);
+      isProgrammaticScrollRef.current = true;
+      if (programmaticScrollTimerRef.current !== null) {
+        window.clearTimeout(programmaticScrollTimerRef.current);
+      }
+      programmaticScrollTimerRef.current = window.setTimeout(() => {
+        isProgrammaticScrollRef.current = false;
+        programmaticScrollTimerRef.current = null;
+      }, 1200);
     }
-    programmaticScrollTimerRef.current = window.setTimeout(() => {
-      isProgrammaticScrollRef.current = false;
-      programmaticScrollTimerRef.current = null;
-    }, 1200);
 
     if (href.startsWith("/")) {
       const [path, hash] = href.split("#");
@@ -395,12 +396,12 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
                   : { duration: 0.34, ease: [0.22, 1, 0.36, 1] }
               }
               style={{ transformOrigin: "top center" }}
-              className="mt-3 flex flex-col md:flex-row items-center justify-center gap-2 max-w-[calc(100vw-1rem)] pointer-events-auto"
+              className="mt-3 flex items-center justify-center max-w-[calc(100vw-1rem)] pointer-events-auto"
             >
               <GlassSurface
                 blur="1em"
                 tone={onDarkSurface ? "dark" : "light"}
-                className={`max-w-[calc(100vw-1rem)] rounded-full transition-[box-shadow,border-color,background-color] duration-300 ${
+                className={`max-w-[calc(100vw-1.5rem)] rounded-[var(--radius)] md:rounded-full transition-[box-shadow,border-color,background-color] duration-300 ${
                   onDarkSurface
                     ? "border border-white/25 shadow-[0_18px_44px_-14px_rgba(0,0,0,0.38),0_4px_14px_rgba(0,0,0,0.16)]"
                     : "bg-foreground/[0.055] border border-foreground/12 shadow-[0_14px_40px_-14px_rgba(12,10,9,0.22),0_4px_12px_rgba(12,10,9,0.08)]"
@@ -408,60 +409,70 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
                 contentClassName="w-auto max-w-full"
               >
                 <LayoutGroup id="navbar-glass-tabs">
-                  <div className="isolate flex items-center flex-nowrap gap-0.5 sm:gap-1 p-1 sm:p-1.5 max-w-full rounded-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                    {navItems.map((item) => {
-                      const isActive = activeHref === item.href;
-                      return (
-                        <a
-                          key={item.name}
-                          href={item.href}
-                          aria-current={isActive ? "page" : undefined}
-                          onClick={(e) => handleNavClick(e, item.href)}
-                          className={`relative flex items-center justify-center px-2.5 sm:px-4 py-1.5 sm:py-2 text-[12.5px] sm:text-sm md:text-base font-medium leading-none whitespace-nowrap shrink-0 rounded-full transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-[-2px] ${
-                            isActive
-                              ? "text-foreground"
-                              : onDarkSurface
-                                ? "text-white/85 hover:text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.18)] focus-visible:outline-white"
-                                : "text-foreground/72 hover:text-foreground focus-visible:outline-foreground"
-                          }`}
-                        >
-                          {isActive && (
-                            <motion.span
-                              layoutId="navbar-active-pill"
-                              aria-hidden="true"
-                              transition={
-                                shouldReduceMotion
-                                  ? { duration: 0 }
-                                  : {
-                                      type: "spring",
-                                      stiffness: 420,
-                                      damping: 34,
-                                      mass: 0.85,
-                                    }
-                              }
-                              className={`absolute inset-0 z-0 rounded-full bg-white ${
-                                onDarkSurface
-                                  ? "shadow-[0_4px_14px_rgba(0,0,0,0.18)]"
-                                  : "shadow-[0_2px_10px_rgba(12,10,9,0.14),0_0_0_1px_rgba(12,10,9,0.06)]"
-                              }`}
-                            />
-                          )}
-                          <span className="relative z-10">{item.name}</span>
-                        </a>
-                      );
-                    })}
+                  <div className="isolate flex flex-col md:flex-row items-center gap-1.5 md:gap-1 p-2 md:p-1.5 max-w-full">
+                    <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-0.5 md:gap-1">
+                      {navItems.map((item) => {
+                        const isActive = activeHref === item.href;
+                        return (
+                          <a
+                            key={item.name}
+                            href={item.href}
+                            aria-current={isActive ? "page" : undefined}
+                            onClick={(e) => handleNavClick(e, item.href)}
+                            className={`relative flex items-center justify-center px-2.5 md:px-3.5 lg:px-4 py-1.5 md:py-2 text-[13px] min-[769px]:text-base font-medium leading-none whitespace-nowrap shrink-0 rounded-full transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-[-2px] ${
+                              isActive
+                                ? "text-foreground"
+                                : onDarkSurface
+                                  ? "text-white/85 hover:text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.18)] focus-visible:outline-white"
+                                  : "text-foreground/72 hover:text-foreground focus-visible:outline-foreground"
+                            }`}
+                          >
+                            {isActive && (
+                              <motion.span
+                                layoutId="navbar-active-pill"
+                                aria-hidden="true"
+                                transition={
+                                  shouldReduceMotion
+                                    ? { duration: 0 }
+                                    : {
+                                        type: "spring",
+                                        stiffness: 420,
+                                        damping: 34,
+                                        mass: 0.85,
+                                      }
+                                }
+                                className={`absolute inset-0 z-0 rounded-full bg-white ${
+                                  onDarkSurface
+                                    ? "shadow-[0_4px_14px_rgba(0,0,0,0.18)]"
+                                    : "shadow-[0_2px_10px_rgba(12,10,9,0.14),0_0_0_1px_rgba(12,10,9,0.06)]"
+                                }`}
+                              />
+                            )}
+                            <span className="relative z-10">{item.name}</span>
+                          </a>
+                        );
+                      })}
+                    </div>
+
+                    <span
+                      aria-hidden="true"
+                      className={`h-px w-full md:w-px md:h-5 md:mx-1 shrink-0 transition-colors duration-300 ${
+                        onDarkSurface ? "bg-white/25" : "bg-foreground/15"
+                      }`}
+                    />
+
+                    <a
+                      href={ctaButton.href}
+                      onClick={(e) => handleNavClick(e, ctaButton.href)}
+                      className={`primary-button flex items-center justify-center w-full md:w-auto px-4 py-2 text-[13px] min-[769px]:text-base font-medium leading-none whitespace-nowrap shrink-0 rounded-full text-primary-cta-text transition-opacity duration-300 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-[-2px] ${
+                        onDarkSurface ? "focus-visible:outline-white" : "focus-visible:outline-foreground"
+                      }`}
+                    >
+                      {ctaButton.text.trim()}
+                    </a>
                   </div>
                 </LayoutGroup>
               </GlassSurface>
-
-              <Button
-                text={ctaButton.text}
-                href={ctaButton.href}
-                variant="primary"
-                animate={false}
-                className="h-9! sm:h-10! md:h-11! px-4! sm:px-5! text-[12.5px]! sm:text-sm! md:text-base! font-medium whitespace-nowrap shrink-0 rounded-full!"
-                onClick={() => setMenuOpen(false)}
-              />
             </motion.div>
           )}
         </AnimatePresence>
