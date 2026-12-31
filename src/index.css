@@ -181,7 +181,7 @@ nav .card {
 }
 
 [data-section="hero"] .primary-button,
-[data-section="navbar"] .primary-button {
+[data-section="navbar"][data-surface="dark"] .primary-button {
   background: #ffffff;
   color: var(--color-foreground);
   box-shadow: 0 8px 24px color-mix(in srgb, var(--color-foreground) 18%, transparent);

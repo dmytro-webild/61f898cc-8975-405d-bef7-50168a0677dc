@@ -8,6 +8,7 @@ import {
 } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import Button from "@/components/ui/Button";
+import GlassSurface from "@/components/library/osmo/effects/GlassSurface";
 
 const NAVBAR_SCROLL_OFFSET = -24;
 const HERO_REC_SLOT_ID = "hero-rec-slot";
@@ -272,6 +273,7 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
       <nav
         ref={navRef}
         data-section="navbar"
+        data-surface={onDarkSurface ? "dark" : "light"}
         className="fixed z-1000 top-[calc(1.25rem+env(safe-area-inset-top))] left-1/2 -translate-x-1/2 w-content-width pointer-events-none"
       >
         <div ref={innerRef} className="flex flex-col items-center will-change-transform">
@@ -345,50 +347,78 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
           <AnimatePresence>
             {menuOpen && (
               <motion.div
-                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, height: 0, y: -6 }}
-                animate={{ opacity: 1, height: "auto", y: 0 }}
-                exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, height: 0, y: -6 }}
+                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.94, y: -10 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: -8 }}
                 transition={
-                  shouldReduceMotion ? { duration: 0 } : { duration: 0.45, ease: [0.625, 0.05, 0, 1] }
+                  shouldReduceMotion
+                    ? { duration: 0 }
+                    : { duration: 0.36, ease: [0.22, 1, 0.36, 1] }
                 }
-                className="w-full md:w-1/2 mt-3 overflow-hidden rounded backdrop-blur-sm card pointer-events-auto"
+                style={{ transformOrigin: "top center" }}
+                className="w-full max-w-[26rem] sm:max-w-[28rem] mt-3 pointer-events-auto"
               >
-                <div
-                  style={menuMaxHeight !== undefined ? { maxHeight: menuMaxHeight } : undefined}
-                  className="flex flex-col gap-3 xl:gap-4 2xl:gap-5 p-3 xl:p-4 2xl:p-5 overflow-y-auto"
+                <GlassSurface
+                  blur="1em"
+                  tone={onDarkSurface ? "dark" : "light"}
+                  className={`w-full rounded-[var(--radius)] transition-[box-shadow,border-color] duration-300 ${
+                    onDarkSurface
+                      ? "border border-white/25 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.42),0_4px_16px_rgba(0,0,0,0.16)]"
+                      : "border border-foreground/12 shadow-[0_20px_50px_-18px_rgba(12,10,9,0.22),0_4px_14px_rgba(12,10,9,0.08)]"
+                  }`}
+                  contentClassName="flex flex-col"
                 >
-                  <div className="px-3 xl:px-4 2xl:px-5 py-0 md:py-1 2xl:py-2 rounded card">
-                    {navItems.map((item, index) => (
-                      <div key={item.name}>
-                        <a
-                          href={item.href}
-                          onClick={(e) => handleNavClick(e, item.href)}
-                          className="group flex items-center justify-between py-3 w-full"
-                        >
-                          <span className="text-xl md:text-2xl font-medium text-foreground group-hover:ml-3 transition-[margin] duration-300">
-                            {item.name}
-                          </span>
-                          <ArrowUpRight
-                            className="h-(--text-xl) md:h-(--text-2xl) w-auto text-foreground group-hover:rotate-45 group-hover:mr-3 transition-all duration-300"
-                            strokeWidth={2}
-                          />
-                        </a>
-                        {index < navItems.length - 1 && (
-                          <div className="h-px bg-accent/50" />
-                        )}
-                      </div>
-                    ))}
-                  </div>
+                  <div
+                    style={menuMaxHeight !== undefined ? { maxHeight: menuMaxHeight } : undefined}
+                    className="flex flex-col gap-2.5 p-3 overflow-y-auto"
+                  >
+                    <div className="flex flex-col">
+                      {navItems.map((item, index) => (
+                        <div key={item.name}>
+                          <a
+                            href={item.href}
+                            onClick={(e) => handleNavClick(e, item.href)}
+                            className={`group flex items-center justify-between px-4 py-2.5 w-full rounded-[calc(var(--radius)-0.65rem)] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-[-2px] ${
+                              onDarkSurface
+                                ? "text-white hover:bg-white/14 focus-visible:outline-white"
+                                : "text-foreground hover:bg-foreground/[0.06] focus-visible:outline-foreground"
+                            }`}
+                          >
+                            <span
+                              className={`text-lg md:text-xl font-medium transition-transform duration-300 group-hover:translate-x-1.5 ${
+                                onDarkSurface
+                                  ? "[text-shadow:0_1px_10px_rgba(0,0,0,0.18)]"
+                                  : ""
+                              }`}
+                            >
+                              {item.name}
+                            </span>
+                            <ArrowUpRight
+                              className="h-(--text-lg) md:h-(--text-xl) w-auto opacity-80 group-hover:opacity-100 group-hover:rotate-45 group-hover:-translate-x-1 transition-all duration-300 shrink-0"
+                              strokeWidth={2}
+                            />
+                          </a>
+                          {index < navItems.length - 1 && (
+                            <div
+                              className={`mx-4 h-px ${
+                                onDarkSurface ? "bg-white/18" : "bg-foreground/10"
+                              }`}
+                            />
+                          )}
+                        </div>
+                      ))}
+                    </div>
 
-                  <Button
-                    text={ctaButton.text}
-                    href={ctaButton.href}
-                    variant="primary"
-                    animate={false}
-                    className="w-full"
-                    onClick={() => setMenuOpen(false)}
-                  />
-                </div>
+                    <Button
+                      text={ctaButton.text}
+                      href={ctaButton.href}
+                      variant="primary"
+                      animate={false}
+                      className="w-full h-11! rounded-full! font-medium"
+                      onClick={() => setMenuOpen(false)}
+                    />
+                  </div>
+                </GlassSurface>
               </motion.div>
             )}
           </AnimatePresence>
