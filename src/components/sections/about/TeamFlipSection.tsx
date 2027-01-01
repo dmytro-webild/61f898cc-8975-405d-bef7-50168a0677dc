@@ -13,8 +13,10 @@ export type TeamFlipMember = {
   role: string;
   frontImageSrc: string;
   frontImageAlt: string;
+  frontImagePosition?: string;
   backImageSrc: string;
   backImageAlt: string;
+  backImagePosition?: string;
   bio: string[];
 };
 
@@ -75,6 +77,7 @@ const TeamFlipCard = ({ member }: { member: TeamFlipMember }) => {
           <img
             src={member.frontImageSrc}
             alt={member.frontImageAlt}
+            style={member.frontImagePosition ? { objectPosition: member.frontImagePosition } : undefined}
             className="h-full w-full object-cover object-top select-none"
           />
           <div
@@ -88,6 +91,7 @@ const TeamFlipCard = ({ member }: { member: TeamFlipMember }) => {
           <img
             src={member.backImageSrc}
             alt={member.backImageAlt}
+            style={member.backImagePosition ? { objectPosition: member.backImagePosition } : undefined}
             className="h-full w-full object-cover object-top select-none"
           />
           <div
