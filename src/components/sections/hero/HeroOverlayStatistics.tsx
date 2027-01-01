@@ -3,7 +3,6 @@ import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
 import Button from "@/components/ui/Button";
 import LiquidGlassButton from "@/components/buttons/LiquidGlassButton";
 import HeroBackgroundSlot from "@/components/ui/HeroBackgroundSlot";
-import InteractiveDotsBackground from "@/components/library/osmo/hover/InteractiveDotsBackground";
 import TextAnimation from "@/components/ui/TextAnimation";
 import AvatarGroup from "@/components/ui/AvatarGroup";
 
@@ -87,18 +86,6 @@ const HeroOverlayStatistics = ({
     >
       <HeroBackgroundSlot />
 
-      <InteractiveDotsBackground
-        className="z-[1]"
-        gap="1.5em"
-        dotSize="0.16em"
-        colorInactive="color-mix(in srgb, var(--color-primary-cta-text) 22%, transparent)"
-        colorActive="color-mix(in srgb, var(--color-primary-cta-text) 92%, transparent)"
-        dotMaxScale={2}
-        pressScale={1.4}
-        hoverRadius={10}
-        easeDuration={0.45}
-      />
-
       <motion.div
         style={
           useDepthMotion
@@ -122,7 +109,7 @@ const HeroOverlayStatistics = ({
               initial={logoVariant.initial}
               animate={logoVariant.animate}
               transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
-              className="w-1/2 max-w-[19rem] py-1 mx-auto"
+              className="w-[75%] max-w-[17rem] md:w-1/2 md:max-w-[19rem] py-1 mx-auto"
             >
               <span className="block drop-shadow-[0_4px_24px_rgba(0,0,0,0.4)]">
                 <span className="relative block w-full overflow-hidden aspect-[814/173]">
@@ -157,7 +144,7 @@ const HeroOverlayStatistics = ({
               <div
                 id="hero-rec-slot"
                 aria-hidden="true"
-                className="size-10 shrink-0 pointer-events-none"
+                className="size-8 md:size-10 shrink-0 pointer-events-none"
               />
             ) : (
               <>

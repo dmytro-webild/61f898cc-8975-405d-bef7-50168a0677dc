@@ -384,7 +384,7 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
               aria-expanded={menuOpen}
               whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
               transition={{ type: "spring", stiffness: 520, damping: 28 }}
-              className={`relative z-10 flex items-center justify-center shrink-0 size-10 p-0 rounded-full cursor-pointer bg-transparent border-2 transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 ${
+              className={`relative z-10 flex items-center justify-center shrink-0 size-8 md:size-10 p-0 rounded-full cursor-pointer bg-transparent border-2 transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 after:content-[''] after:absolute after:-inset-1.5 md:after:hidden ${
                 onDarkSurface
                   ? "border-white focus-visible:outline-white"
                   : "border-foreground/85 focus-visible:outline-foreground"
@@ -395,9 +395,9 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
                 aria-hidden="true"
                 initial={false}
                 animate={{
-                  width: menuOpen ? 15 : 26,
-                  height: menuOpen ? 15 : 26,
-                  borderRadius: menuOpen ? 4 : 13,
+                  width: menuOpen ? "42%" : "72%",
+                  height: menuOpen ? "42%" : "72%",
+                  borderRadius: menuOpen ? "25%" : "50%",
                 }}
                 transition={
                   shouldReduceMotion
