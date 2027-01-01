@@ -347,7 +347,7 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
         ref={navRef}
         data-section="navbar"
         data-surface={onDarkSurface ? "dark" : "light"}
-        className="fixed z-1000 top-[calc(1.25rem+env(safe-area-inset-top))] left-1/2 -translate-x-1/2 w-fit max-w-[calc(100vw-1rem)] pointer-events-none"
+        className="fixed z-1000 top-[calc(1.25rem+env(safe-area-inset-top))] left-1/2 -translate-x-1/2 w-fit max-w-[calc(100vw-0.5rem)] md:max-w-[calc(100vw-1rem)] pointer-events-none"
       >
       <div ref={innerRef} className="flex flex-col items-center will-change-transform">
         <div className="relative flex items-center justify-center pointer-events-auto">
@@ -429,12 +429,12 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
                   : { duration: 0.34, ease: [0.22, 1, 0.36, 1] }
               }
               style={{ transformOrigin: "top center" }}
-              className="mt-3 flex items-center justify-center max-w-[calc(100vw-1rem)] pointer-events-auto"
+              className="mt-3 flex items-center justify-center max-w-[calc(100vw-0.5rem)] md:max-w-[calc(100vw-1rem)] pointer-events-auto"
             >
               <GlassSurface
                 blur="1em"
                 tone={onDarkSurface ? "dark" : "light"}
-                className={`max-w-[calc(100vw-1.5rem)] rounded-[var(--radius)] md:rounded-full transition-[box-shadow,border-color,background-color] duration-300 ${
+                className={`max-w-[calc(100vw-0.75rem)] md:max-w-[calc(100vw-1.5rem)] rounded-full transition-[box-shadow,border-color,background-color] duration-300 ${
                   onDarkSurface
                     ? "border border-white/25 shadow-[0_18px_44px_-14px_rgba(0,0,0,0.38),0_4px_14px_rgba(0,0,0,0.16)]"
                     : "bg-foreground/[0.055] border border-foreground/12 shadow-[0_14px_40px_-14px_rgba(12,10,9,0.22),0_4px_12px_rgba(12,10,9,0.08)]"
@@ -442,7 +442,7 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
                 contentClassName="w-auto max-w-full"
               >
                 <LayoutGroup id="navbar-glass-tabs">
-                  <div className="isolate flex flex-wrap md:flex-nowrap items-center justify-center gap-0.5 md:gap-1 p-2 md:p-1.5 max-w-full">
+                  <div className="isolate flex flex-nowrap items-center justify-center gap-0 min-[400px]:gap-0.5 md:gap-1 p-1 sm:p-1.5 max-w-full">
                     {allItems.map((item) => {
                       const isActive = activeHref === item.href;
                       return (
@@ -451,7 +451,7 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
                           href={item.href}
                           aria-current={isActive ? "page" : undefined}
                           onClick={(e) => handleNavClick(e, item.href)}
-                          className={`relative flex items-center justify-center px-2.5 md:px-3.5 lg:px-4 py-1.5 md:py-2 text-[13px] min-[769px]:text-base font-medium leading-none whitespace-nowrap shrink-0 rounded-full transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-[-2px] ${
+                          className={`relative flex items-center justify-center px-1 min-[340px]:px-1.5 min-[390px]:px-2 min-[430px]:px-2.5 sm:px-3 md:px-3.5 lg:px-4 py-2 text-[10px] min-[360px]:text-[11px] min-[430px]:text-[11.5px] sm:text-[13px] min-[769px]:text-base font-medium leading-none whitespace-nowrap shrink-0 rounded-full transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-[-2px] ${
                             isActive
                               ? onDarkSurface
                                 ? "text-foreground focus-visible:outline-foreground"
