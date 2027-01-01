@@ -78,10 +78,10 @@ const HeroOverlayStatistics = ({
     <section
       ref={sectionRef}
       aria-label="Hero section"
-      className={`relative isolate w-full overflow-hidden flex flex-col items-center justify-center bg-background-accent ${
+      className={`relative isolate w-full overflow-hidden flex flex-col items-center bg-background-accent ${
         bottomTransition
-          ? "h-[100lvh] min-h-[34rem] pt-[env(safe-area-inset-top)] md:h-[94svh] md:pt-0 mb-0"
-          : "h-svh mb-20"
+          ? "h-[100lvh] min-h-[34rem] justify-start md:h-[94svh] md:justify-center mb-0"
+          : "h-svh justify-center mb-20"
       }`}
     >
       <HeroBackgroundSlot />
@@ -92,8 +92,10 @@ const HeroOverlayStatistics = ({
             ? { y: contentY, scale: contentScale, opacity: contentOpacity }
             : undefined
         }
-        className={`relative z-10 w-content-width mx-auto flex justify-center will-change-transform ${
-          bottomTransition ? "pb-20 md:pb-14" : "pb-12 md:pb-0"
+        className={`relative z-10 w-content-width mx-auto flex items-center justify-center will-change-transform ${
+          bottomTransition
+            ? "h-[100svh] pb-8 md:h-auto md:pb-14"
+            : "pb-12 md:pb-0"
         }`}
       >
         <div className="flex flex-col items-center text-center gap-3 w-full md:w-8/10 lg:w-7/10 xl:w-6/10 2xl:w-1/2 max-w-[46rem]">
