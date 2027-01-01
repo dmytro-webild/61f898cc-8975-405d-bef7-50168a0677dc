@@ -118,7 +118,7 @@ const FooterSimpleMedia = ({
   links: FooterLink[];
 }) => {
   return (
-    <footer data-section="footer" aria-label="Site footer" className="relative w-full mt-20 overflow-hidden">
+    <footer data-section="footer" aria-label="Site footer" className="relative w-full pt-20 bg-background overflow-hidden">
       <div className="w-full aspect-square md:aspect-16/6 mask-fade-top-long">
         <ImageOrVideo
           imageSrc={imageSrc}
