@@ -20,7 +20,7 @@ export default function HomePage() {
 
         
 
-        <div id="hero" data-section="hero" className="relative">
+        <div id="hero" data-section="hero" className="relative bg-background-accent">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 -top-[50vh] h-[50vh] bg-background-accent"

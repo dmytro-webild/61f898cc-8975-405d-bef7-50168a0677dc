@@ -81,7 +81,7 @@ const HeroOverlayStatistics = ({
       aria-label="Hero section"
       className={`relative isolate w-full overflow-hidden flex flex-col items-center justify-center bg-background-accent ${
         bottomTransition
-          ? "h-[96svh] min-h-[34rem] md:h-[94svh] mb-0"
+          ? "h-[100lvh] min-h-[34rem] pt-[env(safe-area-inset-top)] md:h-[94svh] md:pt-0 mb-0"
           : "h-svh mb-20"
       }`}
     >

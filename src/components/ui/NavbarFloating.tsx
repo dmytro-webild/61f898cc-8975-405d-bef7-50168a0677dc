@@ -23,6 +23,9 @@ interface NavbarFloatingProps {
 const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [onDarkSurface, setOnDarkSurface] = useState(true);
+  const [heroAtTop, setHeroAtTop] = useState(
+    () => typeof window !== "undefined" && window.location.pathname === "/",
+  );
   const [activeHref, setActiveHref] = useState<string | null>(navItems[0]?.href ?? null);
   const navRef = useRef<HTMLElement | null>(null);
   const innerRef = useRef<HTMLDivElement | null>(null);
@@ -107,7 +110,9 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
     const hero = document.getElementById("hero");
 
     if (!hero) {
-      setOnDarkSurface(location.pathname === "/" && window.scrollY < 100);
+      const initialHome = location.pathname === "/" && window.scrollY < 100;
+      setOnDarkSurface(initialHome);
+      setHeroAtTop(initialHome);
     } else {
       const heroRect = hero.getBoundingClientRect();
       const transition = document.getElementById("hero-transition");
@@ -123,6 +128,7 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
       );
 
       setOnDarkSurface(overHero || overContact);
+      setHeroAtTop(heroRect.top <= 1 && heroBottom > 0);
     }
 
     if (!isProgrammaticScrollRef.current) {
@@ -193,11 +199,14 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
     };
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const rootStyles = getComputedStyle(document.documentElement);
     const accent = rootStyles.getPropertyValue("--background-accent").trim() || "#9e0001";
     const bg = rootStyles.getPropertyValue("--background").trim() || "#fafaf9";
-    const color = onDarkSurface ? accent : bg;
+    const color = heroAtTop ? accent : bg;
+
+    document.documentElement.dataset.heroTop = heroAtTop ? "true" : "false";
+    document.documentElement.style.backgroundColor = "";
 
     let meta = document.querySelector('meta[name="theme-color"]');
     if (!meta) {
@@ -206,8 +215,7 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
       document.head.appendChild(meta);
     }
     meta.setAttribute("content", color);
-    document.documentElement.style.backgroundColor = color;
-  }, [onDarkSurface]);
+  }, [heroAtTop]);
 
   const scrollToTop = (delay = 0, immediate = Boolean(shouldReduceMotion)) => {
     const run = () => {
@@ -328,12 +336,19 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
   }, [menuOpen]);
 
   return (
-    <nav
-      ref={navRef}
-      data-section="navbar"
-      data-surface={onDarkSurface ? "dark" : "light"}
-      className="fixed z-1000 top-[calc(1.25rem+env(safe-area-inset-top))] left-1/2 -translate-x-1/2 w-fit max-w-[calc(100vw-1rem)] pointer-events-none"
-    >
+    <>
+      {heroAtTop && (
+        <div
+          aria-hidden="true"
+          className="fixed inset-x-0 top-0 z-999 h-[env(safe-area-inset-top)] pointer-events-none bg-background-accent"
+        />
+      )}
+      <nav
+        ref={navRef}
+        data-section="navbar"
+        data-surface={onDarkSurface ? "dark" : "light"}
+        className="fixed z-1000 top-[calc(1.25rem+env(safe-area-inset-top))] left-1/2 -translate-x-1/2 w-fit max-w-[calc(100vw-1rem)] pointer-events-none"
+      >
       <div ref={innerRef} className="flex flex-col items-center will-change-transform">
         <div className="relative flex items-center justify-center pointer-events-auto">
           <div className="relative z-10 flex items-center justify-center shrink-0">
@@ -478,7 +493,8 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
           )}
         </AnimatePresence>
       </div>
-    </nav>
+      </nav>
+    </>
   );
 };
 
