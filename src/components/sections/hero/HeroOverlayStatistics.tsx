@@ -80,7 +80,7 @@ const HeroOverlayStatistics = ({
       aria-label="Hero section"
       className={`relative isolate w-full overflow-hidden flex flex-col items-center bg-background-accent ${
         bottomTransition
-          ? "h-[100lvh] min-h-[34rem] justify-start md:h-[94svh] md:justify-center mb-0"
+          ? "h-[106lvh] min-h-[34rem] justify-start md:h-[106svh] mb-0"
           : "h-svh justify-center mb-20"
       }`}
     >
@@ -94,7 +94,7 @@ const HeroOverlayStatistics = ({
         }
         className={`relative z-10 w-content-width mx-auto flex items-center justify-center will-change-transform ${
           bottomTransition
-            ? "h-[100svh] pb-8 md:h-auto md:pb-14"
+            ? "h-[100svh] pb-8 md:pb-0"
             : "pb-12 md:pb-0"
         }`}
       >
