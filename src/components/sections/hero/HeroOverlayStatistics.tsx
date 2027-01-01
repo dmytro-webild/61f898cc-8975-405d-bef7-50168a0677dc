@@ -3,7 +3,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
 import Button from "@/components/ui/Button";
 import LiquidGlassButton from "@/components/buttons/LiquidGlassButton";
 import HeroBackgroundSlot from "@/components/ui/HeroBackgroundSlot";
-import WaveLinesBackground from "@/components/backgrounds/WaveLinesBackground";
+import InteractiveDotsBackground from "@/components/library/osmo/hover/InteractiveDotsBackground";
 import TextAnimation from "@/components/ui/TextAnimation";
 import AvatarGroup from "@/components/ui/AvatarGroup";
 
@@ -87,12 +87,16 @@ const HeroOverlayStatistics = ({
     >
       <HeroBackgroundSlot />
 
-      <WaveLinesBackground
-        className="absolute z-[1] text-white"
-        density={18}
-        rotation={-25}
-        strokeWidth={1.6}
-        strokeOpacity={0.28}
+      <InteractiveDotsBackground
+        className="z-[1]"
+        gap="1.5em"
+        dotSize="0.16em"
+        colorInactive="color-mix(in srgb, var(--color-primary-cta-text) 22%, transparent)"
+        colorActive="color-mix(in srgb, var(--color-primary-cta-text) 92%, transparent)"
+        dotMaxScale={2}
+        pressScale={1.4}
+        hoverRadius={10}
+        easeDuration={0.45}
       />
 
       <motion.div
