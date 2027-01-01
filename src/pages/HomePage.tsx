@@ -1,7 +1,7 @@
 import { StyleProvider } from "@/components/ui/StyleProvider";
 import SiteBackgroundSlot from "@/components/ui/SiteBackgroundSlot";
 import HeroOverlayStatistics from "@/components/sections/hero/HeroOverlayStatistics";
-import HeroWaveTransition from "@/components/ui/HeroWaveTransition";
+import SectionTransition from "@/components/showcase/SectionTransition";
 import FeaturesSpatialCarousel from "@/components/sections/features/FeaturesSpatialCarousel";
 import FeaturesExpandingPanels from "@/components/sections/features/FeaturesExpandingPanels";
 import TeamFlipSection from "@/components/sections/about/TeamFlipSection";
@@ -25,17 +25,27 @@ export default function HomePage() {
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 -top-[50vh] h-[50vh] bg-background-accent"
           />
-          <HeroOverlayStatistics
-            textAnimation="slide-up"
-            title="FILMEUNDSO MULTIMEDIA"
-            titleLogoSrc="https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798522610631-wyx3pkbb.png"
-            description=""
-            showMenuSlot
-            bottomTransition
-          />
+          <SectionTransition
+            as="div"
+            pattern="shutter"
+            rows={9}
+            columns={1}
+            edges={["bottom"]}
+            bottomStart="bottom 94%"
+            bottomEnd="bottom 15%"
+            bottomId="hero-transition"
+            className="h-auto"
+          >
+            <HeroOverlayStatistics
+              textAnimation="slide-up"
+              title="FILMEUNDSO MULTIMEDIA"
+              titleLogoSrc="https://storage.googleapis.com/webild/users/user_3O8Nu58RErk07TwgvK5OwOYQQWP/uploaded-1798522610631-wyx3pkbb.png"
+              description=""
+              showMenuSlot
+              bottomTransition
+            />
+          </SectionTransition>
         </div>
-
-        <HeroWaveTransition id="hero-transition" />
 
         <div id="services" data-section="services" className="relative z-10 bg-background -mt-px">
           <FeaturesSpatialCarousel

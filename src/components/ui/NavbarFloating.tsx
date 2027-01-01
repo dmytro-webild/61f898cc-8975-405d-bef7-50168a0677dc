@@ -116,9 +116,17 @@ const NavbarFloating = ({ navItems, ctaButton }: NavbarFloatingProps) => {
     } else {
       const heroRect = hero.getBoundingClientRect();
       const transition = document.getElementById("hero-transition");
-      const heroBottom = transition
-        ? transition.getBoundingClientRect().top + transition.getBoundingClientRect().height * 0.62
-        : heroRect.bottom;
+      let heroBottom = heroRect.bottom;
+      if (transition && transition.children.length > 0) {
+        const slats = transition.children;
+        const rowHeight = transition.getBoundingClientRect().height / slats.length;
+        for (let i = 0; i < slats.length; i++) {
+          const slatRect = slats[i].getBoundingClientRect();
+          if (slatRect.height >= rowHeight * 0.5 && slatRect.top < heroBottom) {
+            heroBottom = slatRect.top;
+          }
+        }
+      }
       const overHero = probeY >= heroRect.top && probeY <= heroBottom;
 
       const contact = document.getElementById("contact");
